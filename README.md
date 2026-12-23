@@ -52,7 +52,7 @@ As its flagship stress test, this work instantiates the framework on **3D incomp
 
 <p align="center">
   <img src="figures/fig1_architecture.png" alt="Metriplectic Cl(3,0) Closure Architecture and Four-Stage Operator-Split Stepper" width="90%"><br>
-  <em><b>Manuscript &amp; Source:</b> <a href="paper/main.pdf"><code>paper/main.pdf</code></a> &middot; <a href="paper/main.tex"><code>paper/main.tex</code></a> &middot; <a href="paper/neurips_arxiv.sty"><code>paper/neurips_arxiv.sty</code></a> &middot; <a href="paper/references.bib"><code>paper/references.bib</code></a> &middot; <a href="lean/FrontierLab/README.md"><code>lean/FrontierLab/README.md</code></a></em>
+  <em><b>Manuscript &amp; Source:</b> <a href="paper/main.pdf"><code>paper/main.pdf</code></a> &middot; <a href="paper/main.tex"><code>paper/main.tex</code></a> &middot; <a href="paper/references.bib"><code>paper/references.bib</code></a> &middot; <a href="lean/FrontierLab/README.md"><code>lean/FrontierLab/README.md</code></a></em>
 </p>
 
 ---
@@ -159,9 +159,9 @@ kilobyte-models-with-exact-geometry/
 ├── lean/             # FrontierLab/ (10 pure-Init + 1 tactic Lean 4 submodules), kernels/, audit_tools/
 ├── experiments/      # raw/ (ID + 256³ OOD JSONs, checksums, headers), run_plans/, runner & stats
 ├── figures/          # Editorial color vector PDFs & PNGs (fig1–fig6)
-├── paper/            # neurips_arxiv.sty, references.bib, main.tex, main.pdf
+├── paper/            # main.tex, references.bib, main.pdf (LaTeX source & compiled PDF)
 ├── audits/           # Verification reports (design, Lean, ID, full 256³ OOD, compute receipt, paper)
-├── scripts/          # plot_style.py, make_schematics.py, make_figures.py, qa_neurips_bw.py
+├── scripts/          # plot_style.py, make_schematics.py, make_figures.py
 └── tests/            # Pytest unit & parity suites
 ```
 
@@ -191,8 +191,8 @@ make -C src/kernels mhd_cpu_shared mhd_cpu_obj mhd_elf_check
 python3 -B scripts/make_schematics.py
 .venv_paper/bin/python -B scripts/make_figures.py --figures all
 
-# 6. Build and run paper-BW / color-figures / lint / page-budget QA on paper/main.pdf
-.venv_paper/bin/python -B scripts/qa_neurips_bw.py --mode paper-bw-figs-color --tex paper/main.tex
+# 6. Rebuild paper/main.pdf from LaTeX source
+(cd paper && tectonic main.tex)
 ```
 
 ---

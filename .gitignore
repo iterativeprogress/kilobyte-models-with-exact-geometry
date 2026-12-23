@@ -102,3 +102,6 @@ tmp/
 
 # Runtime flock files
 experiments/raw/hpo/.*.lock
+
+# Local submission archives (kept locally, not tracked on GitHub)
+paper/arxiv_submission.tar.gz
