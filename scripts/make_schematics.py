@@ -395,22 +395,23 @@ def build_fig1_svg() -> str:
     svg.line(acx, y2 + h2, acx, 129.0, stroke=C["amber_dark"], sw=0.8, marker_end="arr-amber")
 
     # Block 3: Zero-LayerNorm Rotor Core (soft ochre #FBF6E8)
+    # Pill shifted cleanly left (x=10..84) so vertical arrow at acx=93 clears it by 9 pt!
     cy, ch = 130.0, 79.5
     svg.rect(ax, cy, aw, ch, fill=C["amber_bg"], stroke=C["amber_dark"], sw=0.80, rx=4.2, dash="3.0,2.0")
-    svg.rect(ax + 10, cy - 5.2, 84, 10.4, fill=C["white"], stroke=C["amber_dark"], sw=0.62, rx=2.2)
-    svg.text(ax + 52, cy + 2.2, "ZERO-LAYERNORM CORE", size=5.35, fill=C["amber_dark"], weight="700", anchor="middle")
+    svg.rect(ax + 4, cy - 5.2, 74, 10.4, fill=C["white"], stroke=C["amber_dark"], sw=0.62, rx=2.2)
+    svg.text(ax + 41, cy + 2.2, "ZERO-LAYERNORM CORE", size=5.35, fill=C["amber_dark"], weight="700", anchor="middle")
 
-    # Sub-block 3a: G-mixing + bilinear Cl_{3,0}
-    svg.rect(ax + 8, cy + 10.5, aw - 16, 27.0, fill=C["white"], stroke=C["amber_border"], sw=0.78, rx=2.6)
-    svg.mtext(acx, cy + 20.8, "Grade-Pure Bilinear + G-Mixing", size=6.6, fill=C["ink"], weight="700", anchor="middle", family=FONT_SANS)
-    svg.mtext(acx, cy + 31.8, "Λ^{1}Λ^{2} → Λ^{1,3}  ·  Λ^{2}Λ^{3} → Λ^{1}  ·  Λ^{1}Λ^{3} → Λ^{2}", size=6.2, fill=C["amber_dark"], anchor="middle", family=FONT_MATH)
+    # Sub-block 3a (runs FIRST in _apply_internal_equilibrium_core): Rational Rodrigues-Cayley rotor
+    svg.rect(ax + 8, cy + 10.5, aw - 16, 28.2, fill=C["amber_chip"], stroke=C["amber_dark"], sw=0.78, rx=2.6)
+    svg.text(acx, cy + 20.9, "Rational Rodrigues–Cayley Rotor", size=6.6, fill=C["ink"], weight="700", anchor="middle")
+    svg.mtext(acx, cy + 32.5, "R_{k} = (1 + ½Ω_{k})(1 − ½Ω_{k})^{−1},   M_{k+1} = R_{k}M_{k}R_{k}^{−1}", size=6.0, fill=C["ink"], anchor="middle", family=FONT_MATH)
 
-    svg.line(acx, cy + 37.5, acx, cy + 44.2, stroke=C["amber_dark"], sw=0.72, marker_end="arr-amber")
+    svg.line(acx, cy + 38.7, acx, cy + 45.4, stroke=C["amber_dark"], sw=0.72, marker_end="arr-amber")
 
-    # Sub-block 3b: Rational Rodrigues-Cayley rotor
-    svg.rect(ax + 8, cy + 45.2, aw - 16, 28.2, fill=C["amber_chip"], stroke=C["amber_dark"], sw=0.78, rx=2.6)
-    svg.text(acx, cy + 55.6, "Rational Rodrigues–Cayley Rotor", size=6.6, fill=C["ink"], weight="700", anchor="middle")
-    svg.mtext(acx, cy + 67.2, "R_{k} = (1 + ½Ω_{k})(1 − ½Ω_{k})^{−1},   M_{k+1} = R_{k}M_{k}R_{k}^{−1}", size=6.0, fill=C["ink"], anchor="middle", family=FONT_MATH)
+    # Sub-block 3b (runs SECOND): Pin(3)-Linear + Bilinear Cl_{3,0} grade products
+    svg.rect(ax + 8, cy + 46.4, aw - 16, 27.0, fill=C["white"], stroke=C["amber_border"], sw=0.78, rx=2.6)
+    svg.mtext(acx, cy + 56.7, "Pin(3)-Linear + Bilinear Grade Products", size=6.4, fill=C["ink"], weight="700", anchor="middle", family=FONT_SANS)
+    svg.mtext(acx, cy + 67.7, "Λ^{1}Λ^{2} → Λ^{1,3}  ·  Λ^{2}Λ^{3} → Λ^{1}  ·  Λ^{1}Λ^{3} → Λ^{2}", size=6.2, fill=C["amber_dark"], anchor="middle", family=FONT_MATH)
 
     # Fork -> Two Equivariant Heads (PSD left coral -> S3; Rev right teal -> S2a: ZERO crossings!)
     hy, hh = 222.0, 32.5
@@ -462,19 +463,19 @@ def build_fig1_svg() -> str:
     svg.mtext(bx + tab_w + 5.5, sy2 + 33.0, "∇_{h}×(rΨ̂^{rev}),   ∇_{h}×(rℰ̂^{rev})", size=6.0, fill=C["teal_dark"], family=FONT_MATH)
     svg.line(bcx, sy2 + sh2, bcx, sy2 + sh2 + 9.2, stroke=C["slate_dark"], sw=0.78, marker_end="arr-slate")
 
-    # S3: Curl-Curl PSD Metric M_theta (warm vermilion / coral) — exact #690 operator label!
+    # S3: Curl-Curl PSD Metric M_theta (warm vermilion / coral)
     sy3, sh3 = 137.1, 39.0
     _stage_box(sy3, sh3, "S3", C["coral"], C["coral_dark"], C["coral_bg"])
     svg.mtext(bx + tab_w + 5.5, sy3 + 11.8, "Curl–Curl PSD Metric M_{θ} (0-FFT)", size=6.45, fill=C["coral_dark"], weight="700", family=FONT_SANS)
-    svg.mtext(bx + tab_w + 5.5, sy3 + 23.2, "∇_{h}×(ν_{ω}∇_{h}×ū),  ∇_{h}×(η∇_{h}×b̄ )", size=5.55, fill=C["ink"], family=FONT_MATH)
-    svg.mtext(bx + tab_w + 109.5, sy3 + 23.2, "·  ν_{ω}, η ≽ 0", size=5.55, fill=C["ink"], family="STIX Two Math, STIX Two Text, serif")
-    svg.mtext(bx + tab_w + 5.5, sy3 + 33.4, "ΔE_{diss} ≥ 0  →  e_{sgs} = ½r^{2}  (r ≥ 0)", size=6.05, fill=C["coral_dark"], family=FONT_MATH)
+    svg.mtext(bx + tab_w + 5.5, sy3 + 23.2, "∇_{h}×(ν_{ω,θ}∇_{h}×ū), ∇_{h}×(η_{θ}∇_{h}×b̄)", size=5.40, fill=C["ink"], family=FONT_MATH)
+    svg.mtext(bx + tab_w + 82.0, sy3 + 23.2, "·  ν, η ≽ 0", size=5.40, fill=C["ink"], family="STIX Two Math, STIX Two Text, serif")
+    svg.mtext(bx + tab_w + 5.5, sy3 + 33.4, "δe_{sgs} = ΔE_{diss} ≥ 0   (e_{sgs} = ½r^{2}, r ≥ 0)", size=5.85, fill=C["coral_dark"], family=FONT_MATH)
     svg.line(bcx, sy3 + sh3, bcx, sy3 + sh3 + 9.2, stroke=C["slate_dark"], sw=0.78, marker_end="arr-slate")
 
-    # S4: Fused 1-FFT Projection & Diffusion (clean neutral gray) — exact #690 "Craya–Herring Cayley"!
+    # S4: Fused 1-FFT Pair Projection & Diffusion (clean neutral gray)
     sy4, sh4 = 186.3, 45.5
     _stage_box(sy4, sh4, "S4", C["slate"], C["slate_dark"], C["slate_bg"])
-    svg.text(bx + tab_w + 5.5, sy4 + 11.4, "Fused 1-FFT Projection & Diffusion", size=6.45, fill=C["slate_dark"], weight="700")
+    svg.text(bx + tab_w + 5.5, sy4 + 11.4, "Fused 1-FFT Pair: Project & Diffuse", size=6.45, fill=C["slate_dark"], weight="700")
     pills = [
         ("P_{2/3}P_{spec}", "Q_{filt} ≥ 0", 0.96),
         ("Craya–Herring", "Cayley", 1.18),
@@ -529,9 +530,21 @@ def build_fig1_svg() -> str:
     iy, ih = 273.5, 22.8
     svg.rect(ax, iy, W - 2 * ax, ih, fill=C["navy"], stroke=C["navy"], sw=0.85, rx=3.0)
     svg.mtext(
-        W / 2.0, iy + 14.2,
-        "E_{tot}(Z_{n+1}) + Q_{mol} + Q_{filt} = E_{tot}(Z_{n})     ·     div_{spec}(ū, b̄) = 0     ·     r_{n+1} ≥ 0",
-        size=7.0, fill=C["white"], weight="700", anchor="middle", family=FONT_MATH,
+        127.0, iy + 14.2,
+        "Unforced: E_{tot}(Z_{n+1}) + Q_{mol} + Q_{filt} = E_{tot}(Z_{n})",
+        size=6.65, fill=C["white"], weight="700", anchor="middle", family=FONT_MATH,
+    )
+    svg.text(215.0, iy + 14.2, "·", size=7.2, fill=C["white"], weight="700", anchor="middle", family=FONT_MATH)
+    svg.mtext(
+        256.0, iy + 14.2,
+        "div_{spec}(ū, b̄) = 0",
+        size=6.65, fill=C["white"], weight="700", anchor="middle", family=FONT_MATH,
+    )
+    svg.text(297.0, iy + 14.2, "·", size=7.2, fill=C["white"], weight="700", anchor="middle", family=FONT_MATH)
+    svg.mtext(
+        328.0, iy + 14.2,
+        "r_{n+1} ≥ 0",
+        size=6.65, fill=C["white"], weight="700", anchor="middle", family=FONT_MATH,
     )
 
     return svg.render()
@@ -557,8 +570,8 @@ def build_fig2_svg() -> str:
         (
             "2", "Quad-Kernel Lean 4",
             C["amber_bg"], C["amber_dark"], C["amber_dark"], C["amber_chip"],
-            ["75 Core + 36 MHD", "111 theorems, pure Init", "lean · nanoda", "lean4checker, lean4lean"],
-            "4/4 kernels",
+            ["75 Core + 36 MHD", "111 theorems, pure Init", "lean · nanoda_bin", "lean4checker, lean4lean"],
+            "4/4 proof kernels",
         ),
         (
             "3", "Helical MHD Example",
@@ -576,7 +589,7 @@ def build_fig2_svg() -> str:
             "5", "Bare-Metal Silicon",
             C["navy"], C["white"], C["navy"], C["navy_bg"],
             ["Zero-heap C11", "AVX-512 SIMD", "Hopper sm_90 CUDA", "Weights in .rodata"],
-            "B* = 512",
+            "CPU↔GPU B^{*}=512",
         ),
     ]
 
@@ -601,20 +614,24 @@ def build_fig2_svg() -> str:
         svg.circle(cx, cy, 6.2, fill=bc, stroke=border_c, sw=0.78)
         svg.text(cx, cy + 2.3, num, size=6.1, fill=bt, weight="700", anchor="middle")
 
-        # Title
-        tfs = 5.65 if len(title) >= 19 else 6.15
+        # Title (strip _{...}/^{...} markup before measuring visible character length)
+        vis_title = re.sub(r"[_^]\{([^}]+)\}", r"\1", title)
+        tfs = 5.75 if len(vis_title) >= 20 else 6.15
         svg.mtext(cx, cy + 16.2, title, size=tfs, fill=htcol, weight="700", anchor="middle", family=FONT_SANS)
 
         # Consistent sans body lines
         for li, ln in enumerate(lines):
             ly = cy + 36.2 + li * 11.6
-            fs = 5.25 if len(ln) >= 21 else 5.85
+            vis_ln = re.sub(r"[_^]\{([^}]+)\}", r"\1", ln)
+            fs = 5.35 if len(vis_ln) >= 22 else 5.85
             svg.mtext(cx, ly, ln, size=fs, fill=C["ink"], anchor="middle", family=FONT_SANS)
 
         # Bottom chip
         svg.line(x + 6, cy + ch - 19.0, x + cw - 6, cy + ch - 19.0, stroke=C["slate_chip"], sw=0.6)
-        svg.rect(x + 5.5, cy + ch - 15.0, cw - 11.0, 11.2, fill=pill_bg, stroke=border_c, sw=0.52, rx=5.6)
-        svg.text(cx, cy + ch - 7.3, footer, size=5.7, fill=C["navy"] if idx == 4 else htcol, weight="700", anchor="middle")
+        svg.rect(x + 4.5, cy + ch - 15.0, cw - 9.0, 11.2, fill=pill_bg, stroke=border_c, sw=0.52, rx=5.6)
+        vis_foot = re.sub(r"[_^]\{([^}]+)\}", r"\1", footer)
+        ffs = 5.15 if len(vis_foot) >= 16 else 5.65
+        svg.mtext(cx, cy + ch - 7.3, footer, size=ffs, fill=C["navy"] if idx == 4 else htcol, weight="700", anchor="middle", family=FONT_SANS)
 
         # Arrow to next stage
         if idx < len(stages) - 1:

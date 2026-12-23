@@ -15,14 +15,14 @@
   <line x1="4.50" y1="34.00" x2="75.10" y2="34.00" stroke="#1D3557" stroke-width="0.68" stroke-linecap="butt"/>
   <circle cx="39.80" cy="11.00" r="6.20" fill="#1D3557" stroke="#1D3557" stroke-width="0.78"/>
   <text x="39.80" y="13.30" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="6.10" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF">1</text>
-  <text x="39.80" y="27.20" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.65" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3557">General Architecture</text>
+  <text x="39.80" y="27.20" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.75" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3557">General Architecture</text>
   <text x="39.80" y="47.20" xml:space="preserve" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126"><tspan font-size="5.85">Pin(3) Cl</tspan><tspan font-size="4.21" dy="1.35">3,0</tspan><tspan font-size="5.85" dy="-1.35"> lift</tspan></text>
   <text x="39.80" y="58.80" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">Zero-LayerNorm rotor</text>
-  <text x="39.80" y="70.40" xml:space="preserve" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.25" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126"><tspan font-size="5.25">Skew L</tspan><tspan font-size="4.20" dy="1.21">θ</tspan><tspan font-size="5.25" dy="-1.21"> + PSD M</tspan><tspan font-size="4.20" dy="1.21">θ</tspan></text>
+  <text x="39.80" y="70.40" xml:space="preserve" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126"><tspan font-size="5.85">Skew L</tspan><tspan font-size="4.21" dy="1.35">θ</tspan><tspan font-size="5.85" dy="-1.35"> + PSD M</tspan><tspan font-size="4.21" dy="1.35">θ</tspan></text>
   <text x="39.80" y="82.00" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">Reservoir r ≥ 0</text>
   <line x1="10.50" y1="90.00" x2="69.10" y2="90.00" stroke="#E5E7EB" stroke-width="0.60" stroke-linecap="butt"/>
-  <rect x="10.00" y="94.00" width="59.60" height="11.20" fill="#DCE6F0" rx="5.60" ry="5.60" stroke="#1D3557" stroke-width="0.52"/>
-  <text x="39.80" y="101.70" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.70" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3557">Domain-general</text>
+  <rect x="9.00" y="94.00" width="61.60" height="11.20" fill="#DCE6F0" rx="5.60" ry="5.60" stroke="#1D3557" stroke-width="0.52"/>
+  <text x="39.80" y="101.70" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.65" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3557">Domain-general</text>
   <line x1="75.60" y1="60.00" x2="82.80" y2="60.00" stroke="#3A454B" stroke-width="0.85" stroke-linecap="butt" marker-end="url(#arr-slate)"/>
   <rect x="83.60" y="11.00" width="70.60" height="98.00" fill="#FFFFFF" rx="3.20" ry="3.20" stroke="#8A6010" stroke-width="0.84"/>
   <path d="M 83.60 34.00 L 83.60 14.20 Q 83.60 11.00 86.80 11.00 L 151.00 11.00 Q 154.20 11.00 154.20 14.20 L 154.20 34.00 Z" fill="#FBF6E8"/>
@@ -31,40 +31,40 @@
   <text x="118.90" y="13.30" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="6.10" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF">2</text>
   <text x="118.90" y="27.20" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="6.15" font-weight="700" font-style="normal" text-anchor="middle" fill="#8A6010">Quad-Kernel Lean 4</text>
   <text x="118.90" y="47.20" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">75 Core + 36 MHD</text>
-  <text x="118.90" y="58.80" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.25" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">111 theorems, pure Init</text>
-  <text x="118.90" y="70.40" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">lean · nanoda</text>
-  <text x="118.90" y="82.00" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.25" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">lean4checker, lean4lean</text>
+  <text x="118.90" y="58.80" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.35" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">111 theorems, pure Init</text>
+  <text x="118.90" y="70.40" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">lean · nanoda_bin</text>
+  <text x="118.90" y="82.00" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.35" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">lean4checker, lean4lean</text>
   <line x1="89.60" y1="90.00" x2="148.20" y2="90.00" stroke="#E5E7EB" stroke-width="0.60" stroke-linecap="butt"/>
-  <rect x="89.10" y="94.00" width="59.60" height="11.20" fill="#F3E6C3" rx="5.60" ry="5.60" stroke="#8A6010" stroke-width="0.52"/>
-  <text x="118.90" y="101.70" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.70" font-weight="700" font-style="normal" text-anchor="middle" fill="#8A6010">4/4 kernels</text>
+  <rect x="88.10" y="94.00" width="61.60" height="11.20" fill="#F3E6C3" rx="5.60" ry="5.60" stroke="#8A6010" stroke-width="0.52"/>
+  <text x="118.90" y="101.70" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.15" font-weight="700" font-style="normal" text-anchor="middle" fill="#8A6010">4/4 proof kernels</text>
   <line x1="154.70" y1="60.00" x2="161.90" y2="60.00" stroke="#3A454B" stroke-width="0.85" stroke-linecap="butt" marker-end="url(#arr-slate)"/>
   <rect x="162.70" y="11.00" width="70.60" height="98.00" fill="#FFFFFF" rx="3.20" ry="3.20" stroke="#1B6B61" stroke-width="0.84"/>
   <path d="M 162.70 34.00 L 162.70 14.20 Q 162.70 11.00 165.90 11.00 L 230.10 11.00 Q 233.30 11.00 233.30 14.20 L 233.30 34.00 Z" fill="#EDF7F5"/>
   <line x1="162.70" y1="34.00" x2="233.30" y2="34.00" stroke="#1B6B61" stroke-width="0.68" stroke-linecap="butt"/>
   <circle cx="198.00" cy="11.00" r="6.20" fill="#1B6B61" stroke="#1B6B61" stroke-width="0.78"/>
   <text x="198.00" y="13.30" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="6.10" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF">3</text>
-  <text x="198.00" y="27.20" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.65" font-weight="700" font-style="normal" text-anchor="middle" fill="#1B6B61">Helical MHD Example</text>
+  <text x="198.00" y="27.20" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="6.15" font-weight="700" font-style="normal" text-anchor="middle" fill="#1B6B61">Helical MHD Example</text>
   <text x="198.00" y="47.20" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">276 fp64 DNS runs</text>
-  <text x="198.00" y="58.80" xml:space="preserve" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.25" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126"><tspan font-size="5.25">128</tspan><tspan font-size="4.20" dy="-1.68">3</tspan><tspan font-size="5.25" dy="1.68"> ID, 256</tspan><tspan font-size="4.20" dy="-1.68">3</tspan><tspan font-size="5.25" dy="1.68"> OOD</tspan></text>
+  <text x="198.00" y="58.80" xml:space="preserve" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126"><tspan font-size="5.85">128</tspan><tspan font-size="4.21" dy="-1.87">3</tspan><tspan font-size="5.85" dy="1.87"> ID, 256</tspan><tspan font-size="4.21" dy="-1.87">3</tspan><tspan font-size="5.85" dy="1.87"> OOD</tspan></text>
   <text x="198.00" y="70.40" xml:space="preserve" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126"><tspan font-size="5.85">100 τ</tspan><tspan font-size="4.21" dy="1.35">0</tspan><tspan font-size="5.85" dy="-1.35"> horizon</tspan></text>
   <text x="198.00" y="82.00" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">0/660 OOD blow-ups</text>
   <line x1="168.70" y1="90.00" x2="227.30" y2="90.00" stroke="#E5E7EB" stroke-width="0.60" stroke-linecap="butt"/>
-  <rect x="168.20" y="94.00" width="59.60" height="11.20" fill="#D4EDE8" rx="5.60" ry="5.60" stroke="#1B6B61" stroke-width="0.52"/>
-  <text x="198.00" y="101.70" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.70" font-weight="700" font-style="normal" text-anchor="middle" fill="#1B6B61">Flagship test</text>
+  <rect x="167.20" y="94.00" width="61.60" height="11.20" fill="#D4EDE8" rx="5.60" ry="5.60" stroke="#1B6B61" stroke-width="0.52"/>
+  <text x="198.00" y="101.70" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.65" font-weight="700" font-style="normal" text-anchor="middle" fill="#1B6B61">Flagship test</text>
   <line x1="233.80" y1="60.00" x2="241.00" y2="60.00" stroke="#3A454B" stroke-width="0.85" stroke-linecap="butt" marker-end="url(#arr-slate)"/>
   <rect x="241.80" y="11.00" width="70.60" height="98.00" fill="#FFFFFF" rx="3.20" ry="3.20" stroke="#8F311E" stroke-width="0.84"/>
   <path d="M 241.80 34.00 L 241.80 14.20 Q 241.80 11.00 245.00 11.00 L 309.20 11.00 Q 312.40 11.00 312.40 14.20 L 312.40 34.00 Z" fill="#FDF0ED"/>
   <line x1="241.80" y1="34.00" x2="312.40" y2="34.00" stroke="#8F311E" stroke-width="0.68" stroke-linecap="butt"/>
   <circle cx="277.10" cy="11.00" r="6.20" fill="#8F311E" stroke="#8F311E" stroke-width="0.78"/>
   <text x="277.10" y="13.30" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="6.10" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF">4</text>
-  <text x="277.10" y="27.20" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.65" font-weight="700" font-style="normal" text-anchor="middle" fill="#8F311E">Principal-Axis X-Ray</text>
+  <text x="277.10" y="27.20" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.75" font-weight="700" font-style="normal" text-anchor="middle" fill="#8F311E">Principal-Axis X-Ray</text>
   <text x="277.10" y="47.20" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">Schur → JADE / SVD</text>
   <text x="277.10" y="58.80" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">STLSQ pruning</text>
   <text x="277.10" y="70.40" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">7-term plasma law</text>
   <text x="277.10" y="82.00" xml:space="preserve" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126"><tspan font-size="5.85">Pm</tspan><tspan font-size="4.21" dy="1.35">t</tspan><tspan font-size="5.85" dy="-1.35"> ≈ 1.80</tspan></text>
   <line x1="247.80" y1="90.00" x2="306.40" y2="90.00" stroke="#E5E7EB" stroke-width="0.60" stroke-linecap="butt"/>
-  <rect x="247.30" y="94.00" width="59.60" height="11.20" fill="#F6D9D2" rx="5.60" ry="5.60" stroke="#8F311E" stroke-width="0.52"/>
-  <text x="277.10" y="101.70" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.70" font-weight="700" font-style="normal" text-anchor="middle" fill="#8F311E">512 B law</text>
+  <rect x="246.30" y="94.00" width="61.60" height="11.20" fill="#F6D9D2" rx="5.60" ry="5.60" stroke="#8F311E" stroke-width="0.52"/>
+  <text x="277.10" y="101.70" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.65" font-weight="700" font-style="normal" text-anchor="middle" fill="#8F311E">512 B law</text>
   <line x1="312.90" y1="60.00" x2="320.10" y2="60.00" stroke="#3A454B" stroke-width="0.85" stroke-linecap="butt" marker-end="url(#arr-slate)"/>
   <rect x="320.90" y="11.00" width="70.60" height="98.00" fill="#FFFFFF" rx="3.20" ry="3.20" stroke="#1D3557" stroke-width="0.84"/>
   <path d="M 320.90 34.00 L 320.90 14.20 Q 320.90 11.00 324.10 11.00 L 388.30 11.00 Q 391.50 11.00 391.50 14.20 L 391.50 34.00 Z" fill="#1D3557"/>
@@ -77,6 +77,6 @@
   <text x="356.20" y="70.40" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">Hopper sm_90 CUDA</text>
   <text x="356.20" y="82.00" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.85" font-weight="400" font-style="normal" text-anchor="middle" fill="#1C2126">Weights in .rodata</text>
   <line x1="326.90" y1="90.00" x2="385.50" y2="90.00" stroke="#E5E7EB" stroke-width="0.60" stroke-linecap="butt"/>
-  <rect x="326.40" y="94.00" width="59.60" height="11.20" fill="#EEF3F8" rx="5.60" ry="5.60" stroke="#1D3557" stroke-width="0.52"/>
-  <text x="356.20" y="101.70" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.70" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3557">B* = 512</text>
+  <rect x="325.40" y="94.00" width="61.60" height="11.20" fill="#EEF3F8" rx="5.60" ry="5.60" stroke="#1D3557" stroke-width="0.52"/>
+  <text x="356.20" y="101.70" xml:space="preserve" font-family="Helvetica Neue, Arial Unicode MS, Apple Symbols, sans-serif" font-size="5.65" font-weight="700" font-style="normal" text-anchor="middle" fill="#1D3557"><tspan font-size="5.65">CPU↔GPU B</tspan><tspan font-size="4.20" dy="-1.81">*</tspan><tspan font-size="5.65" dy="1.81">=512</tspan></text>
 </svg>

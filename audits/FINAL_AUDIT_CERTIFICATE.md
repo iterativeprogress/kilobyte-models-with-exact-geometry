@@ -202,3 +202,56 @@ $ orx --no-telemetry instance list 01a19e77-33f5-7a11-9ae9-984cff718ca5
 ### Final Certification Statement
 
 > I certify that the artifacts identified by the SHA-256 digests above — including the 13-page manuscript [`paper/main.pdf`](../paper/main.pdf) (*Kilobyte Models with Exact Geometry*, Gavin Thomas, Cumming School of Medicine, University of Calgary), the pure-ASCII arXiv AutoTeX submission bundle [`paper/arxiv_submission.tar.gz`](../paper/arxiv_submission.tar.gz), all 6 editorial color vector figures, the verified Lean 4 proofs guide [`lean/FrontierLab/README.md`](../lean/FrontierLab/README.md), and the root [`README.md`](../README.md) — have passed independent multi-round editorial, numerical, formal-proof, visual, pixel-chroma, pure-ASCII, and strictly isolated Blind Round 2 verification. Open `BLOCKER` = `0`, `MAJOR` = `0`, visual flaws = `0`, numerical mismatches = `0`, compiler stderr/`.log` warnings = `0`, active project ORX instances = `0 / 6`, active repo `.pytest_cache`/`__pycache__` = `0`.
+
+---
+
+## Addendum — Final Readability & Hero-README Revision Sign-Off (`final-verify-lead`)
+
+> **ADDENDUM VERDICT (`2026-12-23T14:50:33Z`): `FINAL-VERIFY-PASS (0 BLOCKER, 0 MAJOR, 0 VISUAL FLAWS, 0 BROKEN LINKS, 0 NUMERICAL REGRESSIONS)`**
+> Strictly independent cold verification by `final-verify-lead` (`gemini-4-neon-xhigh`) of the final readability, figure-polish, solo-author disclosure, and GitHub Hero-README revision (`#752`).
+
+### Cold Verification Checklist (`PASS` Across All Gates)
+
+- **QA, arXiv Tarball, Pure-ASCII & Pixel-Chroma Gate:**
+  - `.venv_paper/bin/python -B scripts/qa_neurips_bw.py --mode paper-bw-figs-color --tex paper/main.tex --check-arxiv-tarball paper/arxiv_submission.tar.gz --dpi 150` -> **`OVERALL: PASS` (`rc=0`)**.
+  - `.venv_paper/bin/python -B scripts/qa_neurips_bw.py --mode paper-bw-figs-color --tex paper/main.tex --no-compile --pdf paper/main.pdf --dpi 150` -> **`OVERALL: PASS` (`rc=0`)**.
+  - Confirmed `13` US-Letter pages (`612 × 792 pt`, PDF `1.5`, `716,263 B`; `10` pp. main body, flush-top `p.11` References, `2` pp. Appendix `A–D`), literal `0` errors/warnings/stderr warnings/overfull/underfull/stray markers (`52,981` extracted text chars), **`0` non-ASCII bytes** across `paper/main.tex`, `paper/neurips_arxiv.sty`, `paper/references.bib`, and tarball `{main.tex, neurips_arxiv.sty, references.bib, main.bbl}`, **`8/8` non-figure pages pure B&W (`max_diff == 0`)**, `35/35` embedded non-Type-3 fonts (`0` Type 3, `0` raster images via `pdfimages -list`), and `qpdf --check: OK` (`main.pdf` + `6/6` figure PDFs).
+  - Tarball `paper/arxiv_submission.tar.gz` (`588,015 B`): `10` flat-root regular files, literal `\pdfoutput=1` on line 1, `0` `../figures/` paths, exact byte-parity vs. repo for `.sty`, `.bib`, and `6/6` figure PDFs; `tarball/main.tex` differs from `paper/main.tex` solely on line 1 (`\pdfoutput=1`) and the 6 `../figures/` -> `figures/` paths.
+- **Independent 200-DPI Visual Inspection (`13/13` Pages & `6/6` Standalone Figures):**
+  - `fig1_architecture.pdf` (`p.4`): `Rational Rodrigues–Cayley Rotor` FIRST -> `Pin(3)-Linear + Bilinear Grade Products` SECOND; vertical arrow clears `ZERO-LAYERNORM CORE` pill cleanly with crisp arrowhead; S3, S4, and centered bottom strip crisp.
+  - `fig2_pipeline.pdf` (`p.2`): uniform card typography, `lean · nanoda_bin`, `4/4 proof kernels`, `CPU↔GPU B*=512` (superscript `*`).
+  - `fig3_pareto_id.pdf` (`p.8`): `Trainable FP32 Parameters (log scale)`, neutral slate `multi-seed baseline`, `B6 GENERIC-FNO (4/200 surv.)`, `n_traj = 30; B6: 4`.
+  - `fig4_ood256_stability.pdf` (`p.9`): `div_spec(ū, b̄)`, `Rel. ΔE_tot ledger drift`, `tol. (10^-12)`, `OOD B0_spec, B1–B5, B7` (excl. diverged `B6`).
+  - `fig5_ablations_xray.pdf` (`p.10`): `MDL: 14,913→13,812 bits (1.08×)` and `Shaw TC: 88.3→73.1 bits (1.21×)` (re-verified exact against `experiments/raw/xray_summary.json`: `1.0797×` and `88.262→73.070 = 1.2079×`), zero clipping or overlap.
+  - `fig6_silicon_hardware.pdf` (`p.10`): `B*=512` callout & arrow sit cleanly below PyTorch curve; `Peak` and `Static Binary & Parity` (`.rodata: 4,496 B (512B+4K)`) boxes crisp with zero overlap.
+  - Manuscript layout: `p.1` crisp title/Abstract/§1, `p.6` unbroken `Theorem 4.1`, `p.10` solo-author AI disclosure cleanly ends p.10, `p.11` flush-top References, `p.12` crisp Appendix A–B (`k_ref = 2`, updated Table 9), `p.13` Table 11 spacing fixed (`@{\hspace{5.5pt}}`, zero touching numbers).
+- **READMEs, Diff Audit, Live Checksums & Repo Hygiene:**
+  - `README.md`: `20/20` relative file/`<img>` links tracked in `git ls-files`, `11/11` `#anchor` links resolve to exact ASCII `<a id="...">` targets (`0` broken, `0` non-ASCII), centered hero & solo-author AI disclosure clean.
+  - `lean/FrontierLab/README.md`: `139/139` local links tracked in `git ls-files` (`0` broken) and `112/112` theorem rows verified verbatim against live `.lean` lines (`0` mismatches).
+  - Executed exact `README.md` checksum commands: Wave-1 (`grep -v 'summary_ood\.' LOCAL_POST_TEARDOWN_SHA256SUMS.txt | shasum -a 256 -c -`) -> **`11/11 OK` (`rc=0`)**; Wave-2 (`shasum -a 256 -c OOD256_WAVE2_SHA256SUMS.txt`) -> **`43/43 OK` (`rc=0`)**.
+  - Reviewed full `git diff paper/main.tex` (`374` diff lines): `0` introduced numerical errors, `0` unintended edits, broad-scientist readability glosses & solo-author framing clean.
+  - Stray check across repo root and `src/`, `experiments/`, `scripts/`, `tests/`, `paper/`, `figures/`: **`0`** `__pycache__`, `.pytest_cache`, `.DS_Store`, or `._*`.
+
+### Final Revision SHA-256 Digest Table (Computed Fresh `2026-12-23T14:50:33Z`, Superseding Gate 5 Rows for Revised Artifacts)
+
+| Category | Relative Path | Size (bytes) | SHA-256 |
+| --- | --- | ---: | --- |
+| Paper PDF | `paper/main.pdf` | 716,263 | `f1aee6c0e89b49bddc2e95225530d1fec1fbbabf9bc6d3de68594b9cdd64c07e` |
+| Paper Source | `paper/main.tex` | 67,088 | `d5dd3eeeda2fbd0c6a888b0bd16c1976a2249b0077cdef34194b1437ecd06334` |
+| Paper Style (unchanged) | `paper/neurips_arxiv.sty` | 9,296 | `69c45c386a757f221725584031d211e3573cfc8274aa33029167258bfbd86fce` |
+| Bibliography (unchanged) | `paper/references.bib` | 8,939 | `008f969dd62a9833b5485a8f8fc678724a2cb50fbae02dab8fcbe903d9c157c6` |
+| arXiv Tarball | `paper/arxiv_submission.tar.gz` | 588,015 | `7fe77a99000b75179b7da7d956fbebc1ce0af3ff4478c6c3e875e472f8d5e742` |
+| Repository README | `README.md` | 19,903 | `5250a2b6ef8394f688093beca35a84e114e91da919c9563eb7351594eaf2c8f4` |
+| Lean Proofs Guide | `lean/FrontierLab/README.md` | 30,683 | `a96653a20092864f57ec866d4d816defec7be25ca20386287af46295bb3e5164` |
+| Figure 1 (PDF) | `figures/fig1_architecture.pdf` | 259,585 | `626ad6b206b0d3843eee07115a865ec87966b1188055ebeb0b7ce0e645aa2e46` |
+| Figure 2 (PDF) | `figures/fig2_pipeline.pdf` | 150,546 | `8de5ff8cce96240fdcc41232235fcfbfb10ec389f6385eec48930d2d866d3e93` |
+| Figure 3 (PDF) | `figures/fig3_pareto_id.pdf` | 46,081 | `9ffd36b68b6adb57013771bb99024a2d531729d783ad2ebd517c017591b78f0b` |
+| Figure 4 (PDF) | `figures/fig4_ood256_stability.pdf` | 36,655 | `792a321b32a2c53b24422950a9aa131a4ae4b18b251e0b9c9d17c8d6dd662e96` |
+| Figure 5 (PDF) | `figures/fig5_ablations_xray.pdf` | 49,010 | `becce139cbf196e506d78e5bf9fe749d59997830d8f0489d31fcca36273d595b` |
+| Figure 6 (PDF) | `figures/fig6_silicon_hardware.pdf` | 36,898 | `e33fd178dd71f9eefa82c7992dc0dcb4b270f55f2f19e807b42cd23c326cec55` |
+
+### Addendum Co-Signature
+
+| Role / Agent | Scope Certified | Verdict | Timestamp (UTC) |
+| --- | --- | --- | --- |
+| `final-verify-lead` (`gemini-4-neon-xhigh`) | Independent Cold Verification of Final Readability, Figure Polish, Solo-Author & GitHub Hero-README Revision (`#752`): QA + tarball + pure-ASCII + `8/8` B&W pixel gate, 200-DPI visual audit (`13/13` pp. & `6/6` figs), `README.md` + `lean/FrontierLab/README.md` links/anchors/checksums, `main.tex` diff, and SHA-256 manifest | **`FINAL-VERIFY-PASS (0 BLOCKER / 0 MAJOR)`** | `2026-12-23T14:50:33Z` |

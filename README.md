@@ -1,34 +1,66 @@
-# Kilobyte Models with Exact Geometry
+<div align="center">
 
-**Author:** Gavin Thomas (Cumming School of Medicine, University of Calgary)
+<h1>Kilobyte Models with Exact Geometry</h1>
 
-[![Quad-Kernel Lean 4](https://img.shields.io/badge/Quad--Kernel%20Lean%204-111%2F111%20PASS-1D3557)](#quad-kernel-lean-4-formal-verification)
-[![Kernels](https://img.shields.io/badge/Kernels-lean%20%C2%B7%20nanoda%20%C2%B7%20lean4checker%20%C2%B7%20lean4lean-2A9D8F)](#quad-kernel-lean-4-formal-verification)
-[![Sorry / Axioms](https://img.shields.io/badge/Sorry%20%2F%20Custom%20Axioms-0-1D3557)](#quad-kernel-lean-4-formal-verification)
-[![OOD Blow-ups](https://img.shields.io/badge/Metriplectic%20OOD%20Blow--ups-0%2F660-2A9D8F)](#out-of-distribution-benchmark-256³-ood-12--100-τ₀-ood-3)
-[![Cloud GPUs](https://img.shields.io/badge/Active%20GPUs-0%20%C2%B7%20%24245.52%20Total-5C6B73)](#verification-reports-and-compute-summary)
+<p><strong>Tiny, physically exact neural operators with quad-kernel Lean 4 proofs, symbolic law distillation, and microsecond bare-metal CPU &amp; GPU kernels.</strong></p>
 
-A domain-general, $\mathrm{Pin}(3)$-equivariant, zero-`LayerNorm` **Metriplectic $\mathrm{Cl}_{3,0}$ operator** architecture combining a rational Rodrigues–Cayley rotor, a skew-reversible / positive semidefinite (PSD) dissipative splitting linked through a non-negative local reservoir $e_{\mathrm{sgs}} = \frac{1}{2}r^2$, a Principal-Axis X-Ray symbolic compiler, and **75 domain-general Lean 4 theorems** verified across four independent kernels. As its flagship worked example, we instantiate the framework on **3D incompressible resistive and strongly helical magnetohydrodynamics (MHD)** (**36 domain theorems**, **111/111** total), distilling a 7-term, 512-byte law compiled to bare-metal AVX-512 and Hopper `sm_90` CUDA kernels.
+<p><strong>Gavin Thomas</strong> &middot; Cumming School of Medicine, University of Calgary</p>
 
-- **Preprint PDF (NeurIPS 2017 arXiv Style, Editorial Color Figures):** [`paper/main.pdf`](paper/main.pdf)
-- **LaTeX Source & Style:** [`paper/main.tex`](paper/main.tex), [`paper/neurips_arxiv.sty`](paper/neurips_arxiv.sty), [`paper/references.bib`](paper/references.bib)
-- **Pipeline & Architecture:** [`figures/fig2_pipeline.png`](figures/fig2_pipeline.png), [`figures/fig1_architecture.png`](figures/fig1_architecture.png)
+<p>
+  <a href="#quad-kernel-lean-4-formal-verification"><img src="https://img.shields.io/badge/Quad--Kernel%20Lean%204-111%2F111%20PASS-1D3557" alt="Quad-Kernel Lean 4: 111/111 PASS"></a>
+  <a href="#quad-kernel-lean-4-formal-verification"><img src="https://img.shields.io/badge/Proof%20Kernels-lean%20%C2%B7%20nanoda__bin%20%C2%B7%20lean4checker%20%C2%B7%20lean4lean-2A9D8F" alt="Proof Kernels"></a>
+  <a href="#quad-kernel-lean-4-formal-verification"><img src="https://img.shields.io/badge/Sorry%20%2F%20Custom%20Axioms-0-1D3557" alt="Zero Sorry or Custom Axioms"></a>
+  <a href="#ood-benchmark"><img src="https://img.shields.io/badge/Metriplectic%20OOD%20Blow--ups-0%2F660-2A9D8F" alt="Metriplectic OOD Blow-ups: 0/660"></a>
+  <a href="#verification-reports-and-compute-summary"><img src="https://img.shields.io/badge/Active%20GPUs-0%20%C2%B7%20%24245.52%20Total-5C6B73" alt="0 Active GPUs, $245.52 Total"></a>
+</p>
 
-![Metriplectic Cl(3,0) Architecture](figures/fig1_architecture.png)
+<p>
+  <a href="#what-this-project-does">Overview</a> &middot;
+  <a href="#id-benchmark">Key Results</a> &middot;
+  <a href="#ood-benchmark">256&sup3; OOD</a> &middot;
+  <a href="#discovered-512-b-law">512 B Symbolic Law</a> &middot;
+  <a href="#quad-kernel-lean-4-formal-verification">Lean 4 Proofs</a> &middot;
+  <a href="#reproducibility">Reproduce</a> &middot;
+  <a href="paper/main.pdf">Preprint PDF</a>
+</p>
+
+<br>
+
+<img src="figures/fig2_pipeline.png" alt="End-to-End Metriplectic Cl(3,0) Architecture-to-Silicon Pipeline" width="96%">
+<br>
+<em>End-to-end pipeline: domain-general Metriplectic Cl<sub>3,0</sub> architecture, 4-kernel Lean 4 proof suite (111/111 theorems), 3D helical plasma stress test, Principal-Axis X-Ray symbolic distillation (512 B), and bare-metal AVX-512 / Hopper GPU kernels.</em>
+
+</div>
 
 ---
 
-## Highlights
+<a id="what-this-project-does"></a>
+## What This Project Does
 
-- **Domain-General Geometric Architecture:** Grade-pure $\mathrm{Cl}_{3,0}$ multivectors enforce exact $\mathrm{Pin}(3)$ rotation and mirror-parity equivariance without `LayerNorm`, pairing a rational Cayley–Rodrigues rotor with a skew-symmetric reversible bracket (Skew-RRK2) and a PSD curl-curl dissipation bracket linked by $e_{\mathrm{sgs}} = \frac{1}{2}r^2 \ge 0$.
-- **Quad-Kernel Lean 4 Proofs:** **111/111** active specification theorems (**75 core** + **36 MHD**, pure `Init`, without Mathlib or `sorry`) replayed from an empty cache across `lean v4.14.0`, `nanoda_bin v0.4.33` (`3,757` declarations), `lean4checker`, and `lean4lean`.
-- **Zero Blow-Ups Across ID and Full 256³ OOD:** All seven Metriplectic models (`11` seeds) complete **440/440** ID rollouts (**200/200** for `MHD-64K`, drift `≤ 5.97e-14`) and **660/660** OOD rollouts (drift `7.47e-14–8.01e-14`, `max div_spec ≤ 1.67e-16`), while `GENERIC-FNO` (`B6`) diverges on **165/200** ID and **290/300** OOD rollouts.
-- **Symbolic Plasma Law (`MHD-512B_xray`):** Principal-Axis X-Ray distillation extracts a **7-term, 512-byte** closed-form law ($\mathrm{Pm}_t \approx 1.80$, `r_G = 0.0`, zero gauge output drift) requiring zero retraining.
-- **Bare-Metal Silicon Execution:** Zero-heap C11 AVX-512 reaches **`3.105 µs`** at `B=1` (**`76.34×`** PyTorch CPU); Hopper `sm_90` CUDA reaches **`29.504 µs` / `2.221B pts/s`** at `B=65,536` (**`350.05×`** PyTorch CPU), crossover `B* = 512`, read-only `.rodata` `4,496 B`, `.bss = 0 B`, parity `≤ 2.57e-7`.
+Simulating 3D physical systems—such as turbulent fluids, magnetized plasmas, or complex flows—at full microscopic resolution is prohibitively expensive, so scientists approximate unresolved small-scale physics with learned *subgrid closure* models. Standard deep neural networks struggle here for four structural reasons: they grow to millions of parameters, mix physical quantities that behave differently in a mirror (such as polar velocity vs. axial magnetic field), violate energy conservation so long simulations eventually blow up, and leave behind black-box weights that cannot be formally verified or compiled into ultra-fast edge code.
+
+This work introduces **Metriplectic $\mathrm{Cl}_{3,0}$ operators**, a domain-general architecture that builds exact 3D geometry (rotations and mirror reflections) and exact energy accounting directly into a kilobyte-scale network with **zero `LayerNorm`**. Instead of throwing away small-scale energy or letting errors compound uncontrollably, every step splits unresolved dynamics into an energy-conserving reversible exchange and a strictly dissipative update linked through a non-negative local energy reservoir ($e_{\mathrm{sgs}} = \frac{1}{2}r^2 \ge 0$). Every core geometric and stability guarantee is machine-checked in Lean 4 across **four independent proof checkers**, and trained operators can be distilled via a **Principal-Axis X-Ray compiler** into compact closed-form physics laws that compile directly to bare-metal CPU and GPU silicon.
+
+As its flagship stress test, this work instantiates the framework on **3D incompressible resistive and strongly helical magnetohydrodynamics (MHD)**—a chaotic plasma turbulence regime where small-scale field twisting feeds energy upscale (*inverse cascade*) and routinely breaks both classical eddy-viscosity closures and unconstrained neural networks.
+
+### At a Glance
+
+- **Exact 3D Geometry in 64 KB:** A `16,198`-parameter (`64,792 B`) operator (`MHD-64K`) rivals `124–150×` larger neural baselines (`2.0–2.4M` parameters) in-distribution with `3.6–6.2×` tighter cross-seed spread, while beating 3D FNO (`822K` params) by **12.75%** ID and **18.29%** on zero-shot $256^3 \to 64^3$ OOD transfer.
+- **Zero Blow-Ups Across 1,100 Rollouts:** Across all seven Metriplectic tiers (6 ladder tiers + distilled `MHD-512B_xray`, `11` seeds), every single rollout completes without blow-up: **440/440** ID (`200/200` for `MHD-64K`, relative unforced energy drift $\le 5.97\times 10^{-14}$) and **660/660** OOD ($7.47\times 10^{-14}$–$8.01\times 10^{-14}$ drift, spectral divergence $\mathrm{div}_{\mathrm{spec}} \le 1.67\times 10^{-16}$), whereas `GENERIC-FNO` (`B6`) blows up on **165/200** ID and **290/300** OOD rollouts.
+- **Quad-Kernel Machine-Checked Proofs:** **111/111** active specification theorems (**75** domain-general core + **36** 3D MHD, across `10` pure-`Init` proof submodules + `1` elaboration-only tactic submodule, zero Mathlib, zero `sorry`) replayed from an empty cache across `lean v4.14.0`, Rust `nanoda_bin v0.4.33` (`3,757` declarations), `lean4checker`, and `lean4lean`.
+- **512-Byte Symbolic Law & Microsecond Silicon:** Principal-Axis X-Ray distills a zero-retrain **7-term, 512-byte** helical MHD law (turbulent magnetic Prandtl number $\mathrm{Pm}_t \approx 1.80$, cross-grade Schur leakage $r_G = 0.0$, zero gauge drift). Compiled bare-metal kernels reach **`3.105 µs`** on EPYC 9655 AVX-512 at `B=1` (**`76.34×`** PyTorch CPU) and **`29.504 µs` / `2.221B pts/s`** on Hopper `sm_90` at `B=65,536` (**`350.05×`** PyTorch CPU), crossover `B* = 512`, read-only `.rodata` `4,496 B` (`MHD-512B` `512 B` + `MHD-4K` `3,984 B`), `.bss = 0 B`, parity `≤ 2.564e-7`.
+
+<p align="center">
+  <img src="figures/fig1_architecture.png" alt="Metriplectic Cl(3,0) Closure Architecture and Four-Stage Operator-Split Stepper" width="90%"><br>
+  <em><b>Manuscript &amp; Source:</b> <a href="paper/main.pdf"><code>paper/main.pdf</code></a> &middot; <a href="paper/main.tex"><code>paper/main.tex</code></a> &middot; <a href="paper/neurips_arxiv.sty"><code>paper/neurips_arxiv.sty</code></a> &middot; <a href="paper/references.bib"><code>paper/references.bib</code></a> &middot; <a href="lean/FrontierLab/README.md"><code>lean/FrontierLab/README.md</code></a></em>
+</p>
 
 ---
 
-## In-Distribution Benchmark (20 τ₀, J_LES Lower Is Better)
+<a id="id-benchmark"></a>
+## In-Distribution Benchmark (20 τ₀, `J_LES` Lower Is Better)
+
+Online 20 eddy-turnover ($\tau_0$) rollouts on $128^3 \to 32^3$ turbulent trajectories. `J_LES` is a composite statistical error (lower is better) combining kinetic/magnetic energy spectra, magnetic/cross helicity, and current-density tails across helical regimes **`R1–R3`** (`30` test trajectories) and **`ALL-40`** (`R1–R3` plus `10` non-helical `R4` control trajectories).
 
 | Model | Params (f32) | `n` | Stepper Precision | R1–R3 Mean ± Sample SD | ALL-40 | Blow-ups |
 | :--- | ---: | ---: | :--- | :--- | ---: | ---: |
@@ -48,10 +80,11 @@ A domain-general, $\mathrm{Pin}(3)$-equivariant, zero-`LayerNorm` **Metriplectic
 | `MHD-128K` | 32,297 | 1 | fp64 step / fp32 weights | 0.1073 | 0.0953 | 0/40 |
 | `MHD-256K` | 62,294 | 1 | fp64 step / fp32 weights | 0.0921 | 0.0750 | 0/40 |
 
-On R1–R3, `MHD-64K` reduces error by **45.42%** vs. `B1`/`B2b` (`p_holm = 7.00e-5`), **12.75%** vs. 3D FNO (`B3`, `p_holm = 0.0290`), and **9.00%** vs. unconstrained `Cl(3,0)` (`B7`, `p_holm = 0.0628`), while matching 124–150× larger `B5` (3D Swin) and `B4` (CNextU-Net) within 1.1% on R1–R3 with 3.6–6.2× tighter cross-seed SD.
+On R1–R3, `MHD-64K` reduces error by **45.42%** vs. `B1`/`B2b` (`p_holm = 7.00e-5`), **12.75%** vs. 3D FNO (`B3`, `p_holm = 0.0290`), and **9.00%** vs. unconstrained `Cl(3,0)` (`B7`, `p_holm = 0.0628`), while matching 124–150× larger `B5` (3D Swin) and `B4` (CNextU-Net) point means within 1.1% (`p_holm = 1.0000`) with 3.6–6.2× tighter cross-seed SD. Including zero-retrain distilled `MHD-512B_xray` (`Abl-7`, `40` rollouts, `0/40` blow-ups; see below), all seven Metriplectic models complete **440/440** ID rollouts without blow-up.
 
 ---
 
+<a id="ood-benchmark"></a>
 ## Out-of-Distribution Benchmark (256³ OOD-1/2 & 100 τ₀ OOD-3)
 
 Evaluated zero-shot across 60 OOD trajectories per seed (`OOD-ALL = 24 × 64³ + 24 × 32³ + 12 × 100 τ₀`; full statistics in [`experiments/raw/ood256_full_stats.json`](experiments/raw/ood256_full_stats.json) and [`audits/OOD256_AUDIT_R1_R2.md`](audits/OOD256_AUDIT_R1_R2.md)):
@@ -77,15 +110,18 @@ Evaluated zero-shot across 60 OOD trajectories per seed (`OOD-ALL = 24 × 64³ +
 
 On OOD-1/2 64³, `MHD-64K` beats `B1`/`B2b` by **44.26%** (`p_holm = 7.00e-5`), beats `B3` by **18.29%** (`p_holm = 0.0310`), matches 150×-larger `B4` (`+0.68%`, `p_holm = 1.0000`), improves over `B7` by **19.26%** (`p_holm = 0.3066`, 3.2× tighter SD), and trails 124×-larger `B5` (`-25.42%`, `p_holm = 0.0300`) while edging `B5` on 32³ (`+8.44%`). Single-seed `MHD-32K` (`0.1251`) and `MHD-256K` (`0.1296`) rank #1 and #2 overall on OOD-ALL.
 
-*Notes:* †`B4` stopped early on H200 VRAM exhaustion (`139.75–139.77 / 139.79 GiB`, activation checkpointing disabled) at steps 717/592/567 of 800; valid pre-OOM checkpoints survived 120/120 ID and 180/180 OOD rollouts. ‡`B6` diverged on 5/5 training seeds (steps 417/252/252/317/272); starred means average surviving trajectories only (ID ALL-40: 11 trajectories, per-seed surviving mean `0.0499 ± 0.0130`; ID R1–R3 SD reports per-seed SD; OOD: only 2/16 secondary `OOD1_R1b` trajectories survived, survival-conditioned). Neural Metriplectic checkpoints also store fixed non-trainable chirality buffers (`MHD-64K`: `+21` floats). `B2b` selected `(0, 0)` on a 5×5 validation grid, reducing identically to `B1`.
+*Notes:* †`B4` stopped early on H200 VRAM exhaustion (`139.75–139.77 / 139.79 GiB`, activation checkpointing disabled) at steps 717/592/567 of 800; valid pre-OOM checkpoints survived 120/120 ID and 180/180 OOD rollouts. ‡`B6` diverged on 5/5 training seeds (at steps 417/252/252/317/272); starred means average surviving trajectories only (ID R1–R3: `4/30` R1b survivors only, per-seed SD; ID ALL-40: `11` unique trajectories pooled, per-seed surviving mean `0.0499 ± 0.0130`; OOD: only 2/16 OOD-1 secondary `32³` trajectories per seed survived, both in `OOD1_R1b` — `10/300` total, survival-conditioned). Neural Metriplectic checkpoints also store fixed non-trainable $\pm 1$ chirality constants (`MHD-64K`: `+21` floats). `B2b` selected `(0, 0)` on a 5×5 validation grid, reducing identically to `B1`.
 
-![OOD Generalization and Conservation](figures/fig4_ood256_stability.png)
+<p align="center">
+  <img src="figures/fig4_ood256_stability.png" alt="OOD Generalization and Conservation Fidelity" width="90%">
+</p>
 
 ---
 
+<a id="discovered-512-b-law"></a>
 ## Discovered 7-Term Closed-Form Helical MHD Law (`MHD-512B_xray`, 512 B)
 
-Extracted strictly from 8 training-split turbulent mid-rollout snapshots ([`experiments/raw/equations_mhd_v2.tex`](experiments/raw/equations_mhd_v2.tex), [`experiments/raw/weights_512b_v2.h`](experiments/raw/weights_512b_v2.h)):
+Extracted strictly from 8 training-split turbulent mid-rollout snapshots ([`experiments/raw/equations_mhd_v2.tex`](experiments/raw/equations_mhd_v2.tex), [`experiments/raw/weights_512b_v2.h`](experiments/raw/weights_512b_v2.h)), yielding reversible electromotive force ($\boldsymbol{\mathcal{E}}$), velocity curl potential ($\boldsymbol{\Psi}^u$), and isotropic turbulent viscosity/resistivity ($\nu_{\omega,\mathrm{iso}}, \eta_{\mathrm{iso}}$) with emergent turbulent magnetic Prandtl number $\mathrm{Pm}_t = \nu_{\omega,\mathrm{iso}}/\eta_{\mathrm{iso}} \approx 1.80$:
 
 $$\boldsymbol{\mathcal{E}} = \Delta_{\mathrm{cut}}\omega_\Delta\Big(+0.1233\,\tilde{\boldsymbol{\mathcal{L}}}^{\mathcal{E}}_{\mathrm{Germ}} + 0.0223\,\hat{\mathbf{j}}_h\Big)$$
 
@@ -97,13 +133,14 @@ Evaluated zero-retrain (`Abl-7`), it achieves `0.1530` on ID R1–R3 (**15.45%**
 
 ---
 
+<a id="quad-kernel-lean-4-formal-verification"></a>
 ## Quad-Kernel Lean 4 Formal Verification
 
-- **Complete Proof & Theorem Guide:** [`lean/FrontierLab/README.md`](lean/FrontierLab/README.md) (module map, theorem-by-theorem reference for all 111/111 active theorems, and replay commands).
+- **Complete Proof & Theorem Guide:** [`lean/FrontierLab/README.md`](lean/FrontierLab/README.md) (module map, theorem-by-theorem reference for all 111/111 active theorems + concrete `RatQ` witness, and replay commands).
 
-All **111/111** active specification theorems (**75 core** + **36 MHD**) pass fresh-environment replay in `leanprover/lean4:v4.14.0` (pure `Init`, without Mathlib or `sorry`, transitive axioms `⊆ {propext, Classical.choice, Quot.sound}`):
+All **111/111** active specification theorems (**75 core** + **36 MHD**) pass fresh-environment replay in `leanprover/lean4:v4.14.0` (`10` pure-`Init` proof submodules + `1` elaboration-only tactic submodule, without Mathlib or `sorry`, transitive axioms `⊆ {propext, Classical.choice, Quot.sound}`):
 
-| Kernel | Role | Exit | Clean Time | Verified Output |
+| Proof Kernel | Role | Exit | Clean Time | Verified Output |
 | :--- | :--- | ---: | ---: | :--- |
 | `lean v4.14.0` (C++) | Official compiler (`lake build`) | 0 | 35.23 s | 3,367 constants, 1,167 theorems, 0 `sorry` |
 | `nanoda_bin v0.4.33` | Independent Rust kernel (`lean4export` 3.1.0) | 0 | 1.74 + 1.82 s | 3,757 declarations, 0 type-checking errors |
@@ -119,7 +156,7 @@ Lean 4 certifies exact ordered-field algebra (instantiated over $\mathbb{Q}$), s
 ```text
 kilobyte-models-with-exact-geometry/
 ├── src/              # models/, baselines/, kernels/ (AVX-512 & sm_90 CUDA), data/, math specs
-├── lean/             # FrontierLab/ (11 pure-Init Lean 4 submodules), kernels/, audit_tools/
+├── lean/             # FrontierLab/ (10 pure-Init + 1 tactic Lean 4 submodules), kernels/, audit_tools/
 ├── experiments/      # raw/ (ID + 256³ OOD JSONs, checksums, headers), run_plans/, runner & stats
 ├── figures/          # Editorial color vector PDFs & PNGs (fig1–fig6)
 ├── paper/            # neurips_arxiv.sty, references.bib, main.tex, main.pdf
@@ -130,17 +167,20 @@ kilobyte-models-with-exact-geometry/
 
 ---
 
+<a id="reproducibility"></a>
 ## Reproducibility
 
 ```bash
-# 1. Verify dataset and experimental SHA-256 manifests
-(cd experiments/raw && shasum -a 256 -c LOCAL_POST_TEARDOWN_SHA256SUMS.txt)
+# 1. Verify experimental SHA-256 manifests
+#    Wave-1 ID/ablation/Pareto summaries (excluding the 2 OOD summary files updated in Wave-2 below):
+(cd experiments/raw && grep -v 'summary_ood\.' LOCAL_POST_TEARDOWN_SHA256SUMS.txt | shasum -a 256 -c -)
+#    Full Wave-2 256³ OOD-1/2 & 100 τ₀ OOD-3 manifest (43/43 files):
 (cd experiments/raw && shasum -a 256 -c OOD256_WAVE2_SHA256SUMS.txt)
 
 # 2. Run Python unit & kernel parity tests
 .venv/bin/pytest -q
 
-# 3. Replay all 4 Lean 4.14.0 kernels from scratch
+# 3. Replay all 4 Lean 4.14.0 proof kernels from scratch
 MACOSX_DEPLOYMENT_TARGET=14.0 lean/kernels/run_triple_kernel.sh \
   lean/FrontierLab FrontierLab --fresh-leaf FrontierLabVerify
 
@@ -157,6 +197,7 @@ python3 -B scripts/make_schematics.py
 
 ---
 
+<a id="verification-reports-and-compute-summary"></a>
 ## Verification Reports and Compute Summary
 
 - Design verification: [`audits/DESIGN_AUDIT_R1_R2.md`](audits/DESIGN_AUDIT_R1_R2.md)
@@ -166,10 +207,10 @@ python3 -B scripts/make_schematics.py
 - Compute receipt (cumulative 11.93 node-hours, $245.52, 0 active cloud instances): [`audits/ORX_COMPUTE_RECEIPT.md`](audits/ORX_COMPUTE_RECEIPT.md)
 - Manuscript & repository sign-off: [`audits/FINAL_AUDIT_CERTIFICATE.md`](audits/FINAL_AUDIT_CERTIFICATE.md)
 
-**Scope notes:** DNS covers periodic, zero-mean-field, incompressible resistive MHD ($Re_\lambda \approx 43\text{--}67$ ID for $\mathrm{Pm} \le 1$, $25\text{--}34$ for R3c, $79\text{--}108$ for OOD-1, $28\text{--}38$ for OOD-2b). Metriplectic models run fp64 stepping with fp32 closure weights while baselines run fp32. All 3 OOD-1/R2 trajectories that required 2.5× CFL substep refinement match trajectory 0 snapshot times within `1.71e-3`.
+**Scope notes:** DNS covers periodic, zero-mean-field, incompressible resistive MHD (Taylor-scale Reynolds number $\mathrm{Re}_\lambda \approx 43\text{--}67$ ID for $\mathrm{Pm} \le 1$, $25\text{--}34$ for R3c, $79\text{--}108$ for OOD-1, $28\text{--}38$ for OOD-2b). Metriplectic models run fp64 stepping with fp32 closure weights while baselines run fp32. All 3 OOD-1/R2 trajectories that required 2.5× CFL substep refinement match trajectory 0 snapshot times within `1.71e-3`.
 
 ---
 
 ## AI Assistance & Verification Disclosure
 
-AI systems — specifically **Gemini 4 Neon (XHigh)** (planning, formalization, synthesis, and verification) and **Gemini Helium (XHigh)** (parallel implementation and auditing) — were extensively used for mathematical formalization, Lean 4 proof drafting, code generation, experimental automation, and manuscript preparation. Every active formal theorem (**111/111**) was machine-checked across four independent Lean 4 kernels (`lean v4.14.0`, Rust `nanoda_bin v0.4.33`, `lean4checker`, and `lean4lean`) without `sorry` or custom axioms, and every empirical number was generated by executed DNS, PyTorch, C, and CUDA runs cross-audited against raw SHA-256-indexed JSON artifacts.
+The author conceived and directed this work with extensive assistance from AI systems — specifically **Gemini 4 Neon (XHigh)** (planning, formalization, synthesis, and verification) and **Gemini Helium (XHigh)** (parallel implementation and auditing) — across Lean 4 proof drafting, code generation, experimental automation, and manuscript preparation. Every active formal theorem (**111/111**) was machine-checked across four independent Lean 4 proof-checking kernels (`lean v4.14.0`, Rust `nanoda_bin v0.4.33`, `lean4checker`, and `lean4lean`) without `sorry` or custom axioms, and every empirical number was generated by executed DNS, PyTorch, C, and CUDA runs cross-audited against raw SHA-256-indexed JSON artifacts.

@@ -4,19 +4,19 @@ Pure `Init` Lean 4 (`leanprover/lean4:v4.14.0`) formal verification suite for th
 
 ## Proof Architecture & Quad-Kernel Summary
 
-- **Specification coverage:** **111/111** active specification theorems from [src/lean_theorem_spec.md](../../src/lean_theorem_spec.md) (**75** Domain-General Core + **36** 3D Helical MHD Domain `B1`--`B9`), plus the concrete non-vacuous step witness [`validMhdStep_witness_ratQ`](FrontierLab/Domain/MHD.lean#L2627) (**37** public theorems in `FrontierLab.Domain.MHD`).
+- **Specification coverage:** **111/111** active specification theorems from [`src/lean_theorem_spec.md`](../../src/lean_theorem_spec.md) (**75** Domain-General Core + **36** 3D Helical MHD Domain `B1`–`B9`), plus the concrete non-vacuous step witness [`validMhdStep_witness_ratQ`](FrontierLab/Domain/MHD.lean#L2627) (**37** public theorems in `FrontierLab.Domain.MHD`).
 - **Environment size:** **3,367** project constants (**1,167** `thmInfo`, **2,043** `defnInfo`, **25** `inductInfo`, **47** `ctorInfo`, **25** `recInfo`, **0** `opaqueInfo`, and **60** compiler-IR-only `._spec_*`/`._elambda_*` `axiomInfo` nodes with **0** proof or user-definition references) across **11** submodules, root [`FrontierLab.lean`](FrontierLab.lean), and fresh-leaf checker [`FrontierLabVerify.lean`](FrontierLabVerify.lean).
 - **Four independent kernels (clean zero-cache replay, `0` discrepancies vs. Round 1):**
   1. **`lean` / `lake build` (`v4.14.0`, C++):** clean cold build (`35.23 s`, `0` `sorry` warnings).
-  2. **`lean4export` + `nanoda_bin` (`v0.4.33`, Rust):** `1,492` root exports (`36,599,336 B`, NDJSON `3.1.0`), **3,757 declarations typechecked** (`1.82 s`, `0` typechecker errors, `unpermitted_axiom_hard_error: true`).
+  2. **`lean4export` + `nanoda_bin` (`v0.4.33`, Rust):** `1,492` root exports (`36,599,336 B`, NDJSON `3.1.0`, `1.74 s`), **3,757 declarations typechecked** (`1.82 s`, `0` typechecker errors, `unpermitted_axiom_hard_error: true`).
   3. **`lean4checker` (`v4.14.0`, `.olean` replay):** verified all 12 `FrontierLab*` modules (`9.29 s`) and `--fresh FrontierLabVerify` from an empty environment (`55.84 s`).
   4. **`lean4lean` (`v4.14.0-compat`, Lean-in-Lean):** verified all 12 `FrontierLab*` modules (`19.19 s`) and `--fresh FrontierLabVerify` from an empty environment (`102.31 s`).
 
-Full audit transcripts, adversarial kernel self-tests, and SHA-256 manifests live in [audits/TRIPLE_KERNEL_AUDIT_R1_R2.md](../../audits/TRIPLE_KERNEL_AUDIT_R1_R2.md) and [experiments/raw/triple_kernel_audit.json](../../experiments/raw/triple_kernel_audit.json).
+Full audit transcripts, adversarial kernel self-tests, and SHA-256 manifests live in [`audits/TRIPLE_KERNEL_AUDIT_R1_R2.md`](../../audits/TRIPLE_KERNEL_AUDIT_R1_R2.md) and [`experiments/raw/triple_kernel_audit.json`](../../experiments/raw/triple_kernel_audit.json).
 
 ## Module Inventory
 
-All counts below are from `env_axiom_audit.per_module_counts` in [triple_kernel_audit.json](../../experiments/raw/triple_kernel_audit.json). Every submodule imports only pure `Init` except [`FrontierLab/PolyRingTactic.lean`](FrontierLab/PolyRingTactic.lean), which isolates `import Lean` elaboration code so exported proof terms contain zero `Lean.*` constants.
+All counts below are from `env_axiom_audit.per_module_counts` in [`triple_kernel_audit.json`](../../experiments/raw/triple_kernel_audit.json). Every submodule imports only pure `Init` except [`FrontierLab/PolyRingTactic.lean`](FrontierLab/PolyRingTactic.lean), which isolates `import Lean` elaboration code so exported proof terms contain zero `Lean.*` constants.
 
 | Module | Lines | Total | `thmInfo` | `defnInfo` | `axiomInfo` (IR-only) | `opaqueInfo` | Summary |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
@@ -28,7 +28,7 @@ All counts below are from `env_axiom_audit.per_module_counts` in [triple_kernel_
 | [`FrontierLab/AlgebraAndSymmetry.lean`](FrontierLab/AlgebraAndSymmetry.lean) | 1,791 | 769 | 227 | 498 | 14 | 0 | 8-multiplication de Groote product plus $D_4$ group theory, Burnside's lemma, and character orthogonality. |
 | [`FrontierLab/MetriplecticV2.lean`](FrontierLab/MetriplecticV2.lean) | 1,943 | 533 | 201 | 301 | 19 | 0 | Abstract `GenericSystem`, multi-step Cayley $S^2$, fixed points, Lyapunov telescoping, contraction, and `Spin(3)` spinor lift. |
 | [`FrontierLab/GenericMetriplectic.lean`](FrontierLab/GenericMetriplectic.lean) | 575 | 160 | 57 | 89 | 11 | 0 | Core Module 2 (11 spec theorems): division-free skew/PSD lemmas, First/Second Laws, Casimirs, direct sums, sparse routing, and witnesses. |
-| [`FrontierLab/CliffordV2.lean`](FrontierLab/CliffordV2.lean) | 1,403 | 258 | 90 | 159 | 3 | 0 | Core Module 3 (34 spec theorems): full 8D $\mathrm{Cl}_{3,0}$, parity & `Spin(3)`, Rodrigues--Cayley equivalence, Lyapunov, Cayley--Boris, and Banach contraction. |
+| [`FrontierLab/CliffordV2.lean`](FrontierLab/CliffordV2.lean) | 1,403 | 258 | 90 | 159 | 3 | 0 | Core Module 3 (34 spec theorems): full 8D $\mathrm{Cl}_{3,0}$, parity & `Spin(3)`, Rodrigues–Cayley equivalence, Lyapunov, Cayley–Boris, and Banach contraction. |
 | [`FrontierLab/SymmetryAndXRay.lean`](FrontierLab/SymmetryAndXRay.lean) | 1,774 | 179 | 73 | 105 | 1 | 0 | Core Module 4 (16 spec theorems): de Groote 8-mult, `O(C)`/`SO(3)`/`S_C`/`B_C` gauge invariance, $n$-dim Schur/Hadamard, Shaw ratio, and Frobenius truncation. |
 | [`FrontierLab/Domain/MHD.lean`](FrontierLab/Domain/MHD.lean) | 2,731 | 370 | 166 | 186 | 9 | 0 | Domain Slot B (36 spec theorems + `validMhdStep_witness_ratQ`): periodic SBP MHD operators, $\mathrm{Cl}_{3,0}$ dual contractions, $4/h_{\mathrm{grid}}^2$ curl-curl bound, local reservoir laws, 4-stage hybrid composition, and rational backscatter witnesses. |
 | **Total (11 submodules + [`FrontierLab.lean`](FrontierLab.lean) / [`FrontierLabVerify.lean`](FrontierLabVerify.lean))** | **12,614** | **3,367** | **1,167** | **2,043** | **60** | **0** | Plus `25` `inductInfo`, `47` `ctorInfo`, and `25` `recInfo`. |
@@ -79,12 +79,12 @@ All counts below are from `env_axiom_audit.per_module_counts` in [triple_kernel_
 | 36 | Clifford (`C2`) | `cl30_parity_commutes_rotor` | [`CliffordV2.lean#L312`](FrontierLab/CliffordV2.lean#L312) | Grade involution (spatial parity) commutes with every `Spin(3)` rotor sandwich. |
 | 37 | Clifford (`C3`) | `cayley_rodrigues_equiv` | [`CliffordV2.lean#L402`](FrontierLab/CliffordV2.lean#L402) | Equivalence of $\mathrm{Cl}^+_{3,0}$ Cayley sandwich and sqrt-free `rodriguesCayley`. |
 | 38 | Clifford (`C3`) | `cayley_rodrigues_compact_equiv` | [`CliffordV2.lean#L441`](FrontierLab/CliffordV2.lean#L441) | Equivalence of `rodriguesCayley` and compact fused `rodriguesCayleyCompact`. |
-| 39 | Clifford (`C3`) | `cayley_rodrigues_equiv_ratQ` | [`CliffordV2.lean#L484`](FrontierLab/CliffordV2.lean#L484) | Concrete `RatQ` instantiation of both Rodrigues--Cayley equivalences. |
+| 39 | Clifford (`C3`) | `cayley_rodrigues_equiv_ratQ` | [`CliffordV2.lean#L484`](FrontierLab/CliffordV2.lean#L484) | Concrete `RatQ` instantiation of both Rodrigues–Cayley equivalences. |
 | 40 | Clifford (`C3`) | `cayley_step_diff_normSq` | [`CliffordV2.lean#L490`](FrontierLab/CliffordV2.lean#L490) | Exact Cayley step displacement squared norm (denominator power 1, not 2). |
 | 41 | Clifford (`C3`) | `normSq_comm_eq_four_cross` | [`CliffordV2.lean#L548`](FrontierLab/CliffordV2.lean#L548) | `‖[m, H]‖² = 4 ‖m × H‖²` in $\mathrm{Cl}^+_{3,0}$. |
 | 42 | Clifford (`C3`) | `llgOmega_cross_normSq` | [`CliffordV2.lean#L555`](FrontierLab/CliffordV2.lean#L555) | `‖ω_LLG × m‖² = (γ² + α² ‖m‖²) ‖m × H‖²`. |
 | 43 | Clifford (`C3`) | `cayley_llg_linear_work_eq` | [`CliffordV2.lean#L562`](FrontierLab/CliffordV2.lean#L562) | Exact discrete work identity where gyroscopic parameter `γ` cancels identically. |
-| 44 | Clifford (`C4a`) | `discrete_cayley_lyapunov_descent` | [`CliffordV2.lean#L731`](FrontierLab/CliffordV2.lean#L731) | Discrete-time quadratic Lyapunov free-energy descent for Rodrigues--Cayley steps. |
+| 44 | Clifford (`C4a`) | `discrete_cayley_lyapunov_descent` | [`CliffordV2.lean#L731`](FrontierLab/CliffordV2.lean#L731) | Discrete-time quadratic Lyapunov free-energy descent for Rodrigues–Cayley steps. |
 | 45 | Clifford (`C4b`) | `discrete_cayley_lyapunov_rate` | [`CliffordV2.lean#L773`](FrontierLab/CliffordV2.lean#L773) | Quantitative discrete Lyapunov descent rate bounded in commutator norm `‖[m, H]‖²`. |
 | 46 | Clifford (`C4b`) | `discrete_cayley_lyapunov_strict_descent` | [`CliffordV2.lean#L844`](FrontierLab/CliffordV2.lean#L844) | Strict free-energy drop when `α > 0` and `[m, H] ≠ 0`. |
 | 47 | Clifford (`C5`) | `discrete_fixed_point_iff_general` | [`CliffordV2.lean#L894`](FrontierLab/CliffordV2.lean#L894) | For `h ≠ 0`, `rodriguesCayley h w m = m ↔ w × m = 0`. |
@@ -99,12 +99,12 @@ All counts below are from `env_axiom_audit.per_module_counts` in [triple_kernel_
 | 56 | Clifford (`C9`) | `contraction_fixed_point_unique` | [`CliffordV2.lean#L1308`](FrontierLab/CliffordV2.lean#L1308) | Uniqueness of fixed point for any strict contraction (`L < 1`). |
 | 57 | Clifford (`C9`) | `contraction_iterate_bound` | [`CliffordV2.lean#L1325`](FrontierLab/CliffordV2.lean#L1325) | Geometric iterate error decay `d(T^k x, x*) ≤ L^k d(x, x*)`. |
 | 58 | Clifford (`C9`) | `contraction_residual_bound` | [`CliffordV2.lean#L1342`](FrontierLab/CliffordV2.lean#L1342) | A-posteriori residual bound relating `d(x, x*)` to `d(x, T x)`. |
-| 59 | Clifford (Witness) | `clifford_v2_witness_ratQ` | [`CliffordV2.lean#L1359`](FrontierLab/CliffordV2.lean#L1359) | Concrete `RatQ` witness with non-fixed Rodrigues--Cayley step and strict free-energy drop. |
+| 59 | Clifford (Witness) | `clifford_v2_witness_ratQ` | [`CliffordV2.lean#L1359`](FrontierLab/CliffordV2.lean#L1359) | Concrete `RatQ` witness with non-fixed Rodrigues–Cayley step and strict free-energy drop. |
 | 60 | Sym/X-Ray (`4.1`) | `de_groote_two_mul_exact` | [`SymmetryAndXRay.lean#L40`](FrontierLab/SymmetryAndXRay.lean#L40) | Division-free `de_groote_two_mul a b = 2 * (a * b)` in $\mathrm{Cl}^+_{3,0}(R)$. |
-| 61 | Sym/X-Ray (`4.1`) | `de_groote_8mult_exact` | [`SymmetryAndXRay.lean#L44`](FrontierLab/SymmetryAndXRay.lean#L44) | Exact 8-multiplication Howell--Lafon / de Groote product over any `OrderedField R`. |
+| 61 | Sym/X-Ray (`4.1`) | `de_groote_8mult_exact` | [`SymmetryAndXRay.lean#L44`](FrontierLab/SymmetryAndXRay.lean#L44) | Exact 8-multiplication Howell–Lafon / de Groote product over any `OrderedField R`. |
 | 62 | Sym/X-Ray (`4.1`) | `de_groote_8mult_exact_ratQ` | [`SymmetryAndXRay.lean#L48`](FrontierLab/SymmetryAndXRay.lean#L48) | Concrete `RatQ` instantiation of the 8-multiplication product. |
 | 63 | Sym/X-Ray (`S1a`) | `principal_axis_gauge_invariance` | [`SymmetryAndXRay.lean#L123`](FrontierLab/SymmetryAndXRay.lean#L123) | Channel-space `O(C)` gauge invariance of multi-channel norm, coupling, and shared-`ω` Cayley. |
-| 64 | Sym/X-Ray (`S1b`) | `spin_so3_gauge_equivariance_cayley` | [`SymmetryAndXRay.lean#L234`](FrontierLab/SymmetryAndXRay.lean#L234) | Spin-fiber `SO(3)` equivariance of per-channel nonlinear Rodrigues--Cayley updates. |
+| 64 | Sym/X-Ray (`S1b`) | `spin_so3_gauge_equivariance_cayley` | [`SymmetryAndXRay.lean#L234`](FrontierLab/SymmetryAndXRay.lean#L234) | Spin-fiber `SO(3)` equivariance of per-channel nonlinear Rodrigues–Cayley updates. |
 | 65 | Sym/X-Ray (`4.2`) | `perm_equivariance_per_channel_cayley` | [`SymmetryAndXRay.lean#L470`](FrontierLab/SymmetryAndXRay.lean#L470) | Channel-permutation `S_C` equivariance of per-channel Cayley updates. |
 | 66 | Sym/X-Ray (`4.2`) | `signed_perm_state_equivariance_cayley` | [`SymmetryAndXRay.lean#L482`](FrontierLab/SymmetryAndXRay.lean#L482) | Signed-permutation `B_C` equivariance of per-channel Cayley updates. |
 | 67 | Sym/X-Ray (`S2a`) | `det_eq_pivot_mul_schur` | [`SymmetryAndXRay.lean#L1080`](FrontierLab/SymmetryAndXRay.lean#L1080) | Schur-complement determinant factorization: `det(A) = A₀₀ · det(S)`. |
@@ -141,7 +141,7 @@ All counts below are from `env_axiom_audit.per_module_counts` in [triple_kernel_
 | 93 | `B7` | `rank2Cayley_norm_preserving` | [`Domain/MHD.lean#L1062`](FrontierLab/Domain/MHD.lean#L1062) | Rank-2 Cayley step preserves `‖z‖²` identically for orthogonal `x ⊥ y`. |
 | 94 | `B7` | `rank2Cayley_reversible` | [`Domain/MHD.lean#L1088`](FrontierLab/Domain/MHD.lean#L1088) | Exact time reversibility of `rank2CayleyStep` under `τ ↦ -τ`. |
 | 95 | `B7` | `rank2Cayley_implicit_midpoint` | [`Domain/MHD.lean#L1042`](FrontierLab/Domain/MHD.lean#L1042) | `rank2CayleyStep` satisfies the exact implicit-midpoint relation. |
-| 96 | `B7` | `factoredPSD_cauchy_schwarz` | [`Domain/MHD.lean#L1195`](FrontierLab/Domain/MHD.lean#L1195) | Factored PSD Cauchy--Schwarz operator bound for non-negative weights `λ_j ≥ 0`. |
+| 96 | `B7` | `factoredPSD_cauchy_schwarz` | [`Domain/MHD.lean#L1195`](FrontierLab/Domain/MHD.lean#L1195) | Factored PSD Cauchy–Schwarz operator bound for non-negative weights `λ_j ≥ 0`. |
 | 97 | `B7` | `blockSkewMhd_isSkew` | [`Domain/MHD.lean#L1336`](FrontierLab/Domain/MHD.lean#L1336) | Coupled reversible MHD block operator `blockSkewMhd` is identically skew-symmetric. |
 | 98 | `B7` | `skewRelaxRK2_gamma_bounds` | [`Domain/MHD.lean#L1362`](FrontierLab/Domain/MHD.lean#L1362) | `skewRelaxRK2` relaxation factor satisfies `γ_rev ∈ (0, 1]`. |
 | 99 | `B7` | `skewRelaxRK2_norm_preserving` | [`Domain/MHD.lean#L1381`](FrontierLab/Domain/MHD.lean#L1381) | `skewRelaxRK2` preserves `‖Z‖²` identically for any skew `A` and any `τ`. |
@@ -150,7 +150,7 @@ All counts below are from `env_axiom_audit.per_module_counts` in [triple_kernel_
 | 102 | `B7` | `mhd_s3_rho_diss_bounds` | [`Domain/MHD.lean#L1706`](FrontierLab/Domain/MHD.lean#L1706) | Shared-`τ_eff` dissipation deposit factor bounds: `ρ ∈ [½ τ_eff, τ_eff]`. |
 | 103 | `B7b` | `orthProj_energy_nonincreasing` | [`Domain/MHD.lean#L2025`](FrontierLab/Domain/MHD.lean#L2025) | Self-adjoint idempotent projection `P_clean = P_{2/3} P_spec` yields `Q_filt ≥ 0`. |
 | 104 | `B8` | `relaxation_rk4_energy_exact` | [`Domain/MHD.lean#L2056`](FrontierLab/Domain/MHD.lean#L2056) | Guarded relaxation-RK4 (`S1`) exact norm preservation. |
-| 105 | `B8` | `crankNicolson_contraction` | [`Domain/MHD.lean#L2073`](FrontierLab/Domain/MHD.lean#L2073) | Spectral Crank--Nicolson factor satisfies `c² ≤ 1` for `τ, ν, k² ≥ 0`. |
+| 105 | `B8` | `crankNicolson_contraction` | [`Domain/MHD.lean#L2073`](FrontierLab/Domain/MHD.lean#L2073) | Spectral Crank–Nicolson factor satisfies `c² ≤ 1` for `τ, ν, k² ≥ 0`. |
 | 106 | `B8` | `mhd_les_global_non_blowup` | [`Domain/MHD.lean#L2121`](FrontierLab/Domain/MHD.lean#L2121) | Global unforced non-blow-up certificate for any valid MHD-LES trajectory. |
 | 107 | `B8` | `mhd_full_4stage_valid` | [`Domain/MHD.lean#L2152`](FrontierLab/Domain/MHD.lean#L2152) | Four-stage hybrid composition chaining `(S1) → (S2a) → (S2b) → (S3) → (S4)` into `ValidMhdStep`. |
 | 108 | `B8c` | `mhd_les_global_non_blowup_composed` | [`Domain/MHD.lean#L2205`](FrontierLab/Domain/MHD.lean#L2205) | Instantiated global unforced non-blow-up for the composed 4-stage stepper. |
@@ -181,7 +181,7 @@ To repeat the blind zero-cache cold replay into an isolated temp directory (copy
 ## Formal-to-Runtime Scope Boundary
 
 - **Exact algebra vs. floating point:** Proofs hold over exact `CommRing`, `OrderedCommRing`, and `OrderedField` types (instantiated concretely over `Int`, `RatQ`, `F2`, and `GaussQ`). Runtime PyTorch/C/CUDA implementations execute in IEEE-754 `fp64`/`fp32`, so empirical conservation and divergence bounds reflect machine rounding rather than zero arithmetic error.
-- **Discrete operator boundary:** In [`mhd_full_4stage_valid`](FrontierLab/Domain/MHD.lean#L2152), stage-internal local increments satisfy finite-difference solenoidality `V_fd.divOp (Δu) = V_fd.divOp (Δb) = 0`, while step-boundary solenoidality is stated for the spectral divergence operator `divSpec` under explicit interface hypotheses (`hS1`, `hS2b`, `hS4`) modeling spectral RRK4, optional `S2b`, and spectral projection / Crank--Nicolson.
+- **Discrete operator boundary:** In [`mhd_full_4stage_valid`](FrontierLab/Domain/MHD.lean#L2152), stage-internal local increments satisfy finite-difference solenoidality `V_fd.divOp (Δu) = V_fd.divOp (Δb) = 0`, while step-boundary solenoidality is stated for the spectral divergence operator `divSpec` under explicit interface hypotheses (`hS1`, `hS2b`, `hS4`) modeling spectral RRK4, optional `S2b`, and spectral projection / Crank–Nicolson.
 - **Scoped guarantees:** [`mhd_les_forced_energy_budget`](FrontierLab/Domain/MHD.lean#L2245) establishes a finite-horizon linear $O(T_n)$ bound under bounded power input (not a time-uniform absorbing ball), and [`mhd_reversible_backscatter_helicity_neutral`](FrontierLab/Domain/MHD.lean#L2282) applies strictly to `rank2CayleyStep` (`S2b`) on the Casimir-orthogonal subspace.
 - **Witness note:** [`validMhdStep_witness_ratQ`](FrontierLab/Domain/MHD.lean#L2627) sets `S2a = id` with nontrivial `S3` dissipation; strictly nontrivial `RatQ` backscatter witnesses for `S2a` and `S2b` are proved separately in [`mhd_backscatter_witness_ratQ`](FrontierLab/Domain/MHD.lean#L2294).
 - **Compiler-IR axioms:** The `60` `axiomInfo` nodes counted by `env_axiom_audit` are Lean 4.14.0 codegen artifacts (`._spec_*`/`._elambda_*` on non-numeric identifiers) with zero references from any proof or user definition and zero exported to `nanoda_bin`.

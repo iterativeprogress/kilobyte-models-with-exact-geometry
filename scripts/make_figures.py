@@ -460,13 +460,13 @@ def plot_fig3_pareto_id(data_dir: Path, out_dir: Path, audit_md: Path = DEFAULT_
     ax_par.set_xticks([1e2, 1e3, 1e4, 1e5, 1e6])
     ax_par.set_xticklabels(["$10^2$", "$10^3$", "$10^4$", "$10^5$", "$10^6$"])
     ax_par.xaxis.set_minor_formatter(NullFormatter())
-    ax_par.set_xlabel("FP32 Parameters (log scale)")
+    ax_par.set_xlabel("Trainable FP32 Parameters (log scale)")
     ax_par.set_ylabel("ID $R_1$–$R_3$ $J_{\\mathrm{LES}}$ (lower is better)")
     ax_par.set_title("Accuracy vs. Footprint ($R_1$–$R_3$)")
     par_key = [
         Line2D([0], [0], marker="o", color=PALETTE["navy"], markerfacecolor=PALETTE["navy"], markeredgecolor=PALETTE["ink"], markersize=4.4, lw=1.2, label="$n{=}5$ primary"),
         Line2D([0], [0], marker="o", color=PALETTE["navy"], markerfacecolor=PALETTE["white"], markeredgecolor=PALETTE["navy"], markersize=4.0, lw=1.0, label="$n{=}1$ tier"),
-        Line2D([0], [0], marker="s", color="None", markerfacecolor=PALETTE["amber"], markeredgecolor=PALETTE["ink"], markersize=4.0, label="$n{=}3$ baseline"),
+        Line2D([0], [0], marker="s", color="None", markerfacecolor=PALETTE["slate_light"], markeredgecolor=PALETTE["ink"], markersize=4.0, label="multi-seed baseline"),
     ]
     ax_par.legend(handles=par_key, loc="lower left", fontsize=5.45, borderpad=0.22, handletextpad=0.35)
     add_subtle_grid(ax_par, axis="y")
@@ -529,7 +529,7 @@ def plot_fig3_pareto_id(data_dir: Path, out_dir: Path, audit_md: Path = DEFAULT_
         ("B0_spectral", "B0$_{\\mathrm{spec}}$ Unclosed Spec.", extra_comps["B0_spectral"], "raw"),
         ("B3", "B3 3D FNO (822K, $n{=}3$)", primary_comps["B3"], "holm"),
         ("B7", "B7 Unconstr. Cl$_{3,0}$ (16.4K)", primary_comps["B7"], "holm"),
-        ("B6", "B6 GENERIC-FNO (surv. $n{=}4$)", primary_comps["B6"], "holm"),
+        ("B6", "B6 GENERIC-FNO (4/200 surv.)", primary_comps["B6"], "holm"),
         ("B5", "B5 3D Swin (2.01M, $n{=}3$)", primary_comps["B5"], "holm"),
         ("B4", "B4 CNextU-Net† (2.43M, $n{=}3$)", primary_comps["B4"], "holm"),
     ]
@@ -571,7 +571,7 @@ def plot_fig3_pareto_id(data_dir: Path, out_dir: Path, audit_md: Path = DEFAULT_
     ax_for.set_xlim(-0.118, 0.105)
     ax_for.set_xticks([-0.10, -0.08, -0.06, -0.04, -0.02, 0.0, 0.02])
     ax_for.set_ylim(-1.18, len(forest_specs) + 0.10)
-    ax_for.set_xlabel("Paired Difference $\\Delta J_{\\mathrm{LES}}$ (cluster bootstrap 95% CI, $n_{\\mathrm{traj}}{=}30$)")
+    ax_for.set_xlabel("Paired Difference $\\Delta J_{\\mathrm{LES}}$ (cluster bootstrap 95% CI, $n_{\\mathrm{traj}}{=}30$; B6: 4)")
     ax_for.set_title("Paired Inference on ID $R_1$–$R_3$ (7-way Holm $p_H$; raw $p$ on extras)", pad=6.5)
     add_subtle_grid(ax_for, axis="x")
     despine(ax_for)
@@ -618,7 +618,7 @@ def plot_fig4_ood256_stability(data_dir: Path, out_dir: Path) -> Dict[str, Path]
     spec_fp32_ood_divs = [
         float(v["max_div_spec"])
         for k, v in all_ood.items()
-        if (not k.startswith("MHD-")) and k != "B0_FD" and v["max_div_spec"] is not None
+        if (not k.startswith("MHD-")) and k not in ("B0_FD", "B6") and v["max_div_spec"] is not None
     ]
     if not spec_fp32_ood_divs:
         spec_fp32_ood_divs = [
@@ -642,7 +642,7 @@ def plot_fig4_ood256_stability(data_dir: Path, out_dir: Path) -> Dict[str, Path]
     cons_rows.extend([
         ("MHD-64K stress\n($32^3$ $100\\tau_0$, 5/5)", max(m["max_ledger_drift_100t"] for m in m64_100), max(m["max_div_spec_100t"] for m in m64_100), max(m["max_q_filt_ratio_100t"] for m in m64_100)),
         ("MHD-512B X-Ray stress\n($32^3$ $100\\tau_0$, $n{=}1$)", m512_100["max_ledger_drift_100t"], m512_100["max_div_spec_100t"], m512_100["max_q_filt_ratio_100t"]),
-        ("OOD B0$_{\\mathrm{spec}}$, B1–B7\n(fp32, no ledger)", None, max(spec_fp32_ood_divs), None),
+        ("OOD B0$_{\\mathrm{spec}}$, B1–B5, B7\n(fp32, no ledger)", None, max(spec_fp32_ood_divs), None),
     ])
 
     fig, (ax_o, ax_c) = plt.subplots(
@@ -712,7 +712,7 @@ def plot_fig4_ood256_stability(data_dir: Path, out_dir: Path) -> Dict[str, Path]
     y_c = np.arange(len(cons_rows))[::-1].astype(np.float64)
     ax_c.axvline(1e-12, color=PALETTE["navy_mid"], linestyle=":", linewidth=0.9, zorder=1)
     ax_c.text(
-        1.7e-12, y_c[0] + 0.48, "fp64 ($10^{-12}$)",
+        1.7e-12, y_c[0] + 0.48, "tol. ($10^{-12}$)",
         fontsize=5.15, color=PALETTE["navy_mid"], ha="left", va="bottom",
         bbox={"facecolor": PALETTE["white"], "edgecolor": "none", "pad": 0.35, "alpha": 1.0},
     )
@@ -754,9 +754,9 @@ def plot_fig4_ood256_stability(data_dir: Path, out_dir: Path) -> Dict[str, Path]
     ax_c.set_xlabel("Maximum Magnitude (log scale; lower is better)")
     ax_c.set_title("Conservation & Divergence Fidelity")
     cons_leg = [
-        Line2D([0], [0], marker="o", color="None", markerfacecolor=PALETTE["navy"], markeredgecolor=PALETTE["ink"], markeredgewidth=0.45, markersize=4.4, label="$\\Delta E_{\\mathrm{tot}}$ ledger drift"),
-        Line2D([0], [0], marker="s", color="None", markerfacecolor=PALETTE["teal"], markeredgecolor=PALETTE["ink"], markeredgewidth=0.45, markersize=4.2, label="$\\|\\nabla_{\\mathrm{spec}}\\cdot b\\|$ (Metriplectic, fp64)"),
-        Line2D([0], [0], marker="s", color="None", markerfacecolor=PALETTE["vermilion_bg"], markeredgecolor=PALETTE["vermilion_dark"], markeredgewidth=0.85, markersize=4.2, label="$\\|\\nabla_{\\mathrm{spec}}\\cdot b\\|$ (fp32 base)"),
+        Line2D([0], [0], marker="o", color="None", markerfacecolor=PALETTE["navy"], markeredgecolor=PALETTE["ink"], markeredgewidth=0.45, markersize=4.4, label="Rel. $\\Delta E_{\\mathrm{tot}}$ ledger drift"),
+        Line2D([0], [0], marker="s", color="None", markerfacecolor=PALETTE["teal"], markeredgecolor=PALETTE["ink"], markeredgewidth=0.45, markersize=4.2, label="$\\mathrm{div}_{\\mathrm{spec}}(\\bar{\\mathbf{u}},\\bar{\\mathbf{b}})$ (Metriplectic, fp64)"),
+        Line2D([0], [0], marker="s", color="None", markerfacecolor=PALETTE["vermilion_bg"], markeredgecolor=PALETTE["vermilion_dark"], markeredgewidth=0.85, markersize=4.2, label="$\\mathrm{div}_{\\mathrm{spec}}(\\bar{\\mathbf{u}},\\bar{\\mathbf{b}})$ (fp32 base)"),
         Line2D([0], [0], marker="^", color="None", markerfacecolor=PALETTE["amber"], markeredgecolor=PALETTE["ink"], markeredgewidth=0.45, markersize=4.6, label="$Q_{\\mathrm{filt}}/\\Delta E_{\\mathrm{diss}}$"),
     ]
     ax_c.legend(
@@ -890,26 +890,27 @@ def plot_fig5_ablations_xray(data_dir: Path, out_dir: Path) -> Dict[str, Path]:
     bits_b = float(st2["bits_before"])
     bits_a = float(st2["bits_after"])
     mdl_r = float(st2["mdl_compression_ratio"])
-    shaw = float(st2["shaw_cliff_summary"]["mdl_compression_rot_to_pa"])
+    tc_b = float(st2["tc_bits_before"])
+    tc_a = float(st2["tc_bits_after"])
+    tc_r = tc_b / tc_a
     ir_bytes = int(xray["ir_json"]["distilled_512b_bytes"])
     card = (
-        f"Distillation ($n_{{\\mathrm{{snap}}}}{{=}}{xray['xray_snapshot_count']}$):\n"
-        f"$r_G={st1['r_G_max']:.1f}$, gauge drift $={st2['bc_max_output_diff']:.1f}$\n"
-        f"MDL: {bits_b:,.0f}→{bits_a:,.0f} ({mdl_r:.2f}$\\times$)\n"
-        f"Shaw: {shaw:.2f}$\\times$, $\\mathrm{{Pm}}_t={pm_t:.2f}$\n"
-        f"{ir_bytes} B ({int(st3['active_symbolic_terms'])} active terms)"
+        f"X-Ray ($n_{{\\mathrm{{snap}}}}{{=}}{xray['xray_snapshot_count']}$, {ir_bytes} B, {int(st3['active_symbolic_terms'])} terms):\n"
+        f"$r_G={st1['r_G_max']:.1f}$, gauge drift $={st2['bc_max_output_diff']:.1f}$, $\\mathrm{{Pm}}_t={pm_t:.2f}$\n"
+        f"MDL: {bits_b:,.0f}→{bits_a:,.0f} bits ({mdl_r:.2f}$\\times$)\n"
+        f"Shaw TC: {tc_b:.1f}→{tc_a:.1f} bits ({tc_r:.2f}$\\times$)"
     )
     ax_x.text(
         0.02, 0.025, card,
-        transform=ax_x.transAxes, ha="left", va="bottom", fontsize=4.35, color=PALETTE["ink"],
+        transform=ax_x.transAxes, ha="left", va="bottom", fontsize=4.85, color=PALETTE["ink"],
         linespacing=1.18,
-        bbox={"boxstyle": "round,pad=0.18", "facecolor": CALLOUT_BG, "edgecolor": CALLOUT_EDGE, "linewidth": 0.55},
+        bbox={"boxstyle": "round,pad=0.20", "facecolor": CALLOUT_BG, "edgecolor": CALLOUT_EDGE, "linewidth": 0.55},
         zorder=7,
     )
 
     ax_x.set_yticks(y_x)
     ax_x.set_yticklabels([t[0] for t in term_rows], fontsize=5.8)
-    ax_x.set_xlim(-0.495, 0.270)
+    ax_x.set_xlim(-0.515, 0.270)
     ax_x.set_xticks([-0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2])
     ax_x.set_ylim(-0.68, len(term_rows) - 0.32)
     ax_x.set_xlabel("Dimensionless Coefficient Value")
@@ -1004,10 +1005,10 @@ def plot_fig6_silicon_hardware(data_dir: Path, out_dir: Path) -> Dict[str, Path]
     ax_lat.scatter([b_star], [lat_bstar_gpu], s=64, marker="*", color=PALETTE["navy"], edgecolors=PALETTE["white"], linewidths=0.45, zorder=8)
     ax_lat.annotate(
         f"$B^* = {b_star}$\n({lat_bstar_cpu:.2f} vs {lat_bstar_gpu:.2f} $\\mu$s)",
-        xy=(b_star, lat_bstar_gpu), xytext=(b_star * 0.14, 2100.0),
+        xy=(b_star, lat_bstar_gpu), xytext=(12.0, 44.0),
         fontsize=5.2, fontweight="bold", color=PALETTE["ink"], ha="center", va="center",
         bbox={"boxstyle": "round,pad=0.22", "facecolor": PALETTE["white"], "edgecolor": PALETTE["navy_border"], "linewidth": 0.58},
-        arrowprops={"arrowstyle": "->", "color": PALETTE["navy"], "lw": 0.65, "connectionstyle": "arc3,rad=-0.16"},
+        arrowprops={"arrowstyle": "->", "color": PALETTE["navy"], "lw": 0.65, "connectionstyle": "arc3,rad=0.10"},
         zorder=9,
     )
     ax_lat.annotate(
@@ -1037,7 +1038,7 @@ def plot_fig6_silicon_hardware(data_dir: Path, out_dir: Path) -> Dict[str, Path]
     ax_thr.annotate(
         f"Peak: {peak_thr_b:.2f}B pts/s\n({sp_bmax_vs_pt:.0f}$\\times$ PyTorch · {sp_bmax_vs_1t:.1f}$\\times$ 1T · {sp_bmax_vs_mt:.2f}$\\times$ MT)",
         xy=(b_max, cuda_map[int(b_max)][1]), xytext=(b_max * 0.00018, 1.35e10),
-        fontsize=4.75, fontweight="bold", color=PALETTE["navy"], ha="left", va="center",
+        fontsize=4.95, fontweight="bold", color=PALETTE["navy"], ha="left", va="center",
         bbox={"boxstyle": "round,pad=0.22", "facecolor": PALETTE["navy_bg"], "edgecolor": PALETTE["navy_border"], "linewidth": 0.58},
         arrowprops={"arrowstyle": "->", "color": PALETTE["navy"], "lw": 0.65, "connectionstyle": "arc3,rad=-0.08"},
         zorder=9,
@@ -1050,13 +1051,15 @@ def plot_fig6_silicon_hardware(data_dir: Path, out_dir: Path) -> Dict[str, Path]
     err_g = float(elf_b["cuda_sm90_fused"]["max_abs_err"])
     elf_txt = (
         f"Static Binary & Parity:\n"
-        f"• .rodata = {ro_b:,} B (.bss = {bss_b} B)\n"
-        f"• Max err: AVX-512 {err_c:.3e}\n"
-        f"  sm_90 {err_g:.3e} vs. PyTorch"
+        f"• .rodata: {ro_b:,} B (512B+4K)\n"
+        f"• .bss = {bss_b} B (zero heap)\n"
+        f"• Max err vs. PyTorch:\n"
+        f"  AVX-512 {err_c:.3e}, sm_90 {err_g:.3e}"
     )
     ax_thr.text(
-        0.96, 0.045, elf_txt,
-        transform=ax_thr.transAxes, ha="right", va="bottom", fontsize=4.40, color=PALETTE["ink"],
+        0.97, 0.04, elf_txt,
+        transform=ax_thr.transAxes, ha="right", va="bottom", multialignment="left",
+        fontsize=4.35, color=PALETTE["ink"], linespacing=1.18,
         bbox={"boxstyle": "round,pad=0.20", "facecolor": CALLOUT_BG, "edgecolor": CALLOUT_EDGE, "linewidth": 0.55},
     )
 

@@ -26,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-Physical field models often stack polar and axial quantities as unstructured channels with heuristic normalization and unconstrained rollouts. We introduce \emph{Metriplectic $\Cl_{3,0}$ operators}: a domain-general, zero-\texttt{LayerNorm}, $\Pin(3)$-equivariant architecture coupling a rational Rodrigues--Cayley rotor to skew-reversible and positive semidefinite dissipative brackets via a local reservoir $\esgs = \frac{1}{2}r^2$. A Principal-Axis X-Ray compiler distills trained operators into symbolic laws for zero-heap kernels, and 75 domain-general theorems are proved in pure-\texttt{Init} Lean~4.14.0 across four independent kernels. As a flagship worked example on 3D helical resistive MHD (36 domain theorems, 111/111 total, 276 DNS runs), a 16,198-parameter model (MHD-64K) cuts R1--R3 error 45.4\% over Dynamic Smagorinsky (44.3\% on $256^3\to 64^3$) and beats 3D FNO by 12.8\% ID and 18.3\% OOD. It matches 124--150$\times$ larger Swin and CNextU-Net within 1.1\% on R1--R3 (3.6--6.2$\times$ tighter cross-seed SD), and trails Swin while matching CNextU-Net on $64^3$ OOD. All seven tiers finish 440/440 ID and 660/660 OOD rollouts without blow-up (vs.\ 165/200 and 290/300 for GENERIC-FNO), and a 7-term, 512-byte law ($\Pmt\approx 1.80$) matches PyTorch within $2.57\times 10^{-7}$ on AVX-512 and \texttt{sm\_90}.
+Physical field models often stack polar and axial quantities as unstructured channels with heuristic normalization and unconstrained rollouts. We introduce \emph{Metriplectic $\Cl_{3,0}$ operators}: a domain-general, zero-\texttt{LayerNorm}, $\Pin(3)$-equivariant architecture coupling a root-free Rodrigues--Cayley rotor to skew-reversible and positive semidefinite dissipative brackets via an energy reservoir $\esgs = \frac{1}{2}r^2$. A Principal-Axis X-Ray compiler distills trained operators into symbolic laws for zero-heap C/CUDA kernels, and 75 core theorems are proved in minimal-library Lean~4.14.0 across four proof checkers. On 3D helical resistive MHD (36 domain theorems, 111/111 total, 276 DNS runs), a 16,198-parameter (64~KB) model (MHD-64K) cuts helical R1--R3 error 45.4\% over Dynamic Smagorinsky (44.3\% on $256^3\to 64^3$) and beats 3D FNO by 12.8\% ID and 18.3\% OOD. It matches 124--150$\times$ larger Swin and CNextU-Net within 1.1\% on R1--R3 (3.6--6.2$\times$ tighter SD), matching CNextU-Net while trailing Swin on $64^3$ OOD. All seven tiers finish 440/440 ID and 660/660 OOD rollouts without blow-up (vs.\ 165/200 and 290/300 for GENERIC-FNO); a 7-term, 512-byte law ($\Pmt\approx 1.80$) matches PyTorch within $2.564\times 10^{-7}$ on AVX-512 and Hopper \texttt{sm\_90}.
 \end{abstract}
 
 % ==============================================================================
@@ -35,14 +35,14 @@ Physical field models often stack polar and axial quantities as unstructured cha
 
 Learned operators for physical partial differential equations (PDEs) face four recurring tensions: exact spatial symmetry (including mirror parity between polar vectors and axial pseudovectors), long-horizon thermodynamic stability, formal verifiability, and low-latency deployment. Standard neural architectures resolve none of these structurally. They stack polar and axial fields into interchangeable channels, depend on heuristic normalization such as \texttt{LayerNorm} that obscures norm bounds, and grow to millions of parameters whose rollouts resist both symbolic distillation and formal safety proofs.
 
-We propose \emph{Metriplectic $\Cl_{3,0}$ operators} as a general mathematical remedy (Figure~\ref{fig:pipeline}). Rather than learning arbitrary channel maps, the architecture represents physical states as grade-pure multivectors in the real Clifford algebra $\Cl_{3,0}$, enforces exact $\Pin(3)$ rotation and reflection equivariance via block-diagonal linear maps and a rational Cayley--Rodrigues rotor, and splits unresolved dynamics into a skew-symmetric reversible bracket $L_\theta$ and a positive semidefinite (PSD) dissipative bracket $M_\theta$ linked by a local non-negative reservoir $\esgs = \frac{1}{2}r^2$. Discrete conservation, parity, and exact-field stability rest on 75 domain-general theorems proved in pure-\texttt{Init} Lean~4.14.0~\citep{moura2021lean4} and replayed across four independent kernels. After training, a Principal-Axis X-Ray compiler aligns internal bases to expose compact closed-form laws suitable for bare-metal compilation.
+We propose \emph{Metriplectic $\Cl_{3,0}$ operators} as a general remedy (Figure~\ref{fig:pipeline}). Rather than learning arbitrary channel maps, states are represented as grade-pure multivectors in the Clifford algebra $\Cl_{3,0}$, enforcing exact $\Pin(3)$ rotation and reflection equivariance via block-diagonal maps and a root-free Cayley--Rodrigues rotor, with a \emph{metriplectic} split pairing an energy-conserving skew-symmetric bracket $L_\theta$ and an entropy-producing positive semidefinite (PSD) bracket $M_\theta$ via a non-negative reservoir $\esgs = \frac{1}{2}r^2$. Discrete conservation, parity, and exact-field stability rest on 75 core theorems proved in minimal-library (pure-\texttt{Init}) Lean~4.14.0~\citep{moura2021lean4} across four proof-checking kernels. Post-training, a Principal-Axis X-Ray compiler aligns internal bases into closed-form laws for bare-metal compilation.
 
-To test the architecture under severe geometric and dynamical stress, we take \emph{three-dimensional incompressible resistive and strongly helical magnetohydrodynamics (MHD)} as our flagship worked example. In helical plasma turbulence, small-scale twisting drives an inverse cascade of magnetic helicity~\citep{pouquet1976strong,brandenburg2001inverse}. Purely dissipative closures such as Dynamic Smagorinsky~\citep{muller2002dynamic,yokoi2013cross} damp this upscale flux~\citep{kessar2016effect}, whereas nonlinear structural closures risk unstable energy injection~\citep{vlaykov2016nonlinear}. Under mirror reflection, polar velocity $\mathbf{u}$ reverses sign while axial magnetic flux $\mathbf{b}$ does not, making $\Cl_{3,0}$ grade separation directly consequential. Adding 36 domain-specific Lean~4 theorems (111/111 total) certifies global unforced non-blow-up for the coupled four-stage LES stepper.
+To test the architecture under severe geometric and dynamical stress, this work takes \emph{3D incompressible resistive and strongly helical magnetohydrodynamics (MHD)} as its flagship worked example. In helical plasma turbulence, small-scale twisting of linked magnetic field lines (magnetic helicity) drives an inverse cascade feeding larger structures~\citep{pouquet1976strong,brandenburg2001inverse}. Purely dissipative subgrid closures such as Dynamic Smagorinsky~\citep{muller2002dynamic,yokoi2013cross} damp this upscale flux~\citep{kessar2016effect}, whereas nonlinear structural closures risk unstable energy injection~\citep{vlaykov2016nonlinear}. Under reflection, polar velocity $\mathbf{u}$ flips sign while axial magnetic flux $\mathbf{b}$ does not, making $\Cl_{3,0}$ grade separation directly consequential. Adding 36 MHD Lean~4 theorems (111/111 total) certifies global unforced non-blow-up for the coupled four-stage large-eddy simulation (LES) stepper.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.96\linewidth]{../figures/fig2_pipeline.pdf}
-  \caption{End-to-end Metriplectic $\Cl_{3,0}$ workflow from the domain-general operator architecture and quad-kernel Lean~4 verification (75 core + 36 MHD theorems) to the 3D helical MHD worked example, Principal-Axis X-Ray distillation (512~B law), and bare-metal AVX-512 and \texttt{sm\_90} CUDA execution.}
+  \caption{End-to-end Metriplectic $\Cl_{3,0}$ workflow from the domain-general architecture and 4-kernel Lean~4 proofs (75 core + 36 MHD) to 3D helical MHD, Principal-Axis X-Ray distillation (512~B), and bare-metal AVX-512 / \texttt{sm\_90} CUDA execution (crossover $B^\star=512$).}
   \label{fig:pipeline}
 \end{figure}
 
@@ -57,7 +57,7 @@ Closest among recent neural closures are energy-conserving neural LES for 2D hyd
 
 Consider viewing a physical system in a mirror. Polar vectors such as velocity or electric field flip sign ($\mathbf{u}\mapsto -\mathbf{u}$), whereas axial quantities such as vorticity or magnetic flux keep their orientation ($\mathbf{b}\mapsto +\mathbf{b}$). Mixing polar and axial channels in standard neural layers breaks mirror parity. Assigning them distinct grades inside $\Cl_{3,0}$ enforces parity structurally.
 
-The real Clifford algebra $\Cl_{3,0}$ spans $2^3 = 8$ basis elements: scalar $1$ (grade~0, parity $+1$), polar vectors $e_1,e_2,e_3$ (grade~1, parity $-1$, $e_i^2=+1$), axial bivectors (grade~2, parity $+1$), and pseudoscalar $I = e_{123}$ (grade~3, parity $-1$, $I^2=-1$). We adopt the Hamilton dual bivector basis so that the even subalgebra $\Cl^+_{3,0}$ is isomorphic to the quaternions $\HH$ without sign flips:
+The real Clifford algebra $\Cl_{3,0}$ spans $2^3 = 8$ basis elements: scalar $1$ (grade~0, parity $+1$), polar vectors $e_1,e_2,e_3$ (grade~1, parity $-1$, $e_i^2=+1$), axial bivectors (oriented planes, grade~2, parity $+1$), and pseudoscalar $I = e_{123}$ (oriented volume, grade~3, parity $-1$, $I^2=-1$). We adopt the Hamilton dual bivector basis so that the even subalgebra $\Cl^+_{3,0}$ is isomorphic to the quaternions $\HH$ without sign flips:
 \begin{equation}
   (B_1, B_2, B_3) := (e_{32}, e_{13}, e_{21}) = (-e_{23}, -e_{31}, -e_{12}),
   \qquad B_k = -I e_k, \qquad B_1 B_2 = B_3.
@@ -65,7 +65,7 @@ The real Clifford algebra $\Cl_{3,0}$ spans $2^3 = 8$ basis elements: scalar $1$
 \end{equation}
 For $x = (s, \mathbf{u}, \mathbf{b}, p)$, the inner product $\ip{x}{y}_{\Cl} := \langle x\tilde{y}\rangle_0 = s_x s_y + \mathbf{u}_x\cdot\mathbf{u}_y + \mathbf{b}_x\cdot\mathbf{b}_y + p_x p_y$ is positive definite under reversion $\tilde{x}$, which scales grades $(0,1,2,3)$ by $(+1,+1,-1,-1)$. Reflection acts as $\hat{x}=(s,-\mathbf{u},+\mathbf{b},-p)$, and rotations $R\in\Spin(3)$ act uniformly by sandwich product $Rx\tilde{R}$.
 
-Two bilinear factorizations reduce algebraic cost: rank-8 quaternion multiplication~\citep{degroote1975complexity} halves $\Cl^+_{3,0}$ products from 16 to 8 real multiplications, and a Strassen-factored $M_2(\C)$ map cuts full 8D $\Cl_{3,0}$ multiplication from 64 to 21. Rational Cayley--Rodrigues rotors compute $\Spin(3)$ rotations using 18 multiplications and 1 division (bivector) or 30 multiplications and 1 division (full 8D), with zero square roots.
+Two bilinear factorizations reduce algebraic cost: rank-8 quaternion multiplication~\citep{degroote1975complexity} halves $\Cl^+_{3,0}$ products from 16 to 8 real multiplications, and a Strassen-factored $M_2(\C)$ map cuts full 8D $\Cl_{3,0}$ multiplication from 64 to 21. Rational Cayley--Rodrigues rotors compute $\Spin(3)$ rotations using 18 multiplications and 1 division (bivector) or 30 multiplications and 1 division (full 8D), with zero square roots (rational, fast, and Lean-friendly).
 
 \subsection{Metriplectic Splitting and Exact Discrete Isometry}
 \label{sec:generic-split}
@@ -76,7 +76,7 @@ Following~\citet{morrison1986paradigm} and~\citet{grmela1997dynamics}, a thermod
   \qquad L = -L^\top, \quad M = M^\top \succeq 0,
   \label{eq:generic}
 \end{equation}
-with degeneracy conditions $L\nabla S = 0$ and $M\nabla E = 0$, guaranteeing $\dot{E}=0$ and $\dot{S}\ge 0$. Rather than solving implicit nonlinear equations at every step, we augment resolved fields $\bar{z}$ with a non-negative local amplitude $r(\mathbf{x})\ge 0$ defining a sub-grid reservoir $\esgs(\mathbf{x}) := \frac{1}{2}r(\mathbf{x})^2$. Physically, $r$ acts as a local energy battery: small-scale dissipation charges $\esgs$ instead of discarding energy, and reversible backscatter borrows from it. The extended state $Z = (\bar{z}, r)$ carries quadratic total energy
+with degeneracy conditions $L\nabla S = 0$ and $M\nabla E = 0$, guaranteeing $\dot{E}=0$ and $\dot{S}\ge 0$. Rather than solving implicit nonlinear equations at every step, we augment resolved fields $\bar{z}$ with a non-negative local amplitude $r(\mathbf{x})\ge 0$ defining a sub-grid reservoir $\esgs(\mathbf{x}) := \frac{1}{2}r(\mathbf{x})^2$. Physically, $r$ acts as a local energy battery: small-scale dissipation charges $\esgs$ instead of discarding energy, and reversible backscatter (upscale energy return) borrows from it. The extended state $Z = (\bar{z}, r)$ carries quadratic total energy
 \begin{equation}
   \Etot(Z) := \frac{1}{2}\big(\norm{\bar{z}}_h^2 + \norm{r}_h^2\big) = \frac{1}{2}\norm{Z}_h^2
   \label{eq:etot}
@@ -107,7 +107,7 @@ Similarly, for any orthogonal pair $u\perp v$ and scalar $s$, the rank-2 rationa
 
 A domain-general equilibrium core maps a grade-pure $\Pin(3)$ multivector tensor $(g_0, g_1, g_2, g_3)$ to reversible and dissipative coefficient fields via block-diagonal linear maps $W = W^{(0)} \oplus (W^{(1)}\!\otimes\! I_3) \oplus (W^{(2)}\!\otimes\! I_3) \oplus W^{(3)}$, forbidding cross-grade parity leakage. Periodic zero-parameter local stencil mixing replaces global convolutions, and a rational Cayley--Rodrigues rotor normalizes directional states without \texttt{LayerNorm}.
 
-Post-training, the \emph{Principal-Axis X-Ray Compiler} converts trained weights into executable closed-form expressions using only training-split snapshots in four stages: (1) measure cross-grade Schur leakage $r_G$ to verify $\Pin(3)$ block purity and zero gauge output drift; (2) apply JADE (joint approximate diagonalization of eigenmatrices) and SVD axis alignment to lower Shaw total correlation (mutual dependence across feature axes) and minimum description length (MDL, encoding weights plus residuals) without changing outputs; (3) fit sparse physical terms via iteratively reweighted $\ell_1$ and sequentially thresholded least squares (STLSQ); and (4) emit zero-heap C11 and CUDA headers checked at compile time with \texttt{\_Static\_assert}.
+Post-training, the \emph{Principal-Axis X-Ray Compiler} converts trained weights into executable closed-form expressions using only training-split snapshots in four stages: (1) measure cross-grade Schur leakage $r_G$ (cross-grade mixing) to verify $\Pin(3)$ block purity and zero gauge output drift (basis-invariant outputs); (2) apply JADE (joint approximate diagonalization of eigenmatrices) and SVD axis alignment to lower Shaw total correlation (mutual dependence across feature axes) and minimum description length (MDL, encoding weights plus residuals) without changing outputs; (3) fit sparse physical terms via iteratively reweighted $\ell_1$ and sequentially thresholded least squares (STLSQ); and (4) emit zero-heap (no dynamic allocation) C11 and CUDA headers checked at compile time with \texttt{\_Static\_assert}.
 
 % ==============================================================================
 \section{Flagship Worked Example: 3D Helical Resistive MHD}
@@ -116,11 +116,11 @@ Post-training, the \emph{Principal-Axis X-Ray Compiler} converts trained weights
 \subsection{Hamilton Dual Formulation and Germano--Leonard Lift}
 \label{sec:arch-overview}
 
-To instantiate the general operator on 3D incompressible resistive MHD, we encode polar velocity as $\bar{\mathbf{u}}\in\Lambda^1$, axial magnetic field as $\bar{B} := -I\bar{\mathbf{b}}\in\Lambda^2$, and vorticity as $\bar{\Omega} := -\nabla\wedge\bar{\mathbf{u}}\in\Lambda^2$. Every ideal MHD operator becomes grade-pure (Table~\ref{tab:cl30-ops}), ensuring exact covariance under $\Pin(3)$ rotations and reflections.
+To instantiate the general operator on 3D incompressible resistive MHD, we encode polar velocity as a grade-1 vector $\bar{\mathbf{u}}\in\Lambda^1$, axial magnetic field as a grade-2 bivector $\bar{B} := -I\bar{\mathbf{b}}\in\Lambda^2$, and vorticity as $\bar{\Omega} := -\nabla\wedge\bar{\mathbf{u}}\in\Lambda^2$. Every ideal MHD operator becomes grade-pure (Table~\ref{tab:cl30-ops}), ensuring exact covariance under $\Pin(3)$ rotations and reflections.
 
 \begin{table}[t]
   \centering
-  \caption{Grade-pure $\Cl_{3,0}$ expressions for 3D MHD ($\bar{B}=-I\bar{\mathbf{b}}$) and verified bilinear operation counts. Left contraction satisfies $\mathbf{j}\rfloor\bar{B} = -\bar{B}\lfloor\mathbf{j} = \langle\mathbf{j}\bar{B}\rangle_1$; m/d denote real multiplications and divisions.}
+  \caption{Grade-pure $\Cl_{3,0}$ MHD expressions ($\bar{B}=-I\bar{\mathbf{b}}$, EMF: electromotive force, $\nabla\times\bar{\mathbf{A}}=\bar{\mathbf{b}}$) and operation counts. Left contraction (grade-lowering): $\mathbf{j}\rfloor\bar{B} = -\bar{B}\lfloor\mathbf{j} = \langle\mathbf{j}\bar{B}\rangle_1$; m/d: mults/divs.}
   \label{tab:cl30-ops}
   \footnotesize
   \setlength{\tabcolsep}{4.0pt}
@@ -140,14 +140,14 @@ To instantiate the general operator on 3D incompressible resistive MHD, we encod
   \end{tabular}
 \end{table}
 
-We separate the lattice spacing $\hgrid := 2\pi/N$, used by central-difference curls $\nabla_h\times$ and local test filtering, from the sharp-spectral cutoff $\dcut := \pi/k_c$ ($k_c = 10$ on $32^3$, $k_c = 21$ on $64^3$), which sets physical closure prefactors. A separable one-voxel binomial filter $\mathcal{G} = (\frac{1}{4},\frac{1}{2},\frac{1}{4})^{\otimes 3}$ requires zero extra FFTs and extracts Galilean- and guide-field-shift-invariant Germano--Leonard tensors ($\mathbf{L}^u_{\mathrm{Germ}}$, $\boldsymbol{\mathcal{L}}^{\mathcal{E}}_{\mathrm{Germ}}$, and variance $q_{\mathrm{Germ}}^2 \ge 0$). Normalizing by
+We separate the lattice spacing $\hgrid := 2\pi/N$, used by central-difference curls $\nabla_h\times$ and local test filtering, from the sharp-spectral cutoff $\dcut := \pi/k_c$ ($k_c = 10$ on $32^3$, $k_c = 21$ on $64^3$), which sets physical closure prefactors. A separable one-voxel binomial filter $\mathcal{G} = (\frac{1}{4},\frac{1}{2},\frac{1}{4})^{\otimes 3}$ requires zero extra FFTs and extracts Galilean- and guide-field-shift-invariant Germano--Leonard two-scale mismatch tensors ($\mathbf{L}^u_{\mathrm{Germ}}$, $\boldsymbol{\mathcal{L}}^{\mathcal{E}}_{\mathrm{Germ}}$, and variance $q_{\mathrm{Germ}}^2 \ge 0$). Normalizing by
 \begin{equation}
   \omega_\Delta = \sqrt{2\norm{\bar{\mathbf{S}}_h}_F^2 + \norm{\bar{\boldsymbol{\omega}}_h}^2 + \norm{\bar{\mathbf{j}}_h}^2 + q_{\mathrm{Germ}}^2/\hgrid^2 + \epsilon_\Delta^2},
   \qquad U_\Delta = \sqrt{\esgs + \dcut^2\omega_\Delta^2}
 \end{equation}
-(where $\bar{\mathbf{S}}_h$ is the resolved strain-rate tensor and $\epsilon_\Delta = 10^{-6}$) bounds $\norm{\tilde{\mathbf{L}}^u_{\mathrm{Germ}}}_F \le 1$ and $\norm{\tilde{\boldsymbol{\mathcal{L}}}^{\mathcal{E}}_{\mathrm{Germ}}}_2 \le \frac{1}{2}$ everywhere, including at Nyquist modes.
+(where $\bar{\mathbf{S}}_h$ is the resolved strain-rate tensor and $\epsilon_\Delta = 10^{-6}$) bounds $\norm{\tilde{\mathbf{L}}^u_{\mathrm{Germ}}}_F \le 1$ and $\norm{\tilde{\boldsymbol{\mathcal{L}}}^{\mathcal{E}}_{\mathrm{Germ}}}_2 \le \frac{1}{2}$ everywhere, including at Nyquist modes (highest grid frequencies).
 
-These dimensionless ratios populate a 19/8/4/4 $\Pin(3)$ multivector lift (Figure~\ref{fig:architecture}): 19 scalars (including saturating $\Pi$-ratios $s_X=\Pi_X/(1+\Pi_X)$ for $\Pi_{Re}=\dcut^2\omega_\Delta/\nu$, $\Pi_{Rm}=\dcut^2\omega_\Delta/\eta$, and $\Pm$, plus three Germano--Leonard invariants), 8 polar vectors, 4 axial bivectors, and 4 helicity pseudoscalars (enumerated in Appendix~\ref{app:hyperparams}). The reservoir initializes as $\esgs(\mathbf{x},0) = 0.005\,\dcut^2\omega_\Delta^2 + 0.025\,q_{\mathrm{Germ}}^2$.
+These dimensionless ratios populate a 19/8/4/4 $\Pin(3)$ multivector lift (Figure~\ref{fig:architecture}): 19 scalars (including saturating $\Pi$-ratios $s_X=\Pi_X/(1+\Pi_X)$ for $\Pi_{Re}=\dcut^2\omega_\Delta/\nu$, $\Pi_{Rm}=\dcut^2\omega_\Delta/\eta$, and magnetic Prandtl number $\Pm=\nu/\eta$, plus three Germano--Leonard invariants), 8 polar vectors, 4 axial bivectors, and 4 helicity pseudoscalars (Appendix~\ref{app:hyperparams}). The reservoir initializes as $\esgs(\mathbf{x},0) = 0.005\,\dcut^2\omega_\Delta^2 + 0.025\,q_{\mathrm{Germ}}^2$.
 
 \begin{figure}[t]
   \centering
@@ -161,10 +161,10 @@ These dimensionless ratios populate a 19/8/4/4 $\Pin(3)$ multivector lift (Figur
 
 Each time step advances $Z_n = (\bar{\mathbf{u}}_n, \bar{\mathbf{b}}_n, r_n)$ through four stages (Algorithm~\ref{alg:mhd-step}):
 \begin{enumerate}
-  \item \textbf{(S1) Spectral ideal MHD:} Exact $i\mathbf{k}$ derivatives on the $2/3$-dealiased ball (shared with every baseline) step via guarded Relaxation-RK4~\citep{ketcheson2019relaxation} with a zero-norm Cayley fallback if $\gamma_n \notin [0.5, 1.5]$ (zero activations across all runs).
-  \item \textbf{(S2a) Reversible backscatter $L_\theta$ (0-FFT):} Curl potentials $\nabla_h\times(r\hat{\boldsymbol{\Psi}}_\theta^{\mathrm{rev}})$ and $\nabla_h\times(r\hat{\boldsymbol{\mathcal{E}}}_\theta^{\mathrm{rev}})$ form a block-skew operator with adjoint $-\bar{\boldsymbol{\omega}}_h\cdot\hat{\boldsymbol{\Psi}}_\theta^{\mathrm{rev}} - \bar{\mathbf{j}}_h\cdot\hat{\boldsymbol{\mathcal{E}}}_\theta^{\mathrm{rev}}$. Skew-RRK2 (Proposition~\ref{prop:skew-rrk2}) exchanges energy with $r$ at $\Delta\Etot=0$ and zero finite-difference divergence increment ($\nabla_h\cdot\Delta\bar{\mathbf{u}}=\nabla_h\cdot\Delta\bar{\mathbf{b}}=0$).
-  \item \textbf{(S3) Curl-curl PSD metric $M_\theta$ (0-FFT):} Damping $D_u\bar{\mathbf{u}}=\nabla_h\times(\boldsymbol{\nu}_{\omega,\theta}\nabla_h\times\bar{\mathbf{u}})$ and $D_b\bar{\mathbf{b}}=\nabla_h\times(\boldsymbol{\eta}_\theta\nabla_h\times\bar{\mathbf{b}})$ uses $\Lambda_{\max}=\frac{4}{\hgrid^2}\max_{\mathbf{x}}\max(\operatorname{tr}\boldsymbol{\nu}_{\omega,\theta},\operatorname{tr}\boldsymbol{\eta}_\theta)$ and shared $\tau_{\mathrm{eff}}=\tau_{\mathrm{step}}/(1+\tau_{\mathrm{step}}\Lambda_{\max})$. The cancellation-free drop $\Delta E_{\mathrm{diss}} = \tau_{\mathrm{eff}}\ip{\bar{z}}{D_\theta\bar{z}}_h - \frac{1}{2}\tau_{\mathrm{eff}}^2\norm{D_\theta\bar{z}}_h^2 \ge 0$ charges $\esgs$, updating $r'=\sqrt{2\esgs'}\ge 0$ with smooth-backward floor $\epsilon_r=10^{-6}U_{\mathrm{rms}}^{\mathrm{tr}}$.
-  \item \textbf{(S4) Fused spectral update (1 FFT pair):} Orthogonal projection $\mathcal{P}_{\mathrm{clean}}=\mathcal{P}_{2/3}\mathbb{P}_{\mathrm{spec}}$ (logging $\Qfilt\ge 0$), pole-free Craya--Herring Cayley rotation (S2b), and Crank--Nicolson dissipation with Buckingham-$\Pi$ cusp $\dcut^2\omega_{\mathrm{rms}}\xi^2$ ($\xi=|\mathbf{k}|/k_c$, $\omega_{\mathrm{rms}}=\sqrt{\langle|\bar{\boldsymbol{\omega}}_h|^2+|\bar{\mathbf{j}}_h|^2\rangle_{\mathbf{x}}+10^{-12}}$; logging $\Qmol\ge 0$).
+  \item \textbf{(S1) Spectral ideal MHD:} Exact $i\mathbf{k}$ derivatives on the $2/3$-dealiased Fourier ball (shared by all baselines) step via guarded Relaxation-RK4~\citep{ketcheson2019relaxation} with zero-norm Cayley fallback if $\gamma_n \notin [0.5, 1.5]$ (0 activations).
+  \item \textbf{(S2a) Reversible backscatter $L_\theta$ (local, 0-FFT):} Curl potentials $\nabla_h\times(r\hat{\boldsymbol{\Psi}}_\theta^{\mathrm{rev}})$ and $\nabla_h\times(r\hat{\boldsymbol{\mathcal{E}}}_\theta^{\mathrm{rev}})$ form a block-skew operator with adjoint $-\bar{\boldsymbol{\omega}}_h\cdot\hat{\boldsymbol{\Psi}}_\theta^{\mathrm{rev}} - \bar{\mathbf{j}}_h\cdot\hat{\boldsymbol{\mathcal{E}}}_\theta^{\mathrm{rev}}$. Skew-RRK2 (Proposition~\ref{prop:skew-rrk2}) exchanges energy with $r$ at $\Delta\Etot=0$ and $\nabla_h\cdot\Delta\bar{\mathbf{u}}=\nabla_h\cdot\Delta\bar{\mathbf{b}}=0$.
+  \item \textbf{(S3) Curl-curl PSD metric $M_\theta$ (0-FFT):} Damping $D_u\bar{\mathbf{u}}=\nabla_h\times(\boldsymbol{\nu}_{\omega,\theta}\nabla_h\times\bar{\mathbf{u}})$ and $D_b\bar{\mathbf{b}}=\nabla_h\times(\boldsymbol{\eta}_\theta\nabla_h\times\bar{\mathbf{b}})$ uses $\Lambda_{\max}=\frac{4}{\hgrid^2}\max_{\mathbf{x}}\max(\operatorname{tr}\boldsymbol{\nu}_{\omega,\theta},\operatorname{tr}\boldsymbol{\eta}_\theta)$ and shared $\tau_{\mathrm{eff}}=\tau_{\mathrm{step}}/(1+\tau_{\mathrm{step}}\Lambda_{\max})$. The drop $\Delta E_{\mathrm{diss}} = \tau_{\mathrm{eff}}\ip{\bar{z}}{D_\theta\bar{z}}_h - \frac{1}{2}\tau_{\mathrm{eff}}^2\norm{D_\theta\bar{z}}_h^2 \ge 0$ charges $\esgs$, updating $r'=\sqrt{2\esgs'}\ge 0$ with floor $\epsilon_r=10^{-6}U_{\mathrm{rms}}^{\mathrm{tr}}$.
+  \item \textbf{(S4) Fused spectral update (1 FFT pair):} Leray projection $\mathcal{P}_{\mathrm{clean}}=\mathcal{P}_{2/3}\mathbb{P}_{\mathrm{spec}}$ (logging $\Qfilt\ge 0$), pole-free Craya--Herring helical Cayley rotation (S2b), and implicit Crank--Nicolson damping with Buckingham-$\Pi$ cusp $\dcut^2\omega_{\mathrm{rms}}\xi^2$ ($\xi=|\mathbf{k}|/k_c$, $\omega_{\mathrm{rms}}=\sqrt{\langle|\bar{\boldsymbol{\omega}}_h|^2+|\bar{\mathbf{j}}_h|^2\rangle_{\mathbf{x}}+10^{-12}}$; logging $\Qmol\ge 0$).
 \end{enumerate}
 
 \begin{algorithm}[t]
@@ -183,11 +183,11 @@ Each time step advances $Z_n = (\bar{\mathbf{u}}_n, \bar{\mathbf{b}}_n, r_n)$ th
 \end{algorithmic}
 \end{algorithm}
 
-The architecture spans six single-precision (f32) memory tiers from 512~B to 249,176~B (Table~\ref{tab:pareto-tiers}). Validation selected MHD-64K (16,198 trainable floats, 64,792~B; 16,219 checkpoint floats including 21 fixed chirality constants) over MHD-128K (validation $\JLES$ 0.0835 vs.\ 0.0994). The X-Ray compiler then distills MHD-64K on eight mid-rollout training snapshots into MHD-512B\_xray (512~B, read-only \texttt{.rodata}).
+The architecture spans six single-precision (f32) memory tiers named by approximate byte footprint from 512~B to 249,176~B (Table~\ref{tab:pareto-tiers}). Validation selected MHD-64K (16,198 trainable floats, 64,792~B; 16,219 checkpoint floats including 21 fixed $\pm 1$ chirality constants) over MHD-128K (validation $\JLES$ 0.0835 vs.\ 0.0994). The X-Ray compiler then distills MHD-64K on eight mid-rollout training snapshots into MHD-512B\_xray (512~B, read-only \texttt{.rodata}).
 
 \begin{table}[t]
   \centering
-  \caption{Six-tier Metriplectic $\Cl_{3,0}$ capacity ladder (read-only \texttt{.rodata}, zero \texttt{LayerNorm}). Neural tiers MHD-4K--256K also store 4, 15, 21, 30, and 40 fixed chirality constants.}
+  \caption{Six-tier Metriplectic $\Cl_{3,0}$ ladder (read-only \texttt{.rodata}, 0 \texttt{LayerNorm}). MHD-4K--256K store 4, 15, 21, 30, 40 fixed $\pm 1$ chirality constants; MHD-512B has 128 f32 slots (7 active + 2 unit scales in X-Ray).}
   \label{tab:pareto-tiers}
   \footnotesize
   \setlength{\tabcolsep}{4.6pt}
@@ -210,7 +210,7 @@ The architecture spans six single-precision (f32) memory tiers from 512~B to 249
 \section{Machine-Checked Formal Verification}
 \label{sec:formal}
 
-All algebraic identities, symmetries, divergence rules, and energy bounds are formalized in pure-\texttt{Init} Lean~4.14.0~\citep{moura2021lean4} across 11 proof and tactic submodules without Mathlib, \texttt{sorry}/\texttt{admit}, \texttt{native\_decide}, \texttt{partial}, or \texttt{opaque} definitions. The suite splits cleanly into 75 domain-general core theorems (algebra, generic metriplectic operators, $\Cl_{3,0}$ Cayley--Rodrigues rotors, and gauge equivariance) and 36 MHD theorems (111/111 active specifications; Appendix~\ref{app:lean-audit}). To avoid single-checker trust, we replayed the full project and a leaf module \texttt{FrontierLabVerify} from an empty cache across four independent kernels: the official C++ kernel (\texttt{lean}), the Rust kernel \texttt{nanoda\_bin} over the NDJSON~3.1.0 export, \texttt{lean4checker}, and the Lean-in-Lean kernel \texttt{lean4lean} (Table~\ref{tab:lean-kernels}).
+All algebraic identities, symmetries, divergence rules, and energy bounds are formalized in minimal-library Lean~4.14.0~\citep{moura2021lean4} across 10 pure-\texttt{Init} proof submodules plus 1 tactic submodule (no Mathlib, \texttt{sorry}/\texttt{admit} stubs, \texttt{native\_decide}, \texttt{partial}, or \texttt{opaque}). The suite splits into 75 core theorems (algebra, generic metriplectic operators, $\Cl_{3,0}$ rotors, gauge equivariance) and 36 MHD theorems (111/111 active specs; Appendix~\ref{app:lean-audit}). To avoid single-checker trust, the project and leaf \texttt{FrontierLabVerify} were replayed from an empty cache across four independent proof-checking kernels: C++ \texttt{lean}, Rust \texttt{nanoda\_bin} (NDJSON~3.1.0), \texttt{lean4checker}, and \texttt{lean4lean} (Table~\ref{tab:lean-kernels}).
 
 Across 3,367 constants (1,167 theorems), transitive axioms lie in \{\texttt{propext}, \allowbreak\texttt{Classical.choice}, \allowbreak\texttt{Quot.sound}\}, with zero proof references to the 60 internal compiler-IR specialization nodes. \mbox{Adversarial} self-tests rejected \texttt{sorry}, public and private custom axioms, \texttt{native\_decide}, corrupted NDJSON exports, and a metaprogram bypassing the default C++ kernel.
 
@@ -248,17 +248,17 @@ Spectral divergence vanishes at every step boundary, and zero-FFT increments ins
 \end{theorem}
 \end{minipage}\par\vspace{5.5pt}
 
-Because spectral and central finite-difference divergences differ algebraically, Lean separates them explicitly: finite-difference divergence vanishes on zero-FFT increments, spectral divergence vanishes at step boundaries via $\mathcal{P}_{\mathrm{clean}}$, and energies compose via Parseval's identity. For forced flows, Lean proves a finite-horizon $O(T_n)$ linear energy budget rather than a uniform absorbing ball (Appendix~\ref{app:lean-audit}). These theorems cover exact ordered-field algebra, not IEEE-754 rounding, continuous 3D MHD smoothness, or compiled GPU semantics; exact Jacobi identities hold on state-independent Lie--Poisson cells.
+Because spectral and central finite-difference divergences differ algebraically, Lean separates them explicitly: finite-difference divergence vanishes on zero-FFT increments, spectral divergence vanishes at step boundaries via $\mathcal{P}_{\mathrm{clean}}$, and energies compose via Parseval's identity (real/Fourier energy equality). For forced flows, Lean proves a finite-horizon $O(T_n)$ linear energy budget rather than a time-independent absorbing ball (Appendix~\ref{app:lean-audit}). These theorems cover exact ordered-field algebra, not IEEE-754 rounding, continuous 3D MHD smoothness, or compiled GPU semantics; exact Jacobi identities hold on state-independent Lie--Poisson cells.
 
 % ==============================================================================
 \section{Experimental Setup and Training}
 \label{sec:experiments}
 
-We generated 276 double-precision (fp64) pseudospectral DNS trajectories of zero-mean-field 3D incompressible resistive MHD on $\T^3=[0,2\pi)^3$ (Table~\ref{tab:dns-regimes}): 240 in-distribution (ID) $128^3$ runs ($k_{\max}=42$, LES $32^3$, $k_c=10$), 24 $256^3$ out-of-distribution (OOD) runs ($k_{\max}=85$, primary LES $64^3$, $k_c=21$; secondary $32^3$, $k_c=10$), and 12 forced $50$--$100\,\tau_0$ runs (OOD-3). All 37 splits are pairwise disjoint (666 pairs), with normalization floors computed strictly on training data (Appendix~\ref{app:hyperparams}). Three OOD-1/R2 runs tightened internal RK4 steps by $2.5\times$ during Alfv\'enic bursts; saved timestamps agree with the nominal schedule within $1.71\times 10^{-3}$.
+The benchmark comprises 276 double-precision (fp64) pseudospectral direct numerical simulation (DNS) trajectories of zero-mean-field 3D incompressible resistive MHD on $\T^3=[0,2\pi)^3$ (Table~\ref{tab:dns-regimes}, time in eddy turnover units $\tau_0$): 240 in-distribution (ID) $128^3$ runs ($k_{\max}=42$, LES $32^3$, $k_c=10$), 24 $256^3$ out-of-distribution (OOD) runs ($k_{\max}=85$, primary LES $64^3$, $k_c=21$; secondary $32^3$, $k_c=10$), and 12 forced $100\,\tau_0$ runs (OOD-3, evaluated on $[10,100]\,\tau_0$). All 37 splits are pairwise disjoint (666 pairs), with normalization floors computed strictly on training data (Appendix~\ref{app:hyperparams}). Three OOD-1/R2 runs tightened internal RK4 steps by $2.5\times$ during fast Alfv\'enic (magnetic-wave) bursts; saved timestamps agree with the nominal schedule within $1.71\times 10^{-3}$.
 
 \begin{table}[t]
   \centering
-  \caption{Calibrated 3D incompressible resistive MHD DNS benchmark (276 fp64 trajectories). Values in $k_{\max}\eta_{\min}$ are nominal analytical estimates (realized OOD minimum is $1.0154$). High-$\Pm$ sub-regimes R3c ($\Pm=4$) and OOD-2b ($\Pm=8$) are high-$Rm$, low-$Re$ Batchelor flows.}
+  \caption{Calibrated 3D incompressible resistive MHD DNS benchmark (276 fp64 trajectories). Nominal Kolmogorov resolution $k_{\max}\eta_{\min}\ge 1$ resolves smallest eddies (realized OOD min $1.0154$). High-$\Pm$ R3c ($\Pm=4$) and OOD-2b ($\Pm=8$) are Batchelor flows (viscous velocity, finer magnetic sheets).}
   \label{tab:dns-regimes}
   \scriptsize
   \setlength{\tabcolsep}{1.6pt}
@@ -275,7 +275,7 @@ We generated 276 double-precision (fp64) pseudospectral DNS trajectories of zero
     R4 (40/10/10) & $128^3\to 32^3$ & $6.0,6.0\times 10^{-3}$ (1) & 1,047 & 1.223 & Unforced non-helical control \\
     OOD-1 (0/0/16) & $256^3\to 64^3$ & $1.8,1.8\times 10^{-3}$ (1) & 3,491 & 1.004 & $2.6$--$3.3\times$ ID $Re_{\mathrm{box}}$ ($\Pm=1$) \\
     OOD-2a/b (0/0/8) & $256^3\to 64^3$ & $(1.8,14.4),(14.4,1.8)\!\times\!10^{-3}$ & 3,491 / 436 & 1.004 & Extreme $\Pm=0.125$ / $8.0$ \\
-    OOD-3 (0/0/12) & $128^3\to 32^3$ & As R1a/R2/R3b & 1,257--1,366 & $\ge 1.002$ & Forced steady $50$--$100\,\tau_0$ \\
+    OOD-3 (0/0/12) & $128^3\to 32^3$ & As R1a/R2/R3b & 1,257--1,366 & $\ge 1.002$ & Forced steady $100\,\tau_0$ (active $[10,100]$) \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -285,13 +285,13 @@ Because chaotic flows diverge pointwise within a few $\tau_0$, we evaluate stati
   \JLES := 0.20\,\mathcal{E}_{\log E_u} + 0.20\,\mathcal{E}_{\log E_B} + 0.25\,\mathcal{E}_{H_m} + 0.20\,\mathcal{E}_{H_c} + 0.15\,\mathcal{E}_{\mathrm{PDF}(|\mathbf{j}|)},
   \label{eq:jles}
 \end{equation}
-combining $\log_{10}$ kinetic and magnetic spectra, magnetic-helicity magnitude and spectral centroid, cross-helicity error, and current-density Wasserstein-1 distance ($W_1$) plus Pearson kurtosis (Appendix~\ref{app:hyperparams}). On non-helical R4 ($H_m\approx 0$), weights renormalize to $(0.35,0.35,0,0.10,0.20)$.
+combining $\log_{10}$ kinetic and magnetic spectra, magnetic-helicity magnitude and spectral centroid, cross-helicity error, and current-density Wasserstein-1 (earth-mover) distance $W_1$ plus heavy-tail Pearson kurtosis (Appendix~\ref{app:hyperparams}). On non-helical R4 ($H_m\approx 0$), weights renormalize to $(0.35,0.35,0,0.10,0.20)$.
 
-All ten baselines share the same spectral ideal-MHD, projection, and viscous harness. Classical models ($n=1$) cover unclosed spectral (B0\_spectral) and finite-difference (B0\_FD) runs, clipped Dynamic Smagorinsky~\citep{muller2002dynamic} (B1), unclipped gradient-mixed~\citep{vlaykov2016nonlinear} (B2a), and Dynamic Mixed (B2b), whose $5\times 5$ validation grid chose $(c_L^u,c_L^b)=(0,0)$ ($\JLES=0.1924$), reducing identically to B1.
+All ten baselines share the same spectral ideal-MHD, projection, and viscous harness. Classical models ($n=1$) cover unclosed spectral (B0\_spectral) and finite-difference (B0\_FD) runs, clipped Dynamic Smagorinsky~\citep{muller2002dynamic} (B1), unclipped gradient-mixed~\citep{vlaykov2016nonlinear} (B2a), and Dynamic Mixed (B2b), whose $5\times 5$ validation grid chose $(c_L^u,c_L^b)=(0,0)$ (validation $\JLES=0.1924$), reducing identically to B1.
 
 Neural baselines cover 3D FNO~\citep{li2021fno,ohana2024well} (B3; 822,186 params, $n=3$), 3D CNextU-Net~\citep{kacmaz2026learned} (B4; 2,425,774, $n=3$), 3D Swin~\citep{kacmaz2026learned} (B5; 2,008,502, $n=3$), GENERIC-FNO~\citep{sulskis2026generic} (B6; 98,497 real f32 weights, $n=5$), and unconstrained $\Cl_{3,0}$ (B7; 16,438, $n=5$), sharing the 19/8/4/4 lift and 64-step warm-start~\citep{brandstetter2023clifford,zhdanov2024clifford}.
 
-\paragraph{Training and inference.} We generated the DNS datasets and trained and evaluated all models on multi-GPU NVIDIA H100 and H200 nodes in under 12 node-hours total. Neural models trained with bf16 autocast, batch size~2, curriculum $K=(1,2,4)$ over 800 steps, and a physics-aligned multiscale loss (Appendix~\ref{app:hyperparams}) with validation-only tuning; mean training took 38.2~min for MHD-64K, 22.4~min for B7, 15.2~min for B5, and 9.9~min for B3 (without activation checkpointing, B4 reached H200 VRAM exhaustion at 139.75--139.77/139.79~GiB at steps 717/592/567, mean 8.8~min, and its pre-OOM checkpoints are evaluated across all ID and OOD rollouts). At evaluation, Metriplectic tiers run fp64 stepping with fp32 weights, while baselines run in fp32. Primary tests use two-sided paired trajectory sign-flip permutations (100,000 Monte Carlo trials; exact for $n_{\mathrm{traj}}\le 16$) with 7-way Holm--Bonferroni control across \{B1, B2b, B3, B4, B5, B6, B7\}, 10,000-resample cluster bootstrap 95\% CIs, Cohen's $d_z$ and Hedges' $g$, and sample SDs strictly for $n\ge 2$.
+\paragraph{Training and inference.} DNS generation, training, and evaluation ran on multi-GPU NVIDIA H100 and H200 nodes in under 12 node-hours total. Neural models trained with 16-bit mixed-precision (bf16) autocast, batch size~2, 1/2/4-step rollout curriculum $K=(1,2,4)$ over 800 steps, and a physics-aligned multiscale loss (Appendix~\ref{app:hyperparams}) with validation-only tuning; mean training took 38.2~min for MHD-64K, 22.4~min for B7, 15.2~min for B5, and 9.9~min for B3 (without activation checkpointing, B4 reached H200 VRAM exhaustion at 139.75--139.77/139.79~GiB at steps 717/592/567, mean 8.8~min, and its pre-OOM checkpoints are evaluated across all ID and OOD rollouts). At evaluation, Metriplectic tiers run fp64 stepping with fp32 weights, while baselines run in fp32. Primary tests use two-sided paired trajectory sign-flip permutations (100,000 Monte Carlo trials; exact for $n_{\mathrm{traj}}\le 16$) with 7-way Holm--Bonferroni control across \{B1, B2b, B3, B4, B5, B6, B7\}, 10,000-resample cluster bootstrap 95\% CIs, Cohen's $d_z$ and Hedges' $g$, and sample SDs strictly for $n\ge 2$.
 
 % ==============================================================================
 \section{Empirical Results on 3D Helical MHD}
@@ -300,13 +300,13 @@ Neural baselines cover 3D FNO~\citep{li2021fno,ohana2024well} (B3; 822,186 param
 \subsection{In-Distribution Benchmark and Pareto Efficiency}
 \label{sec:main-results}
 
-On 20-$\tau_0$ online ID rollouts (Table~\ref{tab:id-results}, Figure~\ref{fig:pareto-id}; paired tables in Appendix~\ref{app:raw-tables}), MHD-64K recovers the expected 3D PDE ordering~\citep{ohana2024well} (B3 trails B5 and B4) at 124--150$\times$ fewer parameters. On R1--R3, it beats B1 and B2b by 45.42\% (24/6/0 wins, $p_{\mathrm{holm}}=7.00\times 10^{-5}$; 55.74\% on ALL-40), beats 822K-parameter B3 by 12.75\% (16/14/0, $p_{\mathrm{holm}}=0.0290$), improves over matched unconstrained B7 by 9.00\% (21/9/0, $p_{\mathrm{holm}}=0.0628$), and statistically ties B4 and B5 within 1.1\% ($p_{\mathrm{holm}}=1.0000$). Its cross-seed SD ($0.0017$, 95\% $t$-CI $[0.0967, 0.1009]$) is 3.6--6.2$\times$ tighter than every surviving neural baseline.
+On 20-$\tau_0$ online ID rollouts (Table~\ref{tab:id-results}, Figure~\ref{fig:pareto-id}; paired tables in Appendix~\ref{app:raw-tables}), MHD-64K recovers the expected 3D PDE ordering~\citep{ohana2024well} (B3 trails B5 and B4) at 124--150$\times$ fewer parameters. On R1--R3, it beats B1 and B2b by 45.42\% (24/6/0 W/L/T, $p_{\mathrm{holm}}=7.00\times 10^{-5}$; 55.74\% on ALL-40), beats 822K-parameter B3 by 12.75\% (16/14/0, $p_{\mathrm{holm}}=0.0290$), improves over matched unconstrained B7 by 9.00\% (21/9/0, $p_{\mathrm{holm}}=0.0628$), and matches B4 and B5 point means within 1.1\% ($p_{\mathrm{holm}}=1.0000$). Its cross-seed SD ($0.0017$, 95\% $t$-CI $[0.0967, 0.1009]$) is 3.6--6.2$\times$ tighter than every surviving neural baseline.
 
-All seven Metriplectic tiers complete 440/440 ID rollouts without blow-up (0/200 for MHD-64K). On MHD-64K, there are zero (S1) fallbacks, relative unforced ledger drift $\le 5.97\times 10^{-14}$, $\mathrm{div}_{\mathrm{spec}}\le 1.24\times 10^{-16}$, $\mathrm{div}_{\mathrm{fd}}\le 2.26\times 10^{-15}$, and $\Qfilt/\Delta E_{\mathrm{diss}}\le 3.70\times 10^{-4}$. By contrast, B6 (GENERIC-FNO) diverges during training on 5/5 seeds and blows up on 165/200 ID rollouts. Single-seed MHD-32K (0.0933) and MHD-256K (0.0921) edge below B4 and B5, while trained 128-float MHD-512B (0.1233) beats B1 by 31.90\%.
+All seven Metriplectic tiers (six ladder tiers plus Abl-7) complete 440/440 ID rollouts without blow-up (0/200 for MHD-64K). On MHD-64K, there are zero (S1) fallbacks, relative unforced ledger drift $\le 5.97\times 10^{-14}$, $\mathrm{div}_{\mathrm{spec}}\le 1.24\times 10^{-16}$, $\mathrm{div}_{\mathrm{fd}}\le 2.26\times 10^{-15}$, and $\Qfilt/\Delta E_{\mathrm{diss}}\le 3.70\times 10^{-4}$. By contrast, B6 (GENERIC-FNO) diverges during training on 5/5 seeds and blows up on 165/200 ID rollouts. Single-seed MHD-32K (0.0933) and MHD-256K (0.0921) edge below B4 and B5, while trained 128-float MHD-512B (0.1233) beats B1 by 31.90\%.
 
 \begin{table}[!t]
   \centering
-  \caption{Online 20-$\tau_0$ ID $\JLES$ (lower is better; sample SD, $n\ge 2$; Metriplectic: fp64 step, fp32 weights; baselines: fp32). \textsuperscript{$\dagger$}B4 pre-OOM (steps 717/592/567). \textsuperscript{$\ddagger$}B6 diverged 5/5 seeds (417/252/252/317/272); starred means average survivors ($n=4$ R1b, $n=11$ ALL-40), R1--R3 $\pm$SD is per-seed (ALL-40 per-seed $0.0499\pm 0.0130$). \textsuperscript{\S}+148 \texttt{LayerNorm} params.}
+  \caption{Online 20-$\tau_0$ ID $\JLES$ (lower is better; sample SD, $n\ge 2$; Metriplectic: fp64 step, fp32 weights; baselines: fp32). \textsuperscript{$\dagger$}B4 pre-OOM (steps 717/592/567). \textsuperscript{$\ddagger$}B6 diverged 5/5 seeds (steps 417/252/252/317/272); *R1--R3: R1b survivors only ($n=4/30$, per-seed SD; ALL-40 $n=11$ pooled, per-seed $0.0499\pm 0.0130$). \textsuperscript{\S}+148 \texttt{LayerNorm}.}
   \label{tab:id-results}
   \scriptsize
   \setlength{\tabcolsep}{1.8pt}
@@ -336,7 +336,7 @@ All seven Metriplectic tiers complete 440/440 ID rollouts without blow-up (0/200
     Abl-1 (+\texttt{LayerNorm}\textsuperscript{\S}) & 16,346 & 1 & 0.0549 & 0.0338 & 0.0977 & 0.1505 & 0.0375 & 0.0982 & 0.0830 & 0/40 \\
     Abl-2 ($M_\theta$-only) & 16,198 & 1 & 0.0407 & 0.0352 & 0.1147 & 0.1657 & 0.0347 & 0.1063 & 0.0884 & 0/40 \\
     Abl-3 ($L_\theta$-only) & 16,198 & 1 & 0.0560 & 0.0311 & 0.1129 & 0.1662 & 0.0804 & 0.1084 & 0.1014 & 0/40 \\
-    Abl-7 (X-Ray zero-retrain) & 128 & 1 & 0.0776 & 0.0379 & 0.2479 & 0.1495 & 0.0607 & 0.1530 & 0.1300 & 0/40 \\
+    Abl-7 (MHD-512B\_xray) & 128 & 1 & 0.0776 & 0.0379 & 0.2479 & 0.1495 & 0.0607 & 0.1530 & 0.1300 & 0/40 \\
     Abl-8 (no Germano) & 16,198 & 1 & 0.0395 & 0.0253 & 0.1043 & 0.1466 & 0.0315 & 0.0949 & 0.0791 & 0/40 \\
     \bottomrule
   \end{tabular}
@@ -352,7 +352,7 @@ All seven Metriplectic tiers complete 440/440 ID rollouts without blow-up (0/200
 \subsection{Out-of-Distribution Generalization and Long-Horizon Conservation}
 \label{sec:ood}
 
-Zero-shot evaluation covers all 17 models across 60 OOD rollouts per seed (OOD-ALL $= 24\times 64^3 + 24\times 32^3 + 12\times 100\,\tau_0$; Table~\ref{tab:ood-full}, Figure~\ref{fig:ood-stability}; paired tables in Appendix~\ref{app:raw-tables}). All seven Metriplectic models (11 seeds, 660 rollouts) finish with zero blow-ups and zero (S1) fallbacks, holding relative unforced ledger drift $|\Etot(Z_n)+\Qmol+\Qfilt-\Etot(Z_0)|/\Etot(Z_0)$ to $7.47$--$8.01\times 10^{-14}$, $\mathrm{div}_{\mathrm{spec}}\le 1.67\times 10^{-16}$, and $\Qfilt/\Delta E_{\mathrm{diss}}\le 1.18\times 10^{-3}$. By contrast, GENERIC-FNO (B6) blows up on 290/300 OOD rollouts (120/120 on $64^3$, 60/60 on $100\,\tau_0$, 110/120 on $32^3$), surviving solely on 2/16 secondary OOD1\_R1b trajectories (survival-conditioned mean 0.1374).
+Zero-shot evaluation covers all 17 models across 60 OOD rollouts/seed (OOD-ALL $= 24\times 64^3 + 24\times 32^3 + 12\times 100\,\tau_0$; Table~\ref{tab:ood-full}, Figure~\ref{fig:ood-stability}; paired tables in Appendix~\ref{app:raw-tables}). All seven Metriplectic models (11 seeds, 660 rollouts) finish with zero blow-ups and zero (S1) fallbacks, holding relative unforced drift $|\Etot(Z_n)+\Qmol+\Qfilt-\Etot(Z_0)|/\Etot(Z_0)$ to $7.47$--$8.01\times 10^{-14}$, $\mathrm{div}_{\mathrm{spec}}\le 1.67\times 10^{-16}$, and $\Qfilt/\Delta E_{\mathrm{diss}}\le 1.18\times 10^{-3}$. By contrast, B6 blows up on 290/300 OOD rollouts (120/120 on $64^3$, 60/60 on $100\,\tau_0$, 110/120 on $32^3$), surviving solely on 2/16 OOD-1 secondary ($32^3$) trajectories/seed (both in OOD1\_R1b; 10/300 total, mean 0.1374).
 
 On the primary $256^3\to 64^3$ transfer slice (OOD-1/2 $64^3$, $n_{\mathrm{traj}}=24$), MHD-64K ($0.0945\pm 0.0083$, 95\% $t$-CI $[0.0841, 0.1048]$) beats B1 and B2b by 44.26\% ($p_{\mathrm{holm}}=7.00\times 10^{-5}$, CI $[-0.0946,-0.0529]$) and beats B3 by 18.29\% ($p_{\mathrm{holm}}=0.0310$). It matches 150$\times$-larger B4 ($+0.68\%$, $p_{\mathrm{holm}}=1.0000$), lowers error over unconstrained B7 by 19.26\% ($p_{\mathrm{holm}}=0.3066$, 3.2$\times$ tighter SD, magnetic-helicity error $\mathcal{E}_{H_m}$ falling from 0.3581 to 0.2490), and trails 124$\times$-larger B5 ($-25.42\%$, $p_{\mathrm{holm}}=0.0300$).
 
@@ -360,7 +360,7 @@ Across the remaining OOD slices, MHD-64K beats B1 by 45.83\% and edges B5 by 8.4
 
 \begin{table}[!t]
   \centering
-  \caption{OOD $\JLES$ (lower is better; sample SD, $n\ge 2$). Metriplectic: fp64 step, fp32 weights; B0--B7: fp32. \textsuperscript{$\dagger$}B4 pre-OOM checkpoints. \textsuperscript{$\ddagger$}B6: 2/16 OOD1\_R1b survived (survival-conditioned).}
+  \caption{OOD $\JLES$ (lower is better; sample SD, $n\ge 2$; max unforced Drift and $\mathrm{div}_{\mathrm{spec}}$). Metriplectic: fp64 step, fp32 weights; B0--B7: fp32. \textsuperscript{$\dagger$}Pre-OOM. \textsuperscript{$\ddagger$}B6: 2/16 OOD-1 secondary/seed (OOD1\_R1b; 10/300).}
   \label{tab:ood-full}
   \scriptsize
   \setlength{\tabcolsep}{1.8pt}
@@ -393,7 +393,7 @@ Across the remaining OOD slices, MHD-64K beats B1 by 45.83\% and edges B5 by 8.4
 \begin{figure}[!t]
   \centering
   \includegraphics[width=0.80\linewidth]{../figures/fig4_ood256_stability.pdf}
-  \caption{OOD accuracy and conservation (fp64 Metriplectic step, fp32 weights; fp32 baselines). (a) $\JLES$ across OOD-1/2 ($64^3$, $32^3$) and OOD-3 ($100\,\tau_0$, 95\% $t$-CIs for $n\ge 2$; B6 omitted, 290/300 blow-ups). (b) Relative drift, $\mathrm{div}_{\mathrm{spec}}$ (excl.\ B0\_FD, $1.24\times 10^{-16}$), and $\Qfilt/\Delta E_{\mathrm{diss}}$. \textsuperscript{$\dagger$}Pre-OOM.}
+  \caption{OOD accuracy and conservation (fp64 Metriplectic step, fp32 weights; fp32 baselines). (a) $\JLES$ across OOD-1/2 ($64^3$, $32^3$) and OOD-3 ($100\,\tau_0$, 95\% $t$-CIs for $n\ge 2$; B6 omitted, 290/300 blow-ups). (b) Max relative drift, $\mathrm{div}_{\mathrm{spec}}(\bar{\mathbf{u}},\bar{\mathbf{b}})$ (excl.\ B0\_FD, $1.24\times 10^{-16}$, and diverged B6), and $\Qfilt/\Delta E_{\mathrm{diss}}$. \textsuperscript{$\dagger$}Pre-OOM.}
   \label{fig:ood-stability}
 \end{figure}
 
@@ -411,7 +411,7 @@ On eight training snapshots, Principal-Axis X-Ray measured exact $\Pin(3)$ purit
   \boldsymbol{\Psi}^u &= \dcut\omega_\Delta\Big(-0.3325\,\tilde{\mathbf{L}}^u_{\mathrm{Germ}}\hat{\boldsymbol{\omega}}_h - 0.0184\,\tilde{\mathbf{L}}^u_{\mathrm{Germ}}\hat{\mathbf{b}} - 0.0452\,\hat{h}_J\tilde{\boldsymbol{\mathcal{L}}}^{\mathcal{E}}_{\mathrm{Germ}}\Big), \label{eq:xray-psi}\\
   \nu_{\omega,\mathrm{iso}} &\approx 0.01548\,\dcut^2\omega_\Delta, \qquad \eta_{\mathrm{iso}} \approx 0.00861\,\dcut^2\omega_\Delta \qquad (\Pmt \approx 1.80), \label{eq:xray-diss}
 \end{align}}
-where $\hat{\mathbf{j}}_h=\bar{\mathbf{j}}_h/\omega_\Delta$, $\hat{\boldsymbol{\omega}}_h=\bar{\boldsymbol{\omega}}_h/\omega_\Delta$, $\hat{\mathbf{b}}=\bar{\mathbf{b}}/U_\Delta$, and $\hat{h}_J=(\bar{\mathbf{j}}_h\cdot\bar{\mathbf{b}})/(U_\Delta\omega_\Delta)$, with $10^{-4}$ positivity floors ($0.1240144^2+10^{-4}$, $0.0922620^2+10^{-4}$). Without prescribing $\Pmt$, distillation recovers $\Pmt\approx 1.80$ with Germano--Leonard EMF ($+0.1233$) and current-aligned dynamo ($+0.0223$) terms. Zero-retrain (Abl-7), it scores 0.1530 on R1--R3 (15.45\% below B1), 0.1300 on ALL-40, and 0.1229 on OOD-1/2 $64^3$ (27.49\% below B1), with 0/100 blow-ups.
+where $\hat{\mathbf{j}}_h=\bar{\mathbf{j}}_h/\omega_\Delta$, $\hat{\boldsymbol{\omega}}_h=\bar{\boldsymbol{\omega}}_h/\omega_\Delta$, $\hat{\mathbf{b}}=\bar{\mathbf{b}}/U_\Delta$, $\hat{h}_J=(\bar{\mathbf{j}}_h\cdot\bar{\mathbf{b}})/(U_\Delta\omega_\Delta)$, using squared amplitudes plus $10^{-4}$ floors ($0.1240144^2+10^{-4}$, $0.0922620^2+10^{-4}$). Without prescribing turbulent magnetic Prandtl number $\Pmt$, distillation recovers $\Pmt\approx 1.80$ with Germano--Leonard EMF ($+0.1233$) and current-aligned dynamo ($+0.0223$). Zero-retrain (Abl-7 / MHD-512B\_xray) scores 0.1530 R1--R3 (15.45\% below B1), 0.1300 ALL-40, and 0.1229 OOD-1/2 $64^3$ (27.49\% below B1), 0/100 blow-ups.
 
 \begin{figure}[!t]
   \centering
@@ -423,7 +423,7 @@ where $\hat{\mathbf{j}}_h=\bar{\mathbf{j}}_h/\omega_\Delta$, $\hat{\boldsymbol{\
 \subsection{Bare-Metal CPU and GPU Execution}
 \label{sec:hardware}
 
-Zero-heap C11 AVX-512 and fused \texttt{sm\_90} CUDA kernels pin weights in \texttt{.rodata} (4,496~B, 0~B \texttt{.bss}, no \texttt{sqrt}), with max error $1.372\times 10^{-7}$ and $2.564\times 10^{-7}$ vs.\ PyTorch (Appendix~\ref{app:baremetal}). On EPYC~9655 and H200~NVL (Table~\ref{tab:hw-bench}, Figure~\ref{fig:hardware}), 1T beats GPU launch below $B^\star=512$ ($3.105$ vs.\ $6.000\,\mu$s at $B=1$; 192T jumps $6.83\to 37.35\,\mu$s at $B=256$); at $B=65{,}536$, \texttt{sm\_90} hits $29.504\,\mu$s ($2.221\times 10^9$ pts/s; $350.05\times$ PyTorch, $2.35\times$ 192T).
+Zero-heap C11 AVX-512 and \texttt{sm\_90} CUDA pin weights in \texttt{.rodata} (4,496~B: 512B+4K; 0~B \texttt{.bss}, no \texttt{sqrt}), matching PyTorch within $1.372\times 10^{-7}$ and $2.564\times 10^{-7}$ (App.~\ref{app:baremetal}). On EPYC~9655/H200~NVL (Table~\ref{tab:hw-bench}, Fig.~\ref{fig:hardware}), 1T beats GPU below $B^\star=512$ ($3.105$ vs.\ $6.000\,\mu$s at $B=1$; 192T jumps $6.83\to 37.35\,\mu$s at $B=256$); at $B=65{,}536$, \texttt{sm\_90} hits $29.504\,\mu$s ($2.221\times 10^9$ pts/s; $350.05\times$ PyTorch, $2.35\times$ 192T).
 
 \begin{table}[!t]
   \centering
@@ -446,7 +446,7 @@ Zero-heap C11 AVX-512 and fused \texttt{sm\_90} CUDA kernels pin weights in \tex
 \begin{figure}[!t]
   \centering
   \includegraphics[width=0.74\linewidth]{../figures/fig6_silicon_hardware.pdf}
-  \caption{MHD-512B scaling: (a) latency ($B^\star=512$); (b) \texttt{sm\_90} throughput ($2.221\times 10^9$ pts/s).}
+  \caption{MHD-512B scaling: (a) latency ($B^\star=512$; 192T OMP jump at $B=256$); (b) \texttt{sm\_90} ($2.221\times 10^9$ pts/s).}
   \label{fig:hardware}
 \end{figure}
 
@@ -454,11 +454,11 @@ Zero-heap C11 AVX-512 and fused \texttt{sm\_90} CUDA kernels pin weights in \tex
 \section{Conclusion}
 \label{sec:conclusion}
 
-Parity-pure $\Cl_{3,0}$ geometry, Cayley--Rodrigues rotors, and reservoir-coupled metriplectic splitting eliminate heuristic normalization while enabling proofs, distillation, and bare-metal kernels. On 3D helical MHD, MHD-64K (16,198 params) finishes 200 ID and 300 OOD rollouts (440/440 ID, 660/660 OOD across seven tiers), cuts error 44--46\% vs.\ B1 on R1--R3 and OOD-1/2, beats 3D FNO in both regimes, matches Swin and CNextU-Net ID, and matches CNextU-Net while trailing Swin on $64^3$ OOD.
+Parity-pure $\Cl_{3,0}$ geometry, Cayley--Rodrigues rotors, and reservoir-coupled metriplectic splitting remove heuristic normalization while enabling proofs, distillation, and bare-metal code. On 3D MHD, seven tiers finish 440/440 ID and 660/660 OOD rollouts; MHD-64K (16,198 params) cuts error 44--46\% vs.\ B1, beats FNO, matches Swin/CNextU-Net ID, and matches CNextU-Net while trailing Swin on $64^3$ OOD.
 
-Benchmarks cover periodic, zero-mean-field incompressible MHD ($Re_\lambda$: 43--67 ID, $\Pm\le 1$; 25--34 R3c; 79--108 OOD-1; 28--38 OOD-2b). Guide fields, anisotropy, compressibility, and vortex-core damping remain open; future work adds matched-fp64 baselines, rounding bounds, multi-seed MHD-32K/256K/ablations, checkpointed B4, and fused full-grid CUDA timings.
+Benchmarks cover periodic zero-mean-field MHD (Taylor Reynolds $Re_\lambda$: 43--67 ID, $\Pm\le 1$; 25--34 R3c; 79--108 OOD-1; 28--38 OOD-2b). Guide fields, anisotropy, compressibility, and vortex-core damping remain open; future work adds matched-fp64 baselines, rounding bounds, multi-seed 32K/256K/ablations, checkpointed B4, and fused full-grid CUDA timings.
 
-{\small\noindent\textbf{AI Assistance and Verification Disclosure.} AI systems, Gemini~4 Neon (XHigh) (planning, formalization, synthesis, verification) and Gemini Helium (XHigh) (parallel implementation, auditing), were used extensively for formalization, Lean~4 proofs, code, experiments, and writing. All 111/111 theorems were checked across four Lean~4 kernels (\texttt{lean}, \texttt{nanoda\_bin}, \texttt{lean4checker}, \texttt{lean4lean}) without \texttt{sorry} or custom axioms; all metrics come from executed DNS, PyTorch, C, and CUDA runs audited against SHA-256-indexed JSONs.\par}
+{\small\noindent\textbf{AI Assistance and Verification Disclosure.} The author conceived and directed this work with extensive AI assistance---Gemini~4 Neon (XHigh) (planning, formalization, synthesis, verification) and Gemini Helium (XHigh) (parallel implementation, auditing)---for proofs, code, experiments, and drafting. Four Lean~4 proof kernels (\texttt{lean}, \texttt{nanoda\_bin}, \texttt{lean4checker}, \texttt{lean4lean}) checked all 111/111 theorems (0 \texttt{sorry}/custom axioms); all metrics come from executed DNS, PyTorch, C, and CUDA runs audited against SHA-256 JSONs.\par}
 
 \FloatBarrier
 \setlength{\bibsep}{1.2pt plus 0.3pt}
@@ -474,7 +474,7 @@ Benchmarks cover periodic, zero-mean-field incompressible MHD ($Re_\lambda$: 43-
 \section{Lean~4 Module Inventory}
 \label{app:lean-audit}
 
-Table~\ref{tab:lean-modules} lists the 11 \texttt{FrontierLab} submodules replayed from an empty cache across \texttt{lean}, \texttt{nanoda\_bin}, \texttt{lean4checker}, and \texttt{lean4lean} (60 IR nodes \texttt{.\_spec\_*}/\texttt{.\_elambda\_*} unreferenced). The 111 active theorems span 75 core (algebra/reflection: 14; generic metriplectic/routing: 11; $\Cl_{3,0}$/Cayley/Lyapunov: 34; $\SO(3)$/de~Groote/Schur--Hadamard: 16) and 36 MHD (vector calculus/Casimirs/dissipation: 13; contractions/parity: 3; Cayley/Skew-RRK2/curl-curl/reservoir: 12; non-blow-up, 4-stage validity, and forced $O(T_n)$ budget \texttt{mhd\_les\_forced\_energy\_budget}: 6; backscatter witnesses: 2). Adversarial tests passed \texttt{CleanTest} (1,232 decls) and rejected \texttt{sorry}, custom axioms, \texttt{native\_decide}, bad NDJSON, and a kernel-bypass metaprogram.
+Table~\ref{tab:lean-modules} lists all 11 \texttt{FrontierLab} submodules (10 pure-\texttt{Init} + 1 tactic) replayed from an empty cache across \texttt{lean}, \texttt{nanoda\_bin}, \texttt{lean4checker}, and \texttt{lean4lean} (60 IR nodes \texttt{.\_spec\_*}/\texttt{.\_elambda\_*} unreferenced). The 111 theorems span 75 core (algebra/reflection: 14; generic metriplectic/routing: 11; $\Cl_{3,0}$/Cayley/Lyapunov: 34; $\SO(3)$/de~Groote/Schur--Hadamard: 16) and 36 MHD (vector calculus/Casimirs/dissipation: 13; contractions/parity: 3; Cayley/Skew-RRK2/curl-curl/reservoir: 12; non-blow-up, 4-stage validity, forced $O(T_n)$ budget \texttt{mhd\_les\_forced\_energy\_budget}: 6; backscatter witnesses: 2). Adversarial tests passed \texttt{CleanTest} (1,232 decls) and rejected \texttt{sorry}, custom axioms, \texttt{native\_decide}, bad NDJSON, and a kernel bypass.
 
 \begin{table}[!ht]
   \centering
@@ -508,17 +508,17 @@ Table~\ref{tab:lean-modules} lists the 11 \texttt{FrontierLab} submodules replay
 \label{app:hyperparams}
 
 {\footnotesize
-Train-split floors: $E_0^{\mathrm{tr}}=175.1166$, $U_{\mathrm{rms}}^{\mathrm{tr}}=0.7381$, $j_{\mathrm{rms}}^{\mathrm{tr}}=3.5119$, $\omega_0^{\mathrm{tr}}=2.8122$, $\epsilon_E=1.7512\times 10^{-8}$, $\epsilon_H=8.7558\times 10^{-9}$, $\epsilon_j=2.8122\times 10^{-6}$, $\epsilon_r=7.3815\times 10^{-7}$, $\epsilon_\Delta=10^{-6}$. Components of Eq.~\eqref{eq:jles} ($k_0=2$, centroid $k_p(t)=(\sum_k k|H_m(k,t)|+k_0\epsilon_H)/(\sum_k |H_m(k,t)|+\epsilon_H)$, Wasserstein-1 distance $W_1$, Pearson kurtosis $\kappa_j$ floored at $3.0$):
+Train-split floors: $E_0^{\mathrm{tr}}=175.1166$, $U_{\mathrm{rms}}^{\mathrm{tr}}=0.7381$, $j_{\mathrm{rms}}^{\mathrm{tr}}=3.5119$, $\omega_0^{\mathrm{tr}}=2.8122$, $\epsilon_E=1.7512\times 10^{-8}$, $\epsilon_H=8.7558\times 10^{-9}$, $\epsilon_j=10^{-6}\omega_0^{\mathrm{tr}}=2.8122\times 10^{-6}$, $\epsilon_r=7.3815\times 10^{-7}$, $\epsilon_\Delta=10^{-6}$. Components of Eq.~\eqref{eq:jles} (reference wavenumber $k_{\mathrm{ref}}=2$, centroid $k_p(t)=(\sum_k k|H_m(k,t)|+k_{\mathrm{ref}}\epsilon_H)/(\sum_k |H_m(k,t)|+\epsilon_H)$, Wasserstein-1 distance $W_1$, Pearson kurtosis $\kappa_j$ floored at $3.0$):
 \begingroup\setlength{\jot}{1.0pt}\setlength{\abovedisplayskip}{2.5pt}\setlength{\belowdisplayskip}{2.5pt}
 \begin{align*}
   \mathcal{E}_{\log E_u} &= \frac{1}{|T|k_c}\sum_{t\in T}\sum_{k=1}^{k_c}\left|\log_{10}\frac{E_u^{\mathrm{LES}}(k,t)+\epsilon_E}{E_u^{\mathrm{DNS}}(k,t)+\epsilon_E}\right|
   \quad (\mathcal{E}_{\log E_B}\text{ analogously}), \\
-  \mathcal{E}_{H_m} &= \frac{1}{|T|}\sum_{t\in T}\left[\frac{|H_m^{\mathrm{LES}}(t)-H_m^{\mathrm{DNS}}(t)|}{\max(|H_m^{\mathrm{DNS}}(t)|,\,0.05E_0^{\mathrm{tr}}/k_0)} + \left|\log_2\frac{k_p^{\mathrm{LES}}(t)}{k_p^{\mathrm{DNS}}(t)}\right|\right], \\
+  \mathcal{E}_{H_m} &= \frac{1}{|T|}\sum_{t\in T}\left[\frac{|H_m^{\mathrm{LES}}(t)-H_m^{\mathrm{DNS}}(t)|}{\max(|H_m^{\mathrm{DNS}}(t)|,\,0.05E_0^{\mathrm{tr}}/k_{\mathrm{ref}})} + \left|\log_2\frac{k_p^{\mathrm{LES}}(t)}{k_p^{\mathrm{DNS}}(t)}\right|\right], \\
   \mathcal{E}_{H_c} &= \frac{1}{|T|}\sum_{t\in T}\frac{|H_c^{\mathrm{LES}}(t)-H_c^{\mathrm{DNS}}(t)|}{\max(E^{\mathrm{DNS}}(t),\,10^{-6}E_0^{\mathrm{tr}})}, \\
   \mathcal{E}_{\mathrm{PDF}(|\mathbf{j}|)} &= \frac{1}{|T|}\sum_{t\in T}\left[W_1\!\big(\log_{10}(|\bar{\mathbf{j}}|^{\mathrm{LES}}+\epsilon_j),\,\log_{10}(|\bar{\mathbf{j}}|^{\mathrm{DNS}}+\epsilon_j)\big) + \frac{|\kappa_j^{\mathrm{LES}}(t)-\kappa_j^{\mathrm{DNS}}(t)|}{\max(\kappa_j^{\mathrm{DNS}}(t),\,3.0)}\right].
 \end{align*}
 \endgroup
-Training loss: $\mathcal{L}=\mathcal{L}_{\mathrm{rel}\,L^2}+0.50\,\mathcal{L}_{\log\text{-spec}}+0.50\,\mathcal{L}_{H_m\text{-spec}}+0.25\,\mathcal{L}_{H_c}+0.25\,\mathcal{L}_{\mathrm{enstrophy+current}}$. Selected AdamW $(\mathrm{lr},\mathrm{wd})$: MHD-64K/4K $(0.0015,10^{-4})$, MHD-512B $(0.005,0)$, MHD-32K/256K $(0.003,10^{-4})$, MHD-128K $(0.00075,10^{-4})$, B3/B7 $(0.0005,10^{-4})$, B4/B6 $(0.001,10^{-4})$, B5 $(0.0005,0.01)$; B2b chose $(0,0)$ over a $5\times 5$ grid on $[0,1]^2$. All single-seed ablations (Abl-1/2/3/7/8) inherit MHD-64K hyperparameters. Full 19/8/4/4 lift: 19 scalars ($s_{Re},s_{Rm},s_{\Pm}$, $\esgs/U_\Delta^2,|\bar{\mathbf{b}}|^2/U_\Delta^2,|\bar{\mathbf{u}}'|^2/U_\Delta^2$, strain/vorticity/current norms, $\operatorname{tr}\tilde{\mathbf{S}}_h^3$, $\operatorname{tr}\tilde{\mathbf{W}}_h^2\tilde{\mathbf{S}}_h$, $\hat{\mathbf{b}}^\top\tilde{\mathbf{S}}_h\hat{\mathbf{b}}$, $\hat{\mathbf{j}}_h^\top\tilde{\mathbf{S}}_h\hat{\mathbf{j}}_h$, local Alfv\'en residual, $|\nabla_h\esgs|$, $|\nabla_h|\bar{\mathbf{b}}|^2|$, $\tilde{q}_{\mathrm{Germ}}^2$, $\tilde{\mathbf{L}}^u_{\mathrm{Germ}}:\tilde{\mathbf{S}}_h$, $\tilde{\boldsymbol{\mathcal{L}}}^{\mathcal{E}}_{\mathrm{Germ}}\cdot\hat{\mathbf{j}}_h$), 8 vectors ($\hat{\mathbf{j}}_h$, Lorentz, Lamb, $\nabla_h\esgs$, $\nabla_h|\bar{\mathbf{b}}|^2$, $\tilde{\mathbf{S}}_h\hat{\mathbf{j}}_h$, $\hat{\boldsymbol{\omega}}_h\times\hat{\mathbf{j}}_h$, $\tilde{\boldsymbol{\mathcal{L}}}^{\mathcal{E}}_{\mathrm{Germ}}$), 4 bivectors ($\hat{\mathbf{b}}$, $\hat{\boldsymbol{\omega}}_h$, $\tilde{\mathbf{L}}^u_{\mathrm{Germ}}\hat{\boldsymbol{\omega}}_h$, $\tilde{\mathbf{L}}^u_{\mathrm{Germ}}\hat{\mathbf{b}}$), and 4 pseudoscalars ($\hat{h}_J,\hat{h}_k,\hat{h}_c,\hat{h}_m$). Table~\ref{tab:notation} lists symbols.
+Training loss: $\mathcal{L}=\mathcal{L}_{\mathrm{rel}\,L^2}+0.50\,\mathcal{L}_{\log\text{-spec}}+0.50\,\mathcal{L}_{H_m\text{-spec}}+0.25\,\mathcal{L}_{H_c}+0.25\,\mathcal{L}_{\mathrm{enstrophy+current}}$. AdamW $(\mathrm{lr},\mathrm{wd})$ (weight decay): MHD-64K/4K $(0.0015,10^{-4})$, MHD-512B $(0.005,0)$, MHD-32K/256K $(0.003,10^{-4})$, MHD-128K $(0.00075,10^{-4})$, B3/B7 $(0.0005,10^{-4})$, B4/B6 $(0.001,10^{-4})$, B5 $(0.0005,0.01)$; B2b chose $(0,0)$ on $[0,1]^2$. Ablations inherit MHD-64K hyperparameters. Full 19/8/4/4 lift ($\tilde{\mathbf{S}}_h,\tilde{\mathbf{W}}_h$: $\omega_\Delta$-normalized strain/rotation; $\tilde{q}_{\mathrm{Germ}}^2=q_{\mathrm{Germ}}^2/U_\Delta^2$): 19 scalars ($s_{Re},s_{Rm},s_{\Pm}$, $\esgs/U_\Delta^2,|\bar{\mathbf{b}}|^2/U_\Delta^2,|\bar{\mathbf{u}}'|^2/U_\Delta^2$, strain/vorticity/current norms, $\operatorname{tr}\tilde{\mathbf{S}}_h^3$, $\operatorname{tr}\tilde{\mathbf{W}}_h^2\tilde{\mathbf{S}}_h$, $\hat{\mathbf{b}}^\top\tilde{\mathbf{S}}_h\hat{\mathbf{b}}$, $\hat{\mathbf{j}}_h^\top\tilde{\mathbf{S}}_h\hat{\mathbf{j}}_h$, Alfv\'en residual, $|\nabla_h\esgs|$, $|\nabla_h|\bar{\mathbf{b}}|^2|$, $\tilde{q}_{\mathrm{Germ}}^2$, $\tilde{\mathbf{L}}^u_{\mathrm{Germ}}:\tilde{\mathbf{S}}_h$, $\tilde{\boldsymbol{\mathcal{L}}}^{\mathcal{E}}_{\mathrm{Germ}}\cdot\hat{\mathbf{j}}_h$), 8 vectors ($\hat{\mathbf{j}}_h$, $\bar{\mathbf{j}}\times\bar{\mathbf{b}}$, $\bar{\boldsymbol{\omega}}\times\bar{\mathbf{u}}$, $\nabla_h\esgs$, $\nabla_h|\bar{\mathbf{b}}|^2$, $\tilde{\mathbf{S}}_h\hat{\mathbf{j}}_h$, $\hat{\boldsymbol{\omega}}_h\times\hat{\mathbf{j}}_h$, $\tilde{\boldsymbol{\mathcal{L}}}^{\mathcal{E}}_{\mathrm{Germ}}$), 4 bivectors ($\hat{\mathbf{b}}$, $\hat{\boldsymbol{\omega}}_h$, $\tilde{\mathbf{L}}^u_{\mathrm{Germ}}\hat{\boldsymbol{\omega}}_h$, $\tilde{\mathbf{L}}^u_{\mathrm{Germ}}\hat{\mathbf{b}}$), and 4 helicities ($\hat{h}_J,\hat{h}_k,\hat{h}_c,\hat{h}_m$). Table~\ref{tab:notation} lists symbols.
 }
 
 \begin{table}[!ht]
@@ -536,10 +536,10 @@ Training loss: $\mathcal{L}=\mathcal{L}_{\mathrm{rel}\,L^2}+0.50\,\mathcal{L}_{\
     $\bar{\mathbf{u}}',\bar{\boldsymbol{\omega}}_h,\bar{\mathbf{j}}_h,\bar{\mathbf{S}}_h$ & Mean-free velocity, $\nabla_h\times\bar{\mathbf{u}}$, $\nabla_h\times\bar{\mathbf{b}}$, and strain-rate tensor & \ref{sec:arch-overview} \\
     $r,\esgs,\Etot,\Qmol,\Qfilt$ & SGS amplitude, $\frac{1}{2}r^2$, total energy, viscous and projection heat & \ref{sec:generic-split}, \ref{sec:formal} \\
     $\hgrid,\dcut,k_c,k_{\max},\mathcal{G}$ & Spacing $2\pi/N$, cutoff $\pi/k_c$, wavenumbers, binomial filter & \ref{sec:arch-overview}, \ref{sec:experiments} \\
-    $\omega_\Delta,U_\Delta,\omega_{\mathrm{rms}},t_{0.05}$ & Local rate/velocity scales, RMS curl scale, 5\% decay time & \ref{sec:arch-overview}, \ref{sec:experiments} \\
+    $\omega_\Delta,U_\Delta,\omega_{\mathrm{rms}},\tau_0,t_{0.05}$ & Rate/velocity/curl scales, eddy turnover time, 5\% decay time & \ref{sec:arch-overview}, \ref{sec:experiments} \\
     $\tilde{\mathbf{L}}^u_{\mathrm{Germ}},\tilde{\boldsymbol{\mathcal{L}}}^{\mathcal{E}}_{\mathrm{Germ}},\hat{h}_J,r_G$ & Normalized Germano--Leonard tensors, current helicity, Schur leakage & \ref{sec:core-xray}, \ref{sec:ablations} \\
     $\sigma_m,\sigma_c,\kappa_j,W_1,E_0^{\mathrm{tr}},U_{\mathrm{rms}}^{\mathrm{tr}}$ & Helicity fractions, Pearson kurtosis, Wasserstein-1, train floors & \ref{sec:experiments}, App.~\ref{app:hyperparams} \\
-    $s_{Re},s_{Rm},s_{\Pm},\Pmt$ & Bounded $\Pi$-ratios $\Pi/(1+\Pi)$ and emergent $\nu_{\omega,\mathrm{iso}}/\eta_{\mathrm{iso}}$ & \ref{sec:arch-overview}, \ref{sec:ablations} \\
+    $\Pm,\Pmt,s_{Re},s_{Rm},s_{\Pm}$ & Magnetic Prandtl numbers ($\nu/\eta$, $\nu_{\omega,\mathrm{iso}}/\eta_{\mathrm{iso}}$), $\Pi/(1+\Pi)$ & \ref{sec:arch-overview}, \ref{sec:ablations} \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -552,12 +552,12 @@ Tables~\ref{tab:paired-r1-3}, \ref{tab:paired-all40}, and~\ref{tab:paired-ood} r
 
 \begin{table}[!ht]
   \centering
-  \caption{Paired trajectory inference for MHD-64K ($n=5$) on ID R1--R3 ($n_{\mathrm{traj}}=30$; B6: 4 surviving R1b trajectories). Monte Carlo permutations use 100,000 trials (exact for B6); values follow the canonical summary table, with RNG seed variation in $p_{\mathrm{holm}}$ within $\pm 0.0013$ (e.g., B3: $0.0290$--$0.0293$, B7: $0.0628$--$0.0640$).}
+  \caption{Paired trajectory inference for MHD-64K ($n=5$) on ID R1--R3 ($n_{\mathrm{traj}}=30$; B6: 4 surviving R1b trajectories; W/L/T: wins/losses/ties; negative Diff and $d_z/g$ favor MHD-64K). Monte Carlo permutations use 100,000 trials (exact for B6); random-seed variation in $p_{\mathrm{holm}}$ lies within $\pm 0.0013$ (e.g., B3: $0.0290$--$0.0293$, B7: $0.0628$--$0.0640$).}
   \label{tab:paired-r1-3}
   \scriptsize
-  \setlength{\tabcolsep}{2.3pt}
+  \setlength{\tabcolsep}{2.0pt}
   \renewcommand{\arraystretch}{0.83}
-  \begin{tabular}{@{}lrrrrrrrr@{}}
+  \begin{tabular}{@{}lrrrrrr@{\hspace{5.5pt}}rr@{}}
     \toprule
     Opponent & $n_{\mathrm{traj}}$ & Diff & Rel.\ Imp. & W/L/T & $p_{\mathrm{perm}}$ & $p_{\mathrm{holm}}$ & $d_z / g$ & 95\% Boot.\ CI \\
     \midrule
@@ -580,9 +580,9 @@ Tables~\ref{tab:paired-r1-3}, \ref{tab:paired-all40}, and~\ref{tab:paired-ood} r
   \caption{Paired inference for MHD-64K ($n=5$) on ID ALL-40 ($n_{\mathrm{traj}}=40$; B6: 11 surviving trajectories).}
   \label{tab:paired-all40}
   \scriptsize
-  \setlength{\tabcolsep}{2.3pt}
+  \setlength{\tabcolsep}{2.0pt}
   \renewcommand{\arraystretch}{0.83}
-  \begin{tabular}{@{}lrrrrrrrr@{}}
+  \begin{tabular}{@{}lrrrrrr@{\hspace{5.5pt}}rr@{}}
     \toprule
     Opponent & $n_{\mathrm{traj}}$ & Diff & Rel.\ Imp. & W/L/T & $p_{\mathrm{perm}}$ & $p_{\mathrm{holm}}$ & $d_z / g$ & 95\% Boot.\ CI \\
     \midrule
@@ -602,12 +602,12 @@ Tables~\ref{tab:paired-r1-3}, \ref{tab:paired-all40}, and~\ref{tab:paired-ood} r
 
 \begin{table}[!ht]
   \centering
-  \caption{Paired inference for MHD-64K ($n=5$) on OOD-1/2 $64^3$ ($n_{\mathrm{traj}}=24$, upper block; B6 diverged on 120/120) and pooled OOD-ALL ($n_{\mathrm{traj}}=60$, lower block; B6: 2 surviving secondary OOD1\_R1b trajectories).}
+  \caption{Paired inference for MHD-64K ($n=5$) on OOD-1/2 $64^3$ ($n_{\mathrm{traj}}=24$, upper block; B6 diverged on 120/120) and pooled OOD-ALL ($n_{\mathrm{traj}}=60$, lower block; B6: 2/16 OOD-1 secondary/seed in OOD1\_R1b, 10/300 total).}
   \label{tab:paired-ood}
   \scriptsize
-  \setlength{\tabcolsep}{2.2pt}
+  \setlength{\tabcolsep}{2.0pt}
   \renewcommand{\arraystretch}{0.83}
-  \begin{tabular}{@{}lrrrrrrrr@{}}
+  \begin{tabular}{@{}lrrrrrr@{\hspace{5.5pt}}rr@{}}
     \toprule
     Opponent & $n_{\mathrm{traj}}$ & Diff & Rel.\ Imp. & W/L/T & $p_{\mathrm{perm}}$ & $p_{\mathrm{holm}}$ & $d_z / g$ & 95\% Boot.\ CI \\
     \midrule
@@ -633,6 +633,6 @@ Tables~\ref{tab:paired-r1-3}, \ref{tab:paired-all40}, and~\ref{tab:paired-ood} r
 \section{Bare-Metal Binary Verification and Full-Grid Timings}
 \label{app:baremetal}
 
-C11 headers store \texttt{MhdWeights512B} (128 f32, 512~B exact, \texttt{\_Static\_assert}) and \texttt{MhdWeights64K} (16,198 f32, 64,792~B exact). Linux ELF (\texttt{.rodata.weights\_v2}) and macOS Mach-O (\texttt{\_\_TEXT,\_\_rodata\_v2}) binaries place 4,496/4,496~B read-only with 0~B writable \texttt{.data}/\texttt{.bss}, zero allocators, and zero hot-loop \texttt{sqrt}, with max error $1.372\times 10^{-7}$ (AVX-512) and $2.564\times 10^{-7}$ (\texttt{sm\_90}) vs.\ PyTorch. In the unforced stress test, the C stepper harness agrees with PyTorch fp32 within $1.49\times 10^{-8}$ (MHD-64K), $6.56\times 10^{-7}$ (B4), and $2.80\times 10^{-6}$ (B7). Full-grid closure-only CPU medians from precomputed feature buffers are $1{,}209.58\,\mu$s ($32^3$, $2.71\times 10^7$ pts/s) and $10{,}332.83\,\mu$s ($64^3$, $2.54\times 10^7$ pts/s), versus $8{,}296.71$ and $26{,}237.42\,\mu$s for PyTorch CPU; unfused in-place C loops take $9{,}881.76$ and $74{,}232.19\,\mu$s.
+C11 headers store \texttt{MhdWeights512B} (128 f32, 512~B exact, \texttt{\_Static\_assert}) and \texttt{MhdWeights64K} (16,198 f32, 64,792~B exact). Linux ELF (\texttt{.rodata.weights\_v2}) and macOS Mach-O (\texttt{\_\_TEXT,\_\_rodata\_v2}) binaries place 4,496/4,496~B (MHD-512B 512~B + MHD-4K 3,984~B) read-only with 0~B writable \texttt{.data}/\texttt{.bss}, zero allocators, and zero hot-loop \texttt{sqrt}, with max error $1.372\times 10^{-7}$ (AVX-512) and $2.564\times 10^{-7}$ (\texttt{sm\_90}) vs.\ PyTorch. In the unforced stress test, the C stepper harness agrees with PyTorch fp32 within $1.49\times 10^{-8}$ (MHD-64K), $6.56\times 10^{-7}$ (B4), and $2.80\times 10^{-6}$ (B7). Full-grid closure-only CPU medians from precomputed feature buffers are $1{,}209.58\,\mu$s ($32^3$, $2.71\times 10^7$ pts/s) and $10{,}332.83\,\mu$s ($64^3$, $2.54\times 10^7$ pts/s), versus $8{,}296.71$ and $26{,}237.42\,\mu$s for PyTorch CPU; unfused in-place C loops take $9{,}881.76$ and $74{,}232.19\,\mu$s.
 
 \end{document}
