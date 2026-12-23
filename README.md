@@ -11,7 +11,7 @@
   <a href="#quad-kernel-lean-4-formal-verification"><img src="https://img.shields.io/badge/Proof%20Kernels-lean%20%C2%B7%20nanoda__bin%20%C2%B7%20lean4checker%20%C2%B7%20lean4lean-2A9D8F" alt="Proof Kernels"></a>
   <a href="#quad-kernel-lean-4-formal-verification"><img src="https://img.shields.io/badge/Sorry%20%2F%20Custom%20Axioms-0-1D3557" alt="Zero Sorry or Custom Axioms"></a>
   <a href="#ood-benchmark"><img src="https://img.shields.io/badge/Metriplectic%20OOD%20Blow--ups-0%2F660-2A9D8F" alt="Metriplectic OOD Blow-ups: 0/660"></a>
-  <a href="#verification-reports-and-compute-summary"><img src="https://img.shields.io/badge/Active%20GPUs-0%20%C2%B7%20%24245.52%20Total-5C6B73" alt="0 Active GPUs, $245.52 Total"></a>
+  <a href="#verification-reports-and-compute-summary"><img src="https://img.shields.io/badge/Total%20Compute-%24245.52%20%C2%B7%2011.93%20node--h-5C6B73" alt="Total Compute: $245.52, 11.93 node-h"></a>
 </p>
 
 <p>
@@ -48,7 +48,7 @@ As its flagship stress test, this work instantiates the framework on **3D incomp
 - **Exact 3D Geometry in 64 KB:** A `16,198`-parameter (`64,792 B`) operator (`MHD-64K`) rivals `124–150×` larger neural baselines (`2.0–2.4M` parameters) in-distribution with `3.6–6.2×` tighter cross-seed spread, while beating 3D FNO (`822K` params) by **12.75%** ID and **18.29%** on zero-shot $256^3 \to 64^3$ OOD transfer.
 - **Zero Blow-Ups Across 1,100 Rollouts:** Across all seven Metriplectic tiers (6 ladder tiers + distilled `MHD-512B_xray`, `11` seeds), every single rollout completes without blow-up: **440/440** ID (`200/200` for `MHD-64K`, relative unforced energy drift $\le 5.97\times 10^{-14}$) and **660/660** OOD ($7.47\times 10^{-14}$–$8.01\times 10^{-14}$ drift, spectral divergence $\mathrm{div}_{\mathrm{spec}} \le 1.67\times 10^{-16}$), whereas `GENERIC-FNO` (`B6`) blows up on **165/200** ID and **290/300** OOD rollouts.
 - **Quad-Kernel Machine-Checked Proofs:** **111/111** active specification theorems (**75** domain-general core + **36** 3D MHD, across `10` pure-`Init` proof submodules + `1` elaboration-only tactic submodule, zero Mathlib, zero `sorry`) replayed from an empty cache across `lean v4.14.0`, Rust `nanoda_bin v0.4.33` (`3,757` declarations), `lean4checker`, and `lean4lean`.
-- **512-Byte Symbolic Law & Microsecond Silicon:** Principal-Axis X-Ray distills a zero-retrain **7-term, 512-byte** helical MHD law (turbulent magnetic Prandtl number $\mathrm{Pm}_t \approx 1.80$, cross-grade Schur leakage $r_G = 0.0$, zero gauge drift). Compiled bare-metal kernels reach **`3.105 µs`** on EPYC 9655 AVX-512 at `B=1` (**`76.34×`** PyTorch CPU) and **`29.504 µs` / `2.221B pts/s`** on Hopper `sm_90` at `B=65,536` (**`350.05×`** PyTorch CPU), crossover `B* = 512`, read-only `.rodata` `4,496 B` (`MHD-512B` `512 B` + `MHD-4K` `3,984 B`), `.bss = 0 B`, parity `≤ 2.564e-7`.
+- **512-Byte Symbolic Law & Microsecond Silicon:** Principal-Axis X-Ray distills a zero-retrain **7-term, 512-byte** helical MHD law (turbulent magnetic Prandtl number $\mathrm{Pm}_t \approx 1.80$, cross-grade Schur leakage $r_G = 0.0$, zero gauge drift). Compiled bare-metal kernels reach **`3.105 µs`** on EPYC 9655 AVX-512 at `B=1` (**`76.34×`** PyTorch CPU) and **`29.504 µs` / `2.221B pts/s`** on Hopper `sm_90` at `B=65,536` (**`350.05×`** PyTorch CPU), crossover `B* = 512`, read-only `.rodata` `4,496 B` (`MHD-512B` `512 B` + `MHD-4K` `3,984 B`), `.bss = 0 B`, max parity error `2.564e-7` vs. PyTorch.
 
 <p align="center">
   <img src="figures/fig1_architecture.png" alt="Metriplectic Cl(3,0) Closure Architecture and Four-Stage Operator-Split Stepper" width="90%"><br>
@@ -204,7 +204,7 @@ python3 -B scripts/make_schematics.py
 - Quad-kernel Lean 4 verification: [`audits/TRIPLE_KERNEL_AUDIT_R1_R2.md`](audits/TRIPLE_KERNEL_AUDIT_R1_R2.md)
 - In-distribution experimental verification: [`audits/EXPERIMENT_AUDIT_R1_R2.md`](audits/EXPERIMENT_AUDIT_R1_R2.md)
 - Full 256³ OOD-1/2 & 100 τ₀ OOD-3 verification: [`audits/OOD256_AUDIT_R1_R2.md`](audits/OOD256_AUDIT_R1_R2.md)
-- Compute receipt (cumulative 11.93 node-hours, $245.52, 0 active cloud instances): [`audits/ORX_COMPUTE_RECEIPT.md`](audits/ORX_COMPUTE_RECEIPT.md)
+- Compute receipt (cumulative 11.93 node-hours, $245.52 total): [`audits/ORX_COMPUTE_RECEIPT.md`](audits/ORX_COMPUTE_RECEIPT.md)
 - Manuscript & repository sign-off: [`audits/FINAL_AUDIT_CERTIFICATE.md`](audits/FINAL_AUDIT_CERTIFICATE.md)
 
 **Scope notes:** DNS covers periodic, zero-mean-field, incompressible resistive MHD (Taylor-scale Reynolds number $\mathrm{Re}_\lambda \approx 43\text{--}67$ ID for $\mathrm{Pm} \le 1$, $25\text{--}34$ for R3c, $79\text{--}108$ for OOD-1, $28\text{--}38$ for OOD-2b). Metriplectic models run fp64 stepping with fp32 closure weights while baselines run fp32. All 3 OOD-1/R2 trajectories that required 2.5× CFL substep refinement match trajectory 0 snapshot times within `1.71e-3`.

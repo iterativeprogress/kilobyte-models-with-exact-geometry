@@ -103,5 +103,6 @@ tmp/
 # Runtime flock files
 experiments/raw/hpo/.*.lock
 
-# Local submission archives (kept locally, not tracked on GitHub)
+# Local submission archives & internal QA helper (kept locally, not tracked on GitHub)
 paper/arxiv_submission.tar.gz
+scripts/qa_neurips_bw.py
