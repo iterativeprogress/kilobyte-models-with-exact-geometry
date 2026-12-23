@@ -2,7 +2,7 @@
 
 <h1>Kilobyte Models with Exact Geometry</h1>
 
-<p><strong>What happens when you replace millions of black-box parameters with exact 3D geometry, provable energy conservation, and 111 machine-checked Lean 4 proofs?</strong></p>
+<p><strong>Exact 3D geometry, provable energy conservation, and 111 machine-checked Lean 4 proofs</strong></p>
 
 <p><strong>Gavin Thomas</strong> &middot; Cumming School of Medicine, University of Calgary</p>
 
