@@ -1,0 +1,104 @@
+# Workspace .gitignore
+# Tracked by default: raw audited JSONs (experiments/raw/), figures/,
+# paper PDF/TeX (paper/), Lean sources (lean/**/*.lean), and audits/.
+
+# OS & editor junk
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+.venv_paper/
+venv/
+env/
+
+# Native, PyTorch, CUDA & Triton build/runtime artifacts
+*.so
+*.o
+*.obj
+*.dylib
+*.a
+*.cubin
+*.fatbin
+*.ptx
+*.nsys-rep
+*.ncu-rep
+torch_extensions/
+.triton/
+triton_cache/
+*.ninja_log
+.ninja_deps
+
+# Lean 4 build & dependency caches (keep *.lean, lakefile.*, lean-toolchain, lake-manifest.json)
+.lake/
+**/.lake/
+*.olean
+*.ilean
+*.ltar
+*.trace
+# Cloned upstream Lean/Rust proof-checker kernel repositories (rebuilt via lean/kernels/run_triple_kernel.sh)
+lean/kernels/lean4checker/
+lean/kernels/lean4export/
+lean/kernels/lean4lean/
+lean/kernels/nanoda_lib/
+
+# Legacy Phase-1 local archive (retained locally, excluded from clean GitHub release)
+archive_phase1/
+
+# LaTeX auxiliary & intermediate files (keep *.tex, *.bib, *.sty, *.cls, *.pdf)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi
+*.idx
+*.ind
+*.ilg
+
+# Temporary checkpoints & scratch files
+checkpoints/
+scratch/
+tmp/
+*.tmp
+*.bak
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Runtime flock files
+experiments/raw/hpo/.*.lock

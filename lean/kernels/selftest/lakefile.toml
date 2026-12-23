@@ -1,0 +1,23 @@
+name = "selftest"
+defaultTargets = ["CleanTest"]
+
+[[lean_lib]]
+name = "CleanTest"
+
+[[lean_lib]]
+name = "BadSorry"
+
+[[lean_lib]]
+name = "BadAxiom"
+
+[[lean_lib]]
+name = "BadPrivateAxiom"
+
+[[lean_lib]]
+name = "BadNativeDecide"
+
+[[lean_lib]]
+name = "OpenPrivate"
+
+[[lean_lib]]
+name = "BadEnvHack"

@@ -1,0 +1,10 @@
+{
+  "baseline_name": "abl8_no_germano",
+  "best_hparams": {
+    "lr": 0.0015,
+    "weight_decay": 0.0001
+  },
+  "inherited_from": "MHD-64K",
+  "parent_cert_path": "/root/frontier_exp/raw/hpo/MHD-64K_tuning_cert.json",
+  "timestamp_utc": "2026-12-22T14:04:23.795170Z"
+}

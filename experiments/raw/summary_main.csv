@@ -1,0 +1,2 @@
+mode,model,total_seeds,survived_seeds,mean_j_les,std_ddof1,ci95_low,ci95_high,max_unforced_ledger_drift,s1_fallback_count_total
+main,MHD-64K,5,5,0.0852051491715,0.00205007983276,0.0826596388497,0.0877506594932,5.96876405107e-14,0

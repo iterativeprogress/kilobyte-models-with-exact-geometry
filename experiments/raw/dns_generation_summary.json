@@ -1,0 +1,73 @@
+{
+  "generated_count": 0,
+  "leakage_cert_path": "/root/frontier_exp/raw/mhd_zero_leakage_cert.json",
+  "leakage_status": "PASS",
+  "manifest_path": "/root/frontier_exp/raw/mhd_split_manifest.json",
+  "manifest_sha256": "b81123ec43e3db02586a24d8538f3eda47ffbbe1e446dcc37f047d52acaa04df",
+  "sha_index_path": "/root/frontier_exp/raw/mhd_dataset_sha256.json",
+  "skipped_existing": 276,
+  "split_count": 37,
+  "total_bytes_datasets": 20875787328,
+  "total_trajectories": 276,
+  "train_floors": {
+    "E_0_tr": 175.11662922727422,
+    "U_rms_tr": 0.7381480565911164,
+    "eps_E": 1.751166292272742e-08,
+    "eps_H": 8.75583146136371e-09,
+    "eps_delta": 1e-06,
+    "eps_eta": 1e-10,
+    "eps_j": 2.8122119008129538e-06,
+    "eps_nu": 1e-10,
+    "eps_r": 7.381480565911164e-07,
+    "floor_Hc_denom": 0.00017511662922727422,
+    "floor_Hm_denom": 4.377915730681855,
+    "j_rms_tr": 3.5119206100787785,
+    "k_0": 2.0,
+    "omega_0_tr": 2.812211900812954
+  },
+  "write_manifest": true,
+  "cfl_dt_refinements": {
+    "reason": "Internal RK4 substep dt tightened 2.5x (0.003436 -> 0.001374) strictly for CFL stability during Alfv\u00e9nic bursts (max|u|~3.98); identical derive_split_seed, IC, nu/eta, sigma_c, and saved snapshot timestamps (max_times_diff <= 1e-3).",
+    "trajectories": [
+      {
+        "relpath": "OOD-1/test/ood1_r2_traj_0001.npz",
+        "nu": 0.0018,
+        "eta": 0.0018,
+        "sigma_c": 0.8692900507522956,
+        "dt_dns": 0.0013740038472107722,
+        "n_steps": 14556,
+        "n_snapshots": 32,
+        "t_end": 20.0,
+        "max_times_diff_vs_traj0": 0.0017068238823547688,
+        "all_finite": true,
+        "max_abs_u": 3.8705451488494873
+      },
+      {
+        "relpath": "OOD-1/test/ood1_r2_traj_0002.npz",
+        "nu": 0.0018,
+        "eta": 0.0018,
+        "sigma_c": 0.78146368991152,
+        "dt_dns": 0.0013740038472107722,
+        "n_steps": 14556,
+        "n_snapshots": 32,
+        "t_end": 20.0,
+        "max_times_diff_vs_traj0": 0.0017068238823547688,
+        "all_finite": true,
+        "max_abs_u": 3.9844443798065186
+      },
+      {
+        "relpath": "OOD-1/test/ood1_r2_traj_0003.npz",
+        "nu": 0.0018,
+        "eta": 0.0018,
+        "sigma_c": 0.7885349075166823,
+        "dt_dns": 0.0013740038472107722,
+        "n_steps": 14556,
+        "n_snapshots": 32,
+        "t_end": 20.0,
+        "max_times_diff_vs_traj0": 0.0017068238823547688,
+        "all_finite": true,
+        "max_abs_u": 3.983630895614624
+      }
+    ]
+  }
+}

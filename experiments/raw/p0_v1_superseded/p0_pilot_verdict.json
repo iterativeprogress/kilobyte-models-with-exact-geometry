@@ -1,0 +1,713 @@
+{
+  "overall_status": "FAIL",
+  "exit_code": 2,
+  "strict_warn": false,
+  "run_id": "p0-mhd-live-20261222",
+  "domain": "mhd_plasma_closure",
+  "budget_band": "RED",
+  "projected_total_usd": 71.5773,
+  "remaining_eta_hours": 21.0251,
+  "nonfinite_count": 0,
+  "gates": [
+    {
+      "gate": "a_env_hardware_sync",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "gpu_model",
+          "status": "PASS",
+          "observed": "NVIDIA H100 80GB HBM3 (SXM5 700W)",
+          "threshold": "H100 SXM",
+          "detail": ""
+        },
+        {
+          "name": "compute_capability",
+          "status": "PASS",
+          "observed": "9.0",
+          "threshold": "9.0",
+          "detail": ""
+        },
+        {
+          "name": "ecc_uncorrectable_errors",
+          "status": "PASS",
+          "observed": 0,
+          "threshold": 0,
+          "detail": ""
+        },
+        {
+          "name": "rogue_processes_count",
+          "status": "PASS",
+          "observed": 0,
+          "threshold": 0,
+          "detail": ""
+        },
+        {
+          "name": "cpu_avx512_flags",
+          "status": "PASS",
+          "observed": [
+            "avx512bw",
+            "avx512dq",
+            "avx512f",
+            "avx512vl"
+          ],
+          "threshold": [
+            "avx512f",
+            "avx512dq",
+            "avx512bw",
+            "avx512vl"
+          ],
+          "detail": ""
+        },
+        {
+          "name": "nvcc_version",
+          "status": "PASS",
+          "observed": "Cuda compilation tools, release 12.8, V12.8.93",
+          "threshold": "non-empty version string",
+          "detail": ""
+        },
+        {
+          "name": "gcc_version",
+          "status": "PASS",
+          "observed": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "threshold": "non-empty version string",
+          "detail": ""
+        },
+        {
+          "name": "torch_cuda_available",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "sha256_sync",
+          "status": "PASS",
+          "observed": {
+            "verified": true,
+            "mismatches": 0
+          },
+          "threshold": {
+            "verified": true,
+            "mismatches": 0
+          },
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "gate": "b_smoke_numerics_conservation",
+      "status": "FAIL",
+      "checks": [
+        {
+          "name": "recursive_json_finite_scan",
+          "status": "PASS",
+          "observed": {
+            "count": 0,
+            "hits": []
+          },
+          "threshold": {
+            "count": 0
+          },
+          "detail": ""
+        },
+        {
+          "name": "precision_mode",
+          "status": "PASS",
+          "observed": "fp32",
+          "threshold": "fp32 or fp64",
+          "detail": ""
+        },
+        {
+          "name": "forward_finite",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "backward_finite",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "zero_nan_inf",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "zero_layer_norm",
+          "status": "PASS",
+          "observed": 0,
+          "threshold": 0,
+          "detail": ""
+        },
+        {
+          "name": "norm_drift_fp32",
+          "status": "FAIL",
+          "observed": 4.6843443234673375e-05,
+          "threshold": "[0, 1e-06)",
+          "detail": "Drift 4.684e-05 violates limit < 1e-06"
+        },
+        {
+          "name": "norm_drift_fp64",
+          "status": "PASS",
+          "observed": 8.020632728019326e-16,
+          "threshold": "[0, 1e-12)",
+          "detail": ""
+        },
+        {
+          "name": "invariant_drift_fp32",
+          "status": "PASS",
+          "observed": 1.666000493116826e-08,
+          "threshold": "[0, 1e-06)",
+          "detail": ""
+        },
+        {
+          "name": "invariant_drift_fp64",
+          "status": "PASS",
+          "observed": 8.051843984709967e-16,
+          "threshold": "[0, 1e-12)",
+          "detail": ""
+        },
+        {
+          "name": "lyapunov_sequence_monotone",
+          "status": "PASS",
+          "observed": {
+            "steps": 41,
+            "max_delta": -0.027658639906327664,
+            "violations": 0
+          },
+          "threshold": "all deltas <= 1e-06",
+          "detail": ""
+        },
+        {
+          "name": "lyapunov_monotone_flag",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "gate": "c_parity_and_elf",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "required_backends_present",
+          "status": "PASS",
+          "observed": [
+            "c_avx512",
+            "cuda_sm90_fused"
+          ],
+          "threshold": [
+            "c_avx512",
+            "cuda_sm90_fused"
+          ],
+          "detail": ""
+        },
+        {
+          "name": "c_avx512.max_abs_err",
+          "status": "PASS",
+          "observed": 1.3720587022092445e-07,
+          "threshold": "[0, 1e-05)",
+          "detail": ""
+        },
+        {
+          "name": "c_avx512.max_rel_err",
+          "status": "PASS",
+          "observed": 8.665950159784697e-08,
+          "threshold": "[0, 1e-04)",
+          "detail": ""
+        },
+        {
+          "name": "c_avx512.elf_audit_passed",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "c_avx512.hidden_lut_detected",
+          "status": "PASS",
+          "observed": false,
+          "threshold": false,
+          "detail": ""
+        },
+        {
+          "name": "c_avx512.rodata_bytes",
+          "status": "PASS",
+          "observed": 4496,
+          "threshold": "<= 4496",
+          "detail": ""
+        },
+        {
+          "name": "c_avx512.bss_bytes",
+          "status": "PASS",
+          "observed": 0,
+          "threshold": "<= 0",
+          "detail": ""
+        },
+        {
+          "name": "cuda_sm90_fused.max_abs_err",
+          "status": "PASS",
+          "observed": 2.564151597717057e-07,
+          "threshold": "[0, 1e-05)",
+          "detail": ""
+        },
+        {
+          "name": "cuda_sm90_fused.max_rel_err",
+          "status": "PASS",
+          "observed": 1.1920928955078125e-07,
+          "threshold": "[0, 1e-04)",
+          "detail": ""
+        },
+        {
+          "name": "cuda_sm90_fused.elf_audit_passed",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "cuda_sm90_fused.hidden_lut_detected",
+          "status": "PASS",
+          "observed": false,
+          "threshold": false,
+          "detail": ""
+        },
+        {
+          "name": "cuda_sm90_fused.rodata_bytes",
+          "status": "PASS",
+          "observed": 4496,
+          "threshold": "<= 4496",
+          "detail": ""
+        },
+        {
+          "name": "cuda_sm90_fused.bss_bytes",
+          "status": "PASS",
+          "observed": 0,
+          "threshold": "<= 0",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "gate": "d_verifier_and_baselines",
+      "status": "FAIL",
+      "checks": [
+        {
+          "name": "verifier.positive_selftest_passed",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "verifier.negative_selftest_passed",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "verifier.adversarial_cases_tested",
+          "status": "PASS",
+          "observed": 5,
+          "threshold": ">= 1",
+          "detail": ""
+        },
+        {
+          "name": "baseline.B0_spectral.executed_cleanly",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B0_spectral.compute_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B0_spectral.memory_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B0_spectral.split_disjoint_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B0_spectral.val_only_tuning_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B0_spectral.data_leakage_detected",
+          "status": "PASS",
+          "observed": false,
+          "threshold": false,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B1.executed_cleanly",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B1.compute_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B1.memory_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B1.split_disjoint_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B1.val_only_tuning_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B1.data_leakage_detected",
+          "status": "PASS",
+          "observed": false,
+          "threshold": false,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B2b.executed_cleanly",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B2b.compute_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B2b.memory_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B2b.split_disjoint_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B2b.val_only_tuning_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B2b.data_leakage_detected",
+          "status": "PASS",
+          "observed": false,
+          "threshold": false,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B4.executed_cleanly",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B4.compute_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B4.memory_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B4.split_disjoint_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B4.val_only_tuning_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B4.data_leakage_detected",
+          "status": "PASS",
+          "observed": false,
+          "threshold": false,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B6.executed_cleanly",
+          "status": "FAIL",
+          "observed": false,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B6.compute_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B6.memory_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B6.split_disjoint_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B6.val_only_tuning_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B6.data_leakage_detected",
+          "status": "PASS",
+          "observed": false,
+          "threshold": false,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B7.executed_cleanly",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B7.compute_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B7.memory_logged",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B7.split_disjoint_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B7.val_only_tuning_verified",
+          "status": "PASS",
+          "observed": true,
+          "threshold": true,
+          "detail": ""
+        },
+        {
+          "name": "baseline.B7.data_leakage_detected",
+          "status": "PASS",
+          "observed": false,
+          "threshold": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "gate": "e_utilization_eta_cost",
+      "status": "FAIL",
+      "checks": [
+        {
+          "name": "pilot_wall_seconds",
+          "status": "FAIL",
+          "observed": 2390.06,
+          "threshold": "<= 300s",
+          "detail": "Pilot exceeded hard cap (2390.1s > 900s)"
+        },
+        {
+          "name": "thermal_throttle_detected",
+          "status": "PASS",
+          "observed": false,
+          "threshold": false,
+          "detail": ""
+        },
+        {
+          "name": "nvml_mean_gpu_util_pct",
+          "status": "WARN",
+          "observed": 57.82,
+          "threshold": ">= 60% (FAIL < 20%)",
+          "detail": "Low GPU utilization (57.8% < 60%); inspect data/host pipeline"
+        },
+        {
+          "name": "nvml_sawtooth_check",
+          "status": "PASS",
+          "observed": false,
+          "threshold": false,
+          "detail": ""
+        },
+        {
+          "name": "bucket.main",
+          "status": "PASS",
+          "observed": {
+            "hours": 0.5276,
+            "usd": 1.7189
+          },
+          "threshold": "recorded",
+          "detail": "explicit=0.5276h"
+        },
+        {
+          "name": "bucket.baselines",
+          "status": "PASS",
+          "observed": {
+            "hours": 2.353,
+            "usd": 7.6656
+          },
+          "threshold": "recorded",
+          "detail": "explicit=2.3530h"
+        },
+        {
+          "name": "bucket.ablations_ood",
+          "status": "PASS",
+          "observed": {
+            "hours": 13.2925,
+            "usd": 43.3044
+          },
+          "threshold": "recorded",
+          "detail": "explicit=13.2925h"
+        },
+        {
+          "name": "bucket.rerun_headroom",
+          "status": "PASS",
+          "observed": {
+            "hours": 4.852,
+            "usd": 15.8067
+          },
+          "threshold": "recorded",
+          "detail": "explicit=4.8520h"
+        },
+        {
+          "name": "main_n_seeds",
+          "status": "PASS",
+          "observed": 5,
+          "threshold": ">= 5",
+          "detail": ""
+        },
+        {
+          "name": "rerun_headroom_fraction",
+          "status": "PASS",
+          "observed": 0.3,
+          "threshold": ">= 0.25 (target 0.30)",
+          "detail": ""
+        },
+        {
+          "name": "orx_budget_projection_usd",
+          "status": "FAIL",
+          "observed": 71.5773,
+          "threshold": "<= $35.00 GREEN | <= $50.00 AMBER | > $50.00 FAIL",
+          "detail": "Projected spend $71.58 exceeds hard ORX cap $50.00"
+        }
+      ]
+    }
+  ],
+  "forecast": {
+    "pilot_wall_seconds": 2390.06,
+    "utilization": {
+      "sample_count": 120,
+      "mean_util_pct": 57.82,
+      "std_util_pct": 11.09,
+      "min_util_pct": 0.0,
+      "max_util_pct": 72.0,
+      "p10_util_pct": 47.9,
+      "p90_util_pct": 69.0,
+      "p90_p10_spread_pct": 21.1,
+      "large_swings": 3,
+      "sign_flips": 6,
+      "host_starvation_sawtooth": false
+    },
+    "orx_hourly_rate_usd": 3.2578,
+    "prior_spend_usd": 3.0816,
+    "pilot_cost_usd": 2.1629,
+    "pilot_included_in_prior": true,
+    "base_campaign_hours": 16.1732,
+    "rerun_headroom_hours": 4.852,
+    "remaining_eta_hours": 21.0251,
+    "base_campaign_usd": 52.689,
+    "rerun_headroom_usd": 15.8067,
+    "projected_total_usd": 71.5773,
+    "budget_band": "RED",
+    "bucket_hours": {
+      "main": 0.5276,
+      "baselines": 2.353,
+      "ablations_ood": 13.2925,
+      "rerun_headroom": 4.852
+    },
+    "bucket_costs_usd": {
+      "main": 1.7189,
+      "baselines": 7.6656,
+      "ablations_ood": 43.3044,
+      "rerun_headroom": 15.8067
+    }
+  }
+}

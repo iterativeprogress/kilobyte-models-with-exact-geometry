@@ -1,0 +1,218 @@
+{
+  "b0_sanity_status": "skipped",
+  "failed_count": 0,
+  "gpus": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "include_extra_pareto": false,
+  "jobs": [
+    {
+      "duration_sec": 382.5107258227654,
+      "gpu": "5",
+      "label": "ood:B2b:0",
+      "model": "B2b",
+      "returncode": 0,
+      "seed": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B2b\", \"seed\": 0, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 432.5267094220035,
+      "gpu": "5",
+      "label": "ood:B3:0",
+      "model": "B3",
+      "returncode": 0,
+      "seed": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B3\", \"seed\": 0, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 415.27381710801274,
+      "gpu": "7",
+      "label": "ood:B3:1",
+      "model": "B3",
+      "returncode": 0,
+      "seed": 1,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B3\", \"seed\": 1, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 407.91966981766745,
+      "gpu": "6",
+      "label": "ood:B3:2",
+      "model": "B3",
+      "returncode": 0,
+      "seed": 2,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B3\", \"seed\": 2, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 884.7274545268156,
+      "gpu": "5",
+      "label": "ood:B4:0",
+      "model": "B4",
+      "returncode": 0,
+      "seed": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B4\", \"seed\": 0, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 930.7444249838591,
+      "gpu": "6",
+      "label": "ood:B4:1",
+      "model": "B4",
+      "returncode": 0,
+      "seed": 1,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B4\", \"seed\": 1, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 889.8627111241221,
+      "gpu": "7",
+      "label": "ood:B4:2",
+      "model": "B4",
+      "returncode": 0,
+      "seed": 2,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B4\", \"seed\": 2, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 432.17585870763287,
+      "gpu": "7",
+      "label": "ood:B5:1",
+      "model": "B5",
+      "returncode": 0,
+      "seed": 1,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B5\", \"seed\": 1, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 415.543387608137,
+      "gpu": "5",
+      "label": "ood:B5:2",
+      "model": "B5",
+      "returncode": 0,
+      "seed": 2,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B5\", \"seed\": 2, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 122.85878070490435,
+      "gpu": "6",
+      "label": "ood:B6:1",
+      "model": "B6",
+      "returncode": 0,
+      "seed": 1,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B6\", \"seed\": 1, \"diverged\": true}\n"
+    },
+    {
+      "duration_sec": 113.71537181222811,
+      "gpu": "6",
+      "label": "ood:B6:2",
+      "model": "B6",
+      "returncode": 0,
+      "seed": 2,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B6\", \"seed\": 2, \"diverged\": true}\n"
+    },
+    {
+      "duration_sec": 153.37886086385697,
+      "gpu": "6",
+      "label": "ood:B6:3",
+      "model": "B6",
+      "returncode": 0,
+      "seed": 3,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B6\", \"seed\": 3, \"diverged\": true}\n"
+    },
+    {
+      "duration_sec": 153.65998948877677,
+      "gpu": "6",
+      "label": "ood:B6:4",
+      "model": "B6",
+      "returncode": 0,
+      "seed": 4,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B6\", \"seed\": 4, \"diverged\": true}\n"
+    },
+    {
+      "duration_sec": 2323.6955154649913,
+      "gpu": "0",
+      "label": "ood:B7:0",
+      "model": "B7",
+      "returncode": 0,
+      "seed": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B7\", \"seed\": 0, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 2326.8374373479746,
+      "gpu": "1",
+      "label": "ood:B7:1",
+      "model": "B7",
+      "returncode": 0,
+      "seed": 1,
+      "stderr_tail": "/root/frontier_exp/code/src/models/mhd_stepper_v2.py:1046: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /root/.cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1505.)\n  div_spec_max: Any = float(max(div_u_hat.abs().max().item(), div_b_hat.abs().max().item()) / n_cells)\n",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B7\", \"seed\": 1, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 2319.5140962372534,
+      "gpu": "2",
+      "label": "ood:B7:2",
+      "model": "B7",
+      "returncode": 0,
+      "seed": 2,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B7\", \"seed\": 2, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 2344.156476936303,
+      "gpu": "3",
+      "label": "ood:B7:3",
+      "model": "B7",
+      "returncode": 0,
+      "seed": 3,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B7\", \"seed\": 3, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 2325.7121612587944,
+      "gpu": "4",
+      "label": "ood:B7:4",
+      "model": "B7",
+      "returncode": 0,
+      "seed": 4,
+      "stderr_tail": "/root/frontier_exp/code/src/models/mhd_stepper_v2.py:1046: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /root/.cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1505.)\n  div_spec_max: Any = float(max(div_u_hat.abs().max().item(), div_b_hat.abs().max().item()) / n_cells)\n",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_B7\", \"seed\": 4, \"diverged\": false}\n"
+    }
+  ],
+  "manifest_verification": {
+    "checked": 68,
+    "corrupted": [],
+    "manifest_path": "/root/frontier_exp/raw/manifest.json",
+    "manifest_sha256": "b4f9fd22f76f9e982b7662c2bf9b66efda68bdcb4671b8ba40f2095ccd98661a",
+    "missing": [],
+    "ok": true,
+    "orphaned": [],
+    "valid": 68,
+    "verified_utc": "2026-12-22T23:42:16.547047Z"
+  },
+  "node_shard": "boxB",
+  "resume": true,
+  "schema_version": 1,
+  "status": "PASS",
+  "tier": "MHD-64K",
+  "total_jobs": 18,
+  "total_wall_sec": 2344.253834862262,
+  "xray_standalone": {
+    "status": "not_assigned_to_shard"
+  }
+}

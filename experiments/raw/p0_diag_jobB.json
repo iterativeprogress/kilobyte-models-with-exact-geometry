@@ -1,0 +1,68 @@
+{
+  "r1a_calibration_probe": [
+    {
+      "nu": 0.0035,
+      "eta": 0.0035,
+      "eps_f": 0.25,
+      "dt": 0.004,
+      "elapsed_s": 84.01,
+      "spinup_s": 38.61,
+      "max_cfl": 0.255,
+      "min_k_max_eta_min": 0.8805,
+      "mean_k_max_eta_min": 0.8871,
+      "min_k_max_eta_K": 0.8805,
+      "min_k_max_eta_ohmic": 0.8805,
+      "mean_f_sgs": 0.0835,
+      "max_f_sgs": 0.0866,
+      "f_sgs_series": [
+        0.0866,
+        0.0854,
+        0.083,
+        0.0826,
+        0.0817,
+        0.084,
+        0.0815
+      ],
+      "mean_f_back": 0.3775,
+      "mean_T_Hm_k2_5": 0.00446,
+      "mean_Pi_Hm_k5": -8.13203,
+      "mean_Re_box": 838.49,
+      "mean_Re_lambda_1d": 17.03,
+      "kp_start": 3.362,
+      "kp_end": 1.947,
+      "kp_shift": -1.415
+    },
+    {
+      "nu": 0.0032,
+      "eta": 0.0032,
+      "eps_f": 0.25,
+      "dt": 0.004,
+      "elapsed_s": 83.44,
+      "spinup_s": 38.14,
+      "max_cfl": 0.27,
+      "min_k_max_eta_min": 0.8235,
+      "mean_k_max_eta_min": 0.8304,
+      "min_k_max_eta_K": 0.8235,
+      "min_k_max_eta_ohmic": 0.8235,
+      "mean_f_sgs": 0.0882,
+      "max_f_sgs": 0.0918,
+      "f_sgs_series": [
+        0.0918,
+        0.0902,
+        0.0877,
+        0.0876,
+        0.0866,
+        0.0881,
+        0.0853
+      ],
+      "mean_f_back": 0.3762,
+      "mean_T_Hm_k2_5": 0.00366,
+      "mean_Pi_Hm_k5": -8.22336,
+      "mean_Re_box": 933.31,
+      "mean_Re_lambda_1d": 18.37,
+      "kp_start": 3.338,
+      "kp_end": 1.934,
+      "kp_shift": -1.404
+    }
+  ]
+}

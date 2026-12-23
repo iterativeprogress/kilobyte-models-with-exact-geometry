@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0",
+  "audit_round": "R1",
+  "auditor": "ae-r1-code",
+  "timestamp_utc": "2026-12-22T15:30:00Z",
+  "verdict": "FIXES-REQUIRED",
+  "verdict_rationale": "Zero BLOCKERs: zero data leakage, zero seed cherry-picking, zero LayerNorm in canonical v2 models, zero raw SHA-256 corruption (141/141 immutable H200 files verified), zero non-finite JSON values (108/108 strict PASS), and zero active ORX instances ($146.7898 <= $150.00 credits). Four MAJOR transparency/disclosure/provenance items require accurate remediation or explicit disclosure before Round 2 sign-off and paper drafting (most critically: B4 failed via CUDA OOM at steps 717/592/567 rather than loss spikes, and v2 evaluation used fp64 stepper while labeled v2_max_ledger_drift_fp32).",
+  "summary": {
+    "BLOCKER": 0,
+    "MAJOR": 4,
+    "MINOR": 6,
+    "INFO": 5,
+    "raw_scanner_alerts": {
+      "files_scanned": 153,
+      "CRITICAL": 13,
+      "HIGH": 23,
+      "MEDIUM": 0,
+      "INFO": 6,
+      "total": 42,
+      "true_violations_after_adjudication": 0
+    }
+  },
+  "checks": {
+    "sync_sha256": {
+      "checksum_file": "experiments/raw/SYNC_SHA256SUMS.txt",
+      "total_entries": 147,
+      "matched": 141,
+      "missing": 0,
+      "mismatched": 6,
+      "mismatched_files_all_post_teardown_reagg": true,
+      "teardown_utc": "2026-12-22T14:56:43Z",
+      "mismatched_files": [
+        {
+          "file": "summary_ablations.json",
+          "mtime_utc": "2026-12-22T15:00:24.960909+00:00"
+        },
+        {
+          "file": "summary_baselines.json",
+          "mtime_utc": "2026-12-22T15:00:17.951366+00:00"
+        },
+        {
+          "file": "summary_main.json",
+          "mtime_utc": "2026-12-22T15:00:20.287541+00:00"
+        },
+        {
+          "file": "summary_ood.json",
+          "mtime_utc": "2026-12-22T15:00:27.351543+00:00"
+        },
+        {
+          "file": "summary_pareto.json",
+          "mtime_utc": "2026-12-22T15:00:22.628171+00:00"
+        },
+        {
+          "file": "tier_lock.json",
+          "mtime_utc": "2026-12-22T15:00:25.026394+00:00"
+        }
+      ]
+    },
+    "strict_json": {
+      "total_files": 108,
+      "passed": 108,
+      "failed": 0,
+      "parser_rule": "parse_constant rejecting NaN/Infinity/-Infinity"
+    },
+    "leakage": {
+      "zero_leakage_cert_status": "PASS",
+      "total_samples": 276,
+      "split_count": 37,
+      "pairwise_checks": 666,
+      "pairwise_failures": 0,
+      "ood_regime_checks": 270,
+      "train_floors_only_from_train": true,
+      "hpo_val_only": true,
+      "b2b_hpo_grid_trials": 25,
+      "b2b_best_hparams": {
+        "c_L_b": 0.0,
+        "c_L_u": 0.0
+      },
+      "tier_lock_val_only": true,
+      "tier_lock_selected": "MHD-64K",
+      "tier_lock_val_scores": {
+        "MHD-64K": 0.08345236026600138,
+        "MHD-128K": 0.099378266287622
+      },
+      "xray_snapshot_source": "train_turbulent_mid_rollout",
+      "xray_snapshot_count": 8,
+      "xray_zero_test_leakage": true,
+      "abl7_zero_retrain_sha256_match": true,
+      "mhd_512b_xray_sha256": "0daebc3ff20bcffe9a8eccc70698399b89863ef6b0bfc83af88e8a58edb63a1e"
+    },
+    "architecture_contract": {
+      "canonical_models_zero_norm": true,
+      "abl1_layernorm_isolated": true,
+      "exact_6_tier_params_and_bytes": {
+        "MHD-512B": [128, 512],
+        "MHD-4K": [996, 3984],
+        "MHD-32K": [8043, 32172],
+        "MHD-64K": [16198, 64792],
+        "MHD-128K": [32297, 129188],
+        "MHD-256K": [62294, 249176]
+      }
+    },
+    "orx_teardown": {
+      "org_id": "01a19e77-33f5-7a11-9ae9-984cff718ca5",
+      "live_instance_list_output": "No instances in org 01a19e77-33f5-7a11-9ae9-984cff718ca5.",
+      "active_instances": 0,
+      "total_spend_usd": 146.7898,
+      "manifest_hard_cap_usd": 146.5,
+      "manifest_overshoot_usd": 0.2898,
+      "credit_pool_cap_usd": 150.0,
+      "margin_under_150_usd": 3.2102,
+      "user_authorized_upgrade": true,
+      "receipt_overall_status": "PASS"
+    },
+    "quad_kernel_lean": {
+      "raw_equals_audits_bytes": true,
+      "verdict": "PASS",
+      "active_theorems_matched": 111,
+      "active_theorems_expected": 111,
+      "kernels_passed": 4
+    },
+    "hw_bench": {
+      "has_avx512": true,
+      "omp_max_threads": 192,
+      "cuda_available": true,
+      "crossover_B_star_cuda_vs_cpu1t": 512
+    }
+  },
+  "findings": [
+    {
+      "id": "R1-CODE-MAJ-01",
+      "severity": "MAJOR",
+      "category": "baseline_fairness_and_naming",
+      "file": "experiments/run_mhd_campaign.py",
+      "line": 2482,
+      "snippet": "\"v2_max_ledger_drift_fp32\": v2_drift,  # stepper_dtype=torch.float64 at :1898,:2035,:2075,:2134,:2922",
+      "evidence": "All Metriplectic v2 evaluations (MHD-512B..256K, Abl-1,2,3,7,8) execute with stepper_dtype=torch.float64 (honestly tagged stepper_precision='fp64_stepper_fp32_closure' in seed payloads), whereas baselines B0..B7 evaluate with stepper_dtype=None (fp32). falsification_verdict.json and run_mhd_campaign.py:2482,:3061 report the resulting 5.9688e-14 FP64-stepper drift under the misleading key name 'v2_max_ledger_drift_fp32'.",
+      "remediation": "Rename or supplement the key with 'v2_max_ledger_drift_fp64_stepper' (and add 'v2_stepper_precision': 'fp64_stepper_fp32_closure'), and explicitly disclose FP64 stepper vs FP32 baseline stepper precision in the manuscript tables and captions. Do not describe 5.97e-14 as pure-FP32 stepper drift."
+    },
+    {
+      "id": "R1-CODE-MAJ-02",
+      "severity": "MAJOR",
+      "category": "baseline_fairness",
+      "file": "experiments/raw/seeds/baselines_B4/seed_0.json",
+      "line": 1,
+      "snippet": "divergence_reason: 'unrolled_exception_step_717: OutOfMemoryError: CUDA out of memory ... 139.75/139.79 GiB'",
+      "evidence": "B4 (3D CNextU-Net, 2.43M params) did NOT experience numerical loss spikes: all 3 seeds hit CUDA OutOfMemoryError (139.75-139.77 GiB / 139.79 GiB on H200 NVL) at steps 717/800 (89.6%), 592/800 (74.0%), and 567/800 (70.9%) because _should_checkpoint_model (run_mhd_campaign.py:313-324) enables activation checkpointing only for MHD-256K, not B4. Pre-OOM checkpoints exist, survived 40/40 ID test rollouts (eval_mean_j=0.08141, 0.07456, 0.08216), and ARE included in falsification_verdict.json (rel_imp=-0.0106, p_perm_holm=1.0), whereas summary_baselines.json reports survived=0, div=3, mean=None and seed_1/seed_2 have val_mean=None.",
+      "remediation": "Report B4 honestly as pre-OOM checkpoints trained 717/592/567 of 800 target steps (CUDA OOM from disabled activation checkpointing on B4, NOT numerical loss spikes). Distinguish 'train_oom_stopped' from 'eval_diverged' in summary aggregation and paper tables."
+    },
+    {
+      "id": "R1-CODE-MAJ-03",
+      "severity": "MAJOR",
+      "category": "coverage_and_disclosure",
+      "file": "experiments/raw/falsification_verdict.json",
+      "line": 1,
+      "snippet": "verdict: 'FALSIFIED', failure_reasons: 16 (6 missing OOD opponents + B3/B4/B5/B7 < 20% margin)",
+      "evidence": "Seed counts and stage coverage are incomplete strictly due to the $146.50 spend cap (zero cherry-picking): MHD-64K/B6/B7 have n=5, B3/B4/B5 have n=3, MHD-512B/4K/32K/128K/256K and Abl-1,2,3,7,8 have n=1, and Abl-4,5,6 were omitted. Only 6/11 OOD models flushed before teardown (B0_spectral, B0_FD, B1, B2a, B5, B6 [58/60 diverged]); ood_MHD-64K, ood_B4, ood_B7, ood_B3, and ood_B2b did not flush. falsification_verdict.json honestly evaluates to FALSIFIED (16 failure reasons).",
+      "remediation": "Preserve verdict='FALSIFIED' verbatim without moving goalposts. Disclose exact per-model seed counts n, omitted Abl-4/5/6, and un-flushed OOD models explicitly in EXPERIMENT_AUDIT_R1_R2.md and the manuscript; never present n=1 Pareto/ablation rows with multi-seed CIs."
+    },
+    {
+      "id": "R1-CODE-MAJ-04",
+      "severity": "MAJOR",
+      "category": "provenance_and_budget",
+      "file": "audits/orx_receipt.json",
+      "line": 1,
+      "snippet": "total_spend_usd=146.7898 vs manifest_hard_cap_usd=146.50 (margin $3.2102 under $150.00); 6/147 SYNC_SHA256SUMS mismatches",
+      "evidence": "(a) The $146.50 watchdog triggered at 14:56:04Z ($146.5035), ran a 147/147 SHA-256 pre-delete sync, and deleted 01a29d43-9df2-7232-af3f-82785bf844f3 at 14:56:43Z, yielding final spend $146.7898 (+$0.2898 overshoot past manifest cap during teardown sync; $3.2102 under user's $150.00 credit pool; live orx instance list confirms 0 running). (b) 141/141 immutable raw H200 files match SYNC_SHA256SUMS.txt byte-for-byte; the 6 mismatches (summary_{ablations,baselines,main,ood,pareto}.json and tier_lock.json) all have mtime_utc 2026-12-22T15:00:17Z-27Z (~3.5 min post-teardown) from local re-aggregation overwriting synced summary JSONs.",
+      "remediation": "Disclose the +$0.29 teardown-sync overshoot transparently alongside $146.7898 <= $150.00 compliance. Document the 6 post-teardown re-aggregated JSONs separately in a LOCAL_REAGG_SHA256SUMS.txt manifest (leaving H200 SYNC_SHA256SUMS.txt untouched)."
+    },
+    {
+      "id": "R1-CODE-MIN-01",
+      "severity": "MINOR",
+      "category": "silent_fallback",
+      "file": "experiments/run_mhd_campaign.py",
+      "line": 2329,
+      "snippet": "except Exception: continue",
+      "evidence": "aggregate_mode_results silently skips any seed envelope that raises during ckpt_mgr.load_result(..., verify_hash=True). Verified 0 seeds were skipped in the current archive (all 51 seed JSONs pass strict JSON and SHA-256).",
+      "remediation": "Log and raise (or explicitly record into a 'corrupt_skipped_seeds' list) on checkpoint load/hash failure."
+    },
+    {
+      "id": "R1-CODE-MIN-02",
+      "severity": "MINOR",
+      "category": "metadata_completeness",
+      "file": "experiments/raw/tier_lock.json",
+      "line": 1,
+      "snippet": "sm90_32_latency_us_by_tier: {MHD-128K: null, MHD-64K: null}",
+      "evidence": "tier_lock.json did not populate sm90 latency fields from hw_bench_v2.json. No decision impact because MHD-64K cleanly outperformed MHD-128K on val (0.08345 < 0.09938), keeping val_promoted_128k=false.",
+      "remediation": "Populate latency fields when locking tiers in future runs."
+    },
+    {
+      "id": "R1-CODE-MIN-03",
+      "severity": "MINOR",
+      "category": "repo_hygiene",
+      "file": "experiments/raw/",
+      "line": 1,
+      "snippet": ".env_fingerprint.json.tmp.1482, .manifest.lock, p0_v1_superseded/, p0_v2_superseded/, hpo/abl5_cartesian_6ch_tuning_cert.json",
+      "evidence": "Stray temp/lock files, superseded P0 directories, and an unused HPO cert for omitted Abl-5 remain inside experiments/raw/.",
+      "remediation": "Archive superseded P0 dirs and remove .env_fingerprint.json.tmp.1482 before final publication bundle (leave intact until R2 completes)."
+    },
+    {
+      "id": "R1-CODE-MIN-04",
+      "severity": "MINOR",
+      "category": "hpo_disclosure",
+      "file": "experiments/raw/hpo/B2b_tuning_cert.json",
+      "line": 1,
+      "snippet": "B2b best={c_L_b: 0.0, c_L_u: 0.0} (25 trials, val); abl{1,2,3,5,8} inherited_from=MHD-64K",
+      "evidence": "B2b's full 5x5 val-only grid selected (0.0, 0.0), collapsing to B1 Dynamic Smagorinsky (0.1924 val, 0.1925 test). Ablations abl{1,2,3,5,8} inherited MHD-64K's val-tuned lr=0.0015, wd=0.0001 rather than running separate HPO.",
+      "remediation": "Report B2b's optimal (0.0, 0.0) selection and ablation HPO inheritance explicitly in the experimental methodology appendix."
+    },
+    {
+      "id": "R1-CODE-MIN-05",
+      "severity": "MINOR",
+      "category": "metadata_text_drift",
+      "file": "experiments/raw/dns_generation_summary.json",
+      "line": 1,
+      "snippet": "reason: 'max_times_diff <= 1e-3' vs actual max_times_diff_vs_traj0=0.0017068238823547688",
+      "evidence": "For the 3 CFL-refined OOD-1/R2 trajectories (ood1_r2_traj_000{1,2,3}.npz, dt_dns 0.003436 -> 0.001374), the human-written reason string states 'max_times_diff <= 1e-3', whereas the recorded numeric field is 0.001707 (all 276/276 trajectories valid, identical seeds/ICs/nu/eta/sigma_c).",
+      "remediation": "Cite the exact measured timestamp difference 1.71e-3 (not <= 1e-3) in audit reports and manuscript."
+    },
+    {
+      "id": "R1-CODE-MIN-06",
+      "severity": "MINOR",
+      "category": "deduplication_and_hygiene",
+      "file": "experiments/raw/seeds/pareto_MHD-64K/",
+      "line": 1,
+      "snippet": "pareto_MHD-64K/seed_{0..4}.json resumed_from_pt matching main_MHD-64K/seed_{0..4}.json j_les identically",
+      "evidence": "pareto_MHD-64K re-evaluates the 5 main_MHD-64K checkpoints via resumed_from_pt (identical j_les across all 5 seeds). Also two superseded P0 scripts (run_m7_verify_gpu0.py, run_p0v2_pilot_live.py) triggered SEED-007/008 in the static scan.",
+      "remediation": "Never count main_MHD-64K and pareto_MHD-64K as 10 independent seeds (always n=5 unique trained models)."
+    },
+    {
+      "id": "R1-CODE-INFO-01",
+      "severity": "INFO",
+      "category": "static_scanner_adjudication",
+      "file": "audits/exp_audit_tools/r1_code_leakage_audit.py",
+      "line": 1,
+      "snippet": "42 raw alerts (13 CRIT, 23 HIGH, 6 INFO) -> 0 true violations",
+      "evidence": "Every alert adjudicated manually: ARCH-001 (mhd_cl30_closure.py:569) is inside 'if ablation_mode == \"abl1_layernorm\":'; NANM-001..004 (splits.py:119-162) canonicalize NaN->NaN for SHA-256 fingerprinting; FALL-001..008 are version probes/import guards/intentional divergence catch; FALL-009..021 are temp unlink/optional import/FlopCounterMode/tamper-check-false/optional load; SEED-001..006 are unused Phase 1 run_plans/ templates (actual runs used [0..4]); SEED-007..008 are superseded P0 scripts; MEMB-001..002 are C struct field declarations inside typedef struct MhdWeights256K (not stack arrays); 6 INFO are standard baseline norm layers (B3/B4/B5).",
+      "remediation": "None required."
+    },
+    {
+      "id": "R1-CODE-INFO-02",
+      "severity": "INFO",
+      "category": "xray_and_abl7_integrity",
+      "file": "experiments/raw/xray_summary.json",
+      "line": 1,
+      "snippet": "xray_snapshot_source='train_turbulent_mid_rollout', count=8, bc_max_output_diff=0.0, r_G_max=0.0",
+      "evidence": "X-Ray used 8 strictly train-split mid-rollout snapshots (2 per regime family). MHD-512B_xray.pt SHA-256 (0daebc3ff20b...) matches abl7_xray_pareto_seed0.pt identically with steps_completed=0 ('xray_distilled_zero_retrain').",
+      "remediation": "None required."
+    },
+    {
+      "id": "R1-CODE-INFO-03",
+      "severity": "INFO",
+      "category": "cfl_and_batched_eval_symmetry",
+      "file": "experiments/run_mhd_campaign.py",
+      "line": 834,
+      "snippet": "cfl_dt = max(5.0e-3, 1.60 / max(float(k_c) * v_max, 1.0))",
+      "evidence": "Causal CFL substepping (#480) and _eval_trajs_batched (#490, with automatic B=1 isolation retry on divergence) apply identically across all models (B0..B7, MHD-*, Abl-*).",
+      "remediation": "None required."
+    },
+    {
+      "id": "R1-CODE-INFO-04",
+      "severity": "INFO",
+      "category": "quad_kernel_and_hw_bench",
+      "file": "experiments/raw/triple_kernel_audit.json",
+      "line": 1,
+      "snippet": "verdict=PASS, 111/111 active theorems, 4/4 kernels; hw_bench AVX-512=true (192t), B*=512",
+      "evidence": "experiments/raw/triple_kernel_audit.json is byte-identical to audits/triple_kernel_audit.json. hw_bench_v2.json records real EPYC 9655 AVX-512 (192 threads) and H200 sm_90 measurements (B=1 CPU 1T 3.105 us, crossover B*=512).",
+      "remediation": "None required."
+    },
+    {
+      "id": "R1-CODE-INFO-05",
+      "severity": "INFO",
+      "category": "orx_upgrade_authorization",
+      "file": "audits/ORX_COMPUTE_RECEIPT.md",
+      "line": 1,
+      "snippet": "8x H200_NVL upgrade authorized under $150 credit pool; 0 active instances",
+      "evidence": "Upgrade from original $50 target to 8x H200_NVL ($29.0341/hr) was explicitly user-authorized inside the $150.00 credit pool (#462). Final spend $146.7898 leaves $3.2102 unused; live orx instance list confirms zero active instances.",
+      "remediation": "None required."
+    }
+  ]
+}

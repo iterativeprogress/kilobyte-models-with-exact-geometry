@@ -1,0 +1,320 @@
+{
+  "captured_utc": "2026-12-22T10:25:18Z",
+  "domain": "plasma",
+  "workdir": "/root/frontier_exp",
+  "hostname": "720090c96a2c",
+  "os_release": "Ubuntu 24.04.5 LTS",
+  "kernel": "6.8.0-155-generic",
+  "arch": "x86_64",
+  "gpus": [
+    {
+      "index": "0",
+      "name": "NVIDIA H200 NVL",
+      "uuid": "GPU-97c6c359-95f7-27c9-9f40-0295bafb01f5",
+      "memory.total": "143771",
+      "memory.free": "143149",
+      "driver_version": "610.57.04",
+      "compute_cap": "9.0",
+      "power.limit": "600.00",
+      "clocks.max.sm": "1785",
+      "clocks.max.mem": "3201",
+      "ecc.mode.current": "Enabled"
+    },
+    {
+      "index": "1",
+      "name": "NVIDIA H200 NVL",
+      "uuid": "GPU-401625a7-fd06-3800-de77-af5431781fbc",
+      "memory.total": "143771",
+      "memory.free": "143149",
+      "driver_version": "610.57.04",
+      "compute_cap": "9.0",
+      "power.limit": "600.00",
+      "clocks.max.sm": "1785",
+      "clocks.max.mem": "3201",
+      "ecc.mode.current": "Enabled"
+    },
+    {
+      "index": "2",
+      "name": "NVIDIA H200 NVL",
+      "uuid": "GPU-636c4144-3d89-99c9-11e9-36cadcf4ffd8",
+      "memory.total": "143771",
+      "memory.free": "143149",
+      "driver_version": "610.57.04",
+      "compute_cap": "9.0",
+      "power.limit": "600.00",
+      "clocks.max.sm": "1785",
+      "clocks.max.mem": "3201",
+      "ecc.mode.current": "Enabled"
+    },
+    {
+      "index": "3",
+      "name": "NVIDIA H200 NVL",
+      "uuid": "GPU-e43769ed-41c3-9434-443d-1d34df7262eb",
+      "memory.total": "143771",
+      "memory.free": "143149",
+      "driver_version": "610.57.04",
+      "compute_cap": "9.0",
+      "power.limit": "600.00",
+      "clocks.max.sm": "1785",
+      "clocks.max.mem": "3201",
+      "ecc.mode.current": "Enabled"
+    },
+    {
+      "index": "4",
+      "name": "NVIDIA H200 NVL",
+      "uuid": "GPU-ea28d258-af07-a26e-4fba-1639b6c874d4",
+      "memory.total": "143771",
+      "memory.free": "143149",
+      "driver_version": "610.57.04",
+      "compute_cap": "9.0",
+      "power.limit": "600.00",
+      "clocks.max.sm": "1785",
+      "clocks.max.mem": "3201",
+      "ecc.mode.current": "Enabled"
+    },
+    {
+      "index": "5",
+      "name": "NVIDIA H200 NVL",
+      "uuid": "GPU-67771bde-739d-3996-fc33-588ce3f4c8fa",
+      "memory.total": "143771",
+      "memory.free": "143149",
+      "driver_version": "610.57.04",
+      "compute_cap": "9.0",
+      "power.limit": "600.00",
+      "clocks.max.sm": "1785",
+      "clocks.max.mem": "3201",
+      "ecc.mode.current": "Enabled"
+    },
+    {
+      "index": "6",
+      "name": "NVIDIA H200 NVL",
+      "uuid": "GPU-f9bdc423-efc2-c8b9-d461-0f4c0413391b",
+      "memory.total": "143771",
+      "memory.free": "143149",
+      "driver_version": "610.57.04",
+      "compute_cap": "9.0",
+      "power.limit": "600.00",
+      "clocks.max.sm": "1785",
+      "clocks.max.mem": "3201",
+      "ecc.mode.current": "Enabled"
+    },
+    {
+      "index": "7",
+      "name": "NVIDIA H200 NVL",
+      "uuid": "GPU-f73be363-164b-d721-3ba4-ecd28f959103",
+      "memory.total": "143771",
+      "memory.free": "143149",
+      "driver_version": "610.57.04",
+      "compute_cap": "9.0",
+      "power.limit": "600.00",
+      "clocks.max.sm": "1785",
+      "clocks.max.mem": "3201",
+      "ecc.mode.current": "Enabled"
+    }
+  ],
+  "nvidia_smi_error": null,
+  "cuda": {
+    "nvcc_path": "/usr/local/cuda-12/bin/nvcc",
+    "nvcc_release": "12.8",
+    "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0",
+    "listed_gpu_arches": [
+      "compute_50",
+      "compute_52",
+      "compute_53",
+      "compute_60",
+      "compute_61",
+      "compute_62",
+      "compute_70",
+      "compute_72",
+      "compute_75",
+      "compute_80",
+      "compute_86",
+      "compute_87",
+      "compute_89",
+      "compute_90",
+      "compute_100",
+      "compute_101",
+      "compute_120"
+    ],
+    "sm_90_supported": true
+  },
+  "pytorch": {
+    "installed": true,
+    "version": "2.11.0+cu128",
+    "cuda_version": "12.8",
+    "cudnn_version": 91900,
+    "cuda_available": true,
+    "device_count": 8,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA H200 NVL",
+        "compute_capability": "9.0",
+        "total_memory_gb": 139.79,
+        "multi_processor_count": 132
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA H200 NVL",
+        "compute_capability": "9.0",
+        "total_memory_gb": 139.79,
+        "multi_processor_count": 132
+      },
+      {
+        "index": 2,
+        "name": "NVIDIA H200 NVL",
+        "compute_capability": "9.0",
+        "total_memory_gb": 139.79,
+        "multi_processor_count": 132
+      },
+      {
+        "index": 3,
+        "name": "NVIDIA H200 NVL",
+        "compute_capability": "9.0",
+        "total_memory_gb": 139.79,
+        "multi_processor_count": 132
+      },
+      {
+        "index": 4,
+        "name": "NVIDIA H200 NVL",
+        "compute_capability": "9.0",
+        "total_memory_gb": 139.79,
+        "multi_processor_count": 132
+      },
+      {
+        "index": 5,
+        "name": "NVIDIA H200 NVL",
+        "compute_capability": "9.0",
+        "total_memory_gb": 139.79,
+        "multi_processor_count": 132
+      },
+      {
+        "index": 6,
+        "name": "NVIDIA H200 NVL",
+        "compute_capability": "9.0",
+        "total_memory_gb": 139.79,
+        "multi_processor_count": 132
+      },
+      {
+        "index": 7,
+        "name": "NVIDIA H200 NVL",
+        "compute_capability": "9.0",
+        "total_memory_gb": 139.79,
+        "multi_processor_count": 132
+      }
+    ],
+    "bf16_supported": true,
+    "fp32_matmul_ok": true,
+    "tf32_matmul_ok": true,
+    "bf16_matmul_ok": true,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true,
+    "error": null
+  },
+  "torch_pre_install_version": "2.11.0+cu128",
+  "torch_pin_preserved": true,
+  "cpu": {
+    "model_name": "AMD EPYC 9655 96-Core Processor",
+    "logical_cpus": 384,
+    "avx2": true,
+    "avx512f": true,
+    "avx512_vnni": true,
+    "avx512_bf16": true,
+    "avx512_flags": [
+      "avx512_bf16",
+      "avx512_bitalg",
+      "avx512_vbmi2",
+      "avx512_vnni",
+      "avx512_vp2intersect",
+      "avx512_vpopcntdq",
+      "avx512bw",
+      "avx512cd",
+      "avx512dq",
+      "avx512f",
+      "avx512ifma",
+      "avx512vbmi",
+      "avx512vl"
+    ],
+    "lscpu_summary": [
+      "Architecture:                            x86_64",
+      "CPU(s):                                  384",
+      "Model name:                              AMD EPYC 9655 96-Core Processor",
+      "Thread(s) per core:                      2",
+      "Core(s) per socket:                      96",
+      "Socket(s):                               2",
+      "L1d cache:                               9 MiB (192 instances)",
+      "L1i cache:                               6 MiB (192 instances)",
+      "L2 cache:                                192 MiB (192 instances)",
+      "L3 cache:                                768 MiB (24 instances)"
+    ]
+  },
+  "memory_gb": {
+    "total": 1504.8,
+    "available": 1426.38
+  },
+  "disk": {
+    "path": "/root/frontier_exp",
+    "total_gb": 223.0,
+    "used_gb": 6.91,
+    "free_gb": 216.09
+  },
+  "toolchains": {
+    "gcc": {
+      "present": true,
+      "path": "/usr/bin/gcc",
+      "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    },
+    "gxx": {
+      "present": true,
+      "path": "/usr/bin/g++",
+      "version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    },
+    "size": {
+      "present": true,
+      "path": "/usr/bin/size",
+      "version": "GNU size (GNU Binutils for Ubuntu) 2.42"
+    },
+    "objdump": {
+      "present": true,
+      "path": "/usr/bin/objdump",
+      "version": "GNU objdump (GNU Binutils for Ubuntu) 2.42"
+    },
+    "rsync": {
+      "present": true,
+      "path": "/usr/bin/rsync",
+      "version": "rsync  version 3.2.8  protocol version 31"
+    },
+    "python3": {
+      "present": true,
+      "path": "/usr/bin/python3",
+      "version": "3.12.3"
+    }
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "tqdm": "4.70.1",
+    "numba": "0.68.1",
+    "einops": "0.8.2",
+    "h5py": "3.16.0",
+    "pandas": "3.1.2",
+    "torch": "2.11.0+cu128",
+    "triton": "3.6.0"
+  },
+  "directories_ready": {
+    "code": true,
+    "raw": true,
+    "logs": true,
+    "checkpoints": true,
+    "datasets": true
+  },
+  "storage_layout": {
+    "datasets_dir": "/root/frontier_exp/datasets",
+    "datasets_policy": "large regenerable DNS arrays; kept remote and excluded from local Mac pull",
+    "datasets_default_local_pull": false,
+    "raw_dir": "/root/frontier_exp/raw",
+    "raw_policy": "< 2 GB JSON/CSV/headers/ELF/logs and SHA-256 dataset manifest; pulled locally",
+    "raw_default_local_pull": true
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "gpus": [
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "jobs": [
+    {
+      "duration_sec": 666.0501060010865,
+      "gpu": "6",
+      "label": "baselines:B6:seed0",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"baselines_B6\", \"seed\": 0, \"diverged\": true}\n"
+    },
+    {
+      "duration_sec": 1477.5225674069952,
+      "gpu": "3",
+      "label": "baselines:B3:seed0",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"baselines_B3\", \"seed\": 0, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 1695.4294055680512,
+      "gpu": "4",
+      "label": "baselines:B4:seed0",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"baselines_B4\", \"seed\": 0, \"diverged\": true}\n"
+    },
+    {
+      "duration_sec": 2144.2040491860826,
+      "gpu": "5",
+      "label": "baselines:B5:seed0",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"baselines_B5\", \"seed\": 0, \"diverged\": false}\n"
+    }
+  ],
+  "mode": "baselines"
+}

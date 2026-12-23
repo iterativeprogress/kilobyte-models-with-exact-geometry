@@ -1,0 +1,15 @@
+{
+  "latency_limit_us": 15.0,
+  "locked_utc": "2026-12-22T15:00:25.026232Z",
+  "primary_tier": "MHD-64K",
+  "schema_version": 1,
+  "sm90_32_latency_us_by_tier": {
+    "MHD-128K": null,
+    "MHD-64K": null
+  },
+  "val_promoted_128k": false,
+  "val_scores_by_tier": {
+    "MHD-128K": 0.099378266287622,
+    "MHD-64K": 0.08345236026600138
+  }
+}

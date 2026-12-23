@@ -1,0 +1,97 @@
+{
+  "org_id": "01a19e77-33f5-7a11-9ae9-984cff718ca5",
+  "updated_utc": "2026-12-22T14:57:06Z",
+  "budget_warn_usd": 142.0,
+  "budget_hard_cap_usd": 146.5,
+  "budget_emergency_cap_usd": 149.0,
+  "budget_absolute_max_usd": 150.0,
+  "untouchable_preexisting_ids": [],
+  "owned_sandbox_ids": [
+    "01a29c7d-c5ea-7b57-aa34-45803364c98d",
+    "01a29d3b-b137-7354-87de-12488c870faa",
+    "01a29d3c-2607-793c-b2eb-8df2f65b4a31",
+    "01a29d43-9df2-7232-af3f-82785bf844f3"
+  ],
+  "active_sandbox_id": null,
+  "prior_spend_usd": 12.741,
+  "prior_sessions": [
+    {
+      "sandbox_id": "01a29c7d-c5ea-7b57-aa34-45803364c98d",
+      "provider": "vast",
+      "gpu": "H100_SXM",
+      "gpu_count": 2,
+      "disk_gb": 200,
+      "combined_hourly_rate_usd": 3.2578,
+      "created_utc": "2026-12-22T06:43:35Z",
+      "deleted_utc": "2026-12-22T10:10:58Z",
+      "status": "deleted",
+      "final_cost_usd": 11.2602,
+      "receipt_json": "/Users/gavin/Desktop/deducing/audits/orx_p0_receipt.json"
+    },
+    {
+      "sandbox_id": "01a29d3b-b137-7354-87de-12488c870faa",
+      "provider": "massedcompute",
+      "gpu": "H100_SXM",
+      "gpu_count": 8,
+      "disk_gb": 2800,
+      "combined_hourly_rate_usd": 27.44,
+      "created_utc": "2026-12-22T10:11:03Z",
+      "deleted_utc": "2026-12-22T10:11:30Z",
+      "status": "failed_provisioning_deleted",
+      "final_cost_usd": 0.0
+    },
+    {
+      "sandbox_id": "01a29d3c-2607-793c-b2eb-8df2f65b4a31",
+      "provider": "vast",
+      "gpu": "H100_SXM",
+      "gpu_count": 4,
+      "disk_gb": 250,
+      "combined_hourly_rate_usd": 7.005,
+      "created_utc": "2026-12-22T10:11:33Z",
+      "deleted_utc": "2026-12-22T10:24:14Z",
+      "status": "deleted",
+      "final_cost_usd": 1.4808,
+      "note": "Temporary fallback 4x H100 retired immediately once 8x H200_NVL passed SSH + nvidia-smi + df -h per #462."
+    },
+    {
+      "sandbox_id": "01a29d43-9df2-7232-af3f-82785bf844f3",
+      "provider": "vast",
+      "gpu": "H200_NVL",
+      "gpu_count": 8,
+      "disk_gb": 250,
+      "combined_hourly_rate_usd": 29.0341,
+      "created_utc": "2026-12-22T10:19:42Z",
+      "deleted_utc": "2026-12-22T14:56:43Z",
+      "status": "deleted",
+      "final_cost_usd": 134.0488,
+      "receipt_json": "/Users/gavin/Desktop/deducing/audits/orx_receipt.json"
+    }
+  ],
+  "active_instances_manifest": "/Users/gavin/Desktop/deducing/audits/orx_active_instances.json",
+  "provider": "vast",
+  "gpu": "H200_NVL",
+  "gpu_count": 8,
+  "disk_gb": 250,
+  "gpu_hourly_rate_usd": 28.8073,
+  "disk_hourly_rate_usd": 0.2269,
+  "combined_hourly_rate_usd": 29.0341,
+  "use_scope_trim": false,
+  "ssh": {
+    "user": "root",
+    "host": "ssh8.vast.ai",
+    "port": 27872,
+    "identity": "/Users/gavin/.ssh/id_ed25519"
+  },
+  "remote_paths": {
+    "root": "/root/frontier_exp",
+    "code": "/root/frontier_exp/code",
+    "datasets": "/root/frontier_exp/datasets",
+    "raw": "/root/frontier_exp/raw",
+    "logs": "/root/frontier_exp/logs",
+    "checkpoints": "/root/frontier_exp/checkpoints"
+  },
+  "status": "all_deleted_verified",
+  "final_total_cost_usd": 146.78983,
+  "final_receipt_json": "/Users/gavin/Desktop/deducing/audits/orx_receipt.json",
+  "final_receipt_md": "/Users/gavin/Desktop/deducing/audits/ORX_COMPUTE_RECEIPT.md"
+}

@@ -1,0 +1,63 @@
+{
+  "baseline_name": "MHD-512B",
+  "best_hparams": {
+    "lr": 0.005,
+    "weight_decay": 0.0
+  },
+  "best_trial_index": 0,
+  "best_val_score": 0.14839718453235073,
+  "certificate_sha256": "26e7abb9dd03d0813ed0776f517a3fba35ecd9f7aa17244188c1e98d35534c7d",
+  "higher_is_better": false,
+  "metric_name": "val_j_les",
+  "n_trials_completed": 3,
+  "n_trials_requested": 3,
+  "seed": 0,
+  "selection_split": "val",
+  "split_fingerprints": {
+    "train": "train:160",
+    "val": "val:40"
+  },
+  "strategy": "random",
+  "total_wall_clock_sec": 839.2728391919518,
+  "trials": [
+    {
+      "extra_metrics": {
+        "diverged": false
+      },
+      "hparams": {
+        "lr": 0.005,
+        "weight_decay": 0.0
+      },
+      "trial_index": 0,
+      "trial_seed": 156249741,
+      "val_score": 0.14839718453235073,
+      "wall_clock_sec": 284.9436896300176
+    },
+    {
+      "extra_metrics": {
+        "diverged": false
+      },
+      "hparams": {
+        "lr": 0.001,
+        "weight_decay": 0.0
+      },
+      "trial_index": 1,
+      "trial_seed": 1677044590,
+      "val_score": 0.25629221686850906,
+      "wall_clock_sec": 278.91967880900484
+    },
+    {
+      "extra_metrics": {
+        "diverged": false
+      },
+      "hparams": {
+        "lr": 0.002,
+        "weight_decay": 0.0
+      },
+      "trial_index": 2,
+      "trial_seed": 1070737041,
+      "val_score": 0.19989436358487334,
+      "wall_clock_sec": 275.4088455620222
+    }
+  ]
+}

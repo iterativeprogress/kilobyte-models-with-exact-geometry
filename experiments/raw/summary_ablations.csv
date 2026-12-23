@@ -1,0 +1,6 @@
+mode,model,total_seeds,survived_seeds,mean_j_les,std_ddof1,ci95_low,ci95_high,max_unforced_ledger_drift,s1_fallback_count_total
+ablations,abl1_layernorm,1,1,0.0830324847049,,,,5.88596497824e-14,0
+ablations,abl2_M_only,1,1,0.0884342348625,,,,2.15143202972e-14,0
+ablations,abl3_L_only,1,1,0.101387103062,,,,5.66088027544e-14,0
+ablations,abl7_xray_pareto,1,1,0.129961296828,,,,5.5182912925e-14,0
+ablations,abl8_no_germano,1,1,0.0790528731468,,,,5.67213451058e-14,0

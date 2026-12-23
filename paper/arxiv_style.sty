@@ -1,0 +1,284 @@
+% arxiv_style.sty — Modern single-column arXiv preprint style (XeTeX/tectonic & pdfLaTeX compatible)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{arxiv_style}[2026/12/22 Modern arXiv Preprint Style]
+
+% --- Engine & Font Setup ---
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage{lmodern}
+  \RequirePackage[protrusion=true,expansion=true]{microtype}
+\else
+  \RequirePackage{lmodern}
+  \RequirePackage[protrusion=true,expansion=false]{microtype}
+\fi
+
+% --- Page Geometry (generous 1-inch margins) ---
+\RequirePackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1in,
+  right=1in,
+  headheight=23pt,
+  headsep=12pt,
+  footskip=26pt
+]{geometry}
+
+% --- Spacing & Readability ---
+\linespread{1.04}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.8pt plus 1.2pt minus 0.8pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.6em
+
+% --- Color Palette (Academic Navy / Slate / Teal / Honest Amber) ---
+\RequirePackage{xcolor}
+\definecolor{AcademicNavy}{HTML}{1B365D}
+\definecolor{AcademicSlate}{HTML}{334E68}
+\definecolor{AcademicTeal}{HTML}{0F6B6E}
+\definecolor{AcademicMuted}{HTML}{627D98}
+\definecolor{RuleColor}{HTML}{BCCCDC}
+\definecolor{BoxBg}{HTML}{F4F7FA}
+\definecolor{AuditBg}{HTML}{FFFBF0}
+\definecolor{AuditBorder}{HTML}{B45309}
+\definecolor{AuditText}{HTML}{78350F}
+\definecolor{FigBg}{HTML}{F8FAFC}
+\definecolor{FigBorder}{HTML}{CBD5E1}
+
+% --- Core Math, Tables, Graphics, Lists ---
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsthm}
+\RequirePackage{mathtools}
+\RequirePackage{bm}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage{tabularx}
+\RequirePackage{placeins}
+\RequirePackage{graphicx}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage{algorithm}
+\RequirePackage{algpseudocode}
+\RequirePackage[skins,breakable]{tcolorbox}
+\RequirePackage{url}
+\def\UrlBreaks{\do\/\do-\do.\do\_}
+\RequirePackage{listings}
+
+% --- Compact Code Listings (for verbatim transcripts / headers) ---
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{RuleColor},
+  backgroundcolor=\color{FigBg},
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=5pt,
+  belowskip=5pt
+}
+
+% --- Caption Styling ---
+\captionsetup{
+  font={small},
+  labelfont={bf,color=AcademicNavy},
+  labelsep=period,
+  skip=5pt
+}
+\captionsetup[sub]{
+  font={footnotesize},
+  labelfont={bf,color=AcademicSlate}
+}
+
+% --- Compact List Spacing ---
+\setlist{topsep=2.5pt,itemsep=1.8pt,parsep=0pt,leftmargin=1.55em}
+
+% --- Section Heading Styling (no mid-word hyphenation in display titles) ---
+\titleformat{\section}
+  {\Large\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\color{AcademicNavy}}
+  {\thesection}{0.75em}{}
+  [\vspace{-3pt}{\color{RuleColor}\hrule height 0.6pt}]
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{5.5pt plus 1pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\color{AcademicSlate}}
+  {\thesubsection}{0.65em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{3.5pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\color{AcademicSlate}}
+  {\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{7pt plus 2pt minus 1pt}{2pt plus 1pt}
+
+% --- Running Headers & Footers ---
+\newcommand{\@shorttitle}{Metriplectic $\Cl_{3,0}$ MHD-LES}
+\newcommand{\shorttitle}[1]{\renewcommand{\@shorttitle}{#1}}
+\newcommand{\@preprintlabel}{arXiv Preprint --- Quad-Kernel Audited}
+\newcommand{\preprintlabel}[1]{\renewcommand{\@preprintlabel}{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{AcademicMuted}\@shorttitle}
+\fancyhead[R]{\small\sffamily\color{AcademicMuted}\@preprintlabel}
+\fancyfoot[C]{\small\sffamily\color{AcademicMuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyhead[L]{\small\sffamily\color{AcademicSlate}\textbf{arXiv Preprint}}
+  \fancyhead[R]{\small\sffamily\color{AcademicMuted}\@preprintlabel}
+  \fancyfoot[C]{\small\sffamily\color{AcademicMuted}\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+}
+
+% --- Clean Title Block with Top & Bottom Rules ---
+\newcommand{\@affiliation}{}
+\newcommand{\affiliation}[1]{\renewcommand{\@affiliation}{#1}}
+\newcommand{\@correspondence}{}
+\newcommand{\correspondence}[1]{\renewcommand{\@correspondence}{#1}}
+
+\renewcommand{\maketitle}{%
+  \thispagestyle{firstpage}%
+  \begin{center}%
+    \vspace*{0pt}%
+    {\color{AcademicNavy}\hrule height 1.6pt}%
+    \vspace{9pt}%
+    {\LARGE\bfseries\color{AcademicNavy}\@title\par}%
+    \vspace{8pt}%
+    {\color{AcademicNavy}\hrule height 0.8pt}%
+    \vspace{7pt}%
+    {\normalsize\bfseries\@author\par}%
+    \ifx\@affiliation\empty\else
+      \vspace{2pt}%
+      {\small\color{AcademicSlate}\@affiliation\par}%
+    \fi
+    \ifx\@correspondence\empty\else
+      \vspace{1.5pt}%
+      {\footnotesize\color{AcademicMuted}\@correspondence\par}%
+    \fi
+    \vspace{2pt}%
+    {\small\color{AcademicMuted}\@date\par}%
+    \vspace{4pt}%
+  \end{center}%
+}
+
+% --- Styled Abstract Block ---
+\renewenvironment{abstract}{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=BoxBg,
+    colframe=RuleColor,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=11pt,right=11pt,top=8pt,bottom=8pt,
+    before skip=3pt,after skip=9pt
+  ]
+  \noindent{\small\sffamily\bfseries\color{AcademicNavy}\MakeUppercase{Abstract}}\par\vspace{3pt}
+  \small\setlength{\parskip}{2.8pt}%
+}{%
+  \end{tcolorbox}%
+}
+
+% --- Key Takeaway Callout Box ---
+\newtcolorbox{takeaway}[1][Key Takeaway]{%
+  enhanced,
+  breakable,
+  colback=BoxBg,
+  colframe=AcademicTeal,
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=10pt,right=10pt,top=6.5pt,bottom=6.5pt,
+  before skip=5.5pt,after skip=5.5pt,
+  fonttitle=\small\sffamily\bfseries\color{AcademicTeal},
+  title={#1},
+  attach title to upper={\par\vspace{2pt}}
+}
+
+% --- Honest Verdict / Scope Disclosure Box ---
+\newtcolorbox{honestbox}[1][Honest Pre-Registered Outcome]{%
+  enhanced,
+  breakable,
+  colback=AuditBg,
+  colframe=AuditBorder,
+  boxrule=0.5pt,
+  leftrule=3pt,
+  arc=1pt,
+  outer arc=1pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,
+  before skip=5.5pt,after skip=5.5pt,
+  fonttitle=\small\sffamily\bfseries\color{AuditText},
+  title={#1},
+  attach title to upper={\par\vspace{2pt}},
+  fontupper=\small\color{AuditText}
+}
+
+% --- Hyperref & Cleveref (loaded last, capitalise enabled) ---
+\RequirePackage[
+  colorlinks=true,
+  linkcolor=AcademicNavy,
+  citecolor=AcademicTeal,
+  urlcolor=AcademicSlate,
+  bookmarksnumbered=true,
+  pdfstartview=FitH
+]{hyperref}
+\RequirePackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+% --- Theorem Environments ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- Handy Mathematical Macros ---
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Pin}{\mathrm{Pin}}
+\newcommand{\Heff}{H_{\mathrm{eff}}}
+\newcommand{\dt}{\Delta t}
+\newcommand{\hgrid}{h_{\mathrm{grid}}}
+\newcommand{\dcut}{\Delta_{\mathrm{cut}}}
+\newcommand{\esgs}{e_{\mathrm{sgs}}}
+\newcommand{\Etot}{E_{\mathrm{tot}}}
+\newcommand{\Qmol}{Q_{\mathrm{mol}}}
+\newcommand{\Qfilt}{Q_{\mathrm{filt}}}
+\newcommand{\JLES}{J_{\mathrm{LES}}}
+\newcommand{\Pmt}{\mathrm{Pm}_t}
+\newcommand{\Pm}{\mathrm{Pm}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}
+
+\endinput

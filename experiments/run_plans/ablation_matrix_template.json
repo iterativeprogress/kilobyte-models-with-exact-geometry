@@ -1,0 +1,1102 @@
+{
+  "schema_version": "1.0.0",
+  "status": "PRE_REGISTERED_TEMPLATE_PHASE1",
+  "companion_runbook": "/Users/gavin/Desktop/deducing/experiments/run_plans/03_ablations_ood_plan.md",
+  "domain_target": "TBD_AT_DESIGN_GO",
+  "domain_hook_options": [
+    "QEC",
+    "Plasma-MHD",
+    "Quantum-NQS"
+  ],
+  "architecture_spec_ref": "/Users/gavin/Desktop/deducing/src/ARCHITECTURE_MATH_SPEC.md",
+  "pre_registration_policy": {
+    "zero_harking": true,
+    "lock_sha256_before_phase2_runs": true,
+    "no_post_hoc_seed_dropping": true,
+    "no_test_time_tuning": true,
+    "report_all_negative_and_null_results": true,
+    "post_hoc_tag": "EXPLORATORY_POST_HOC",
+    "non_finite_json_encoding": "explicit_sentinel_object_only"
+  },
+  "budget_guardrails": {
+    "soft_warn_usd": 35.0,
+    "hard_cap_usd": 50.0,
+    "priority_execution_order": [
+      "WAVE1_P0_REQUIRED_ABLATIONS",
+      "WAVE2_P0_OOD_STRESS_AXES",
+      "WAVE3_P0_FAILURE_BOUNDARY_PROBES",
+      "WAVE3_P1_DIAGNOSTIC_SUB_ABLATIONS"
+    ]
+  },
+  "execution_contract": {
+    "required_seeds": [42, 137, 256, 512, 1024],
+    "min_seed_count": 5,
+    "optional_boundary_refinement_seeds": [2048, 4096, 8192, 16384, 32768],
+    "coarse_probe_pilot_seeds": [42, 137, 256],
+    "identical_data_splits_required": true,
+    "identical_optimizer_budget_required": true,
+    "primary_train_precision": "fp32_strict",
+    "allow_tf32_in_primary_conservation_audit": false,
+    "param_match_tolerance_pct": 2.0,
+    "flop_divergence_flag_pct": 10.0,
+    "allow_nan": false,
+    "stats_protocol": {
+      "std_ddof": 1,
+      "ci_level": 0.95,
+      "student_t_crit_df4_n5": 2.7764,
+      "primary_reference_arm": "A0_full",
+      "paired_tests": [
+        "paired_student_t",
+        "exact_two_sided_sign_flip_permutation"
+      ],
+      "exact_sign_flip_min_p_n5": 0.0625,
+      "exact_sign_flip_min_p_n6": 0.03125,
+      "exact_sign_flip_min_p_n10": 0.001953125,
+      "multiple_comparison_correction": "Holm-Bonferroni",
+      "family_size_primary_knockouts": 6
+    },
+    "required_metrics": [
+      "primary_metric",
+      "norm_drift_max",
+      "lyapunov_monotone_frac",
+      "invariant_error",
+      "param_count",
+      "rodata_bytes",
+      "latency_us"
+    ],
+    "extended_diagnostic_metrics": [
+      "readout_drift_vs_k3",
+      "readout_drift_vs_ktrain",
+      "equilibrium_residual",
+      "equivariance_error",
+      "shaw_mdl_bits",
+      "compression_ratio",
+      "flops_per_step",
+      "peak_vram_mb",
+      "bss_bytes",
+      "nan_inf_count",
+      "diverged_at_k",
+      "grad_norm_p99",
+      "tail_oscillation_amp",
+      "wall_clock_s",
+      "train_steps",
+      "best_val_step"
+    ],
+    "thresholds": {
+      "norm_drift_max_fp32": 1e-6,
+      "norm_drift_max_fp64": 1e-12,
+      "lyapunov_monotone_frac_target": 1.0,
+      "lyapunov_step_tol_fp32": 1e-6,
+      "lyapunov_step_tol_fp64": 1e-12,
+      "parity_max_abs_err": 1e-5,
+      "parity_max_rel_err": 1e-4,
+      "boundary_min_lyapunov_frac": 0.99,
+      "explosion_norm_limit": 1000.0
+    },
+    "raw_output_roots": {
+      "ablations": "/Users/gavin/Desktop/deducing/experiments/raw/ablations",
+      "ood": "/Users/gavin/Desktop/deducing/experiments/raw/ood",
+      "boundaries": "/Users/gavin/Desktop/deducing/experiments/raw/boundaries",
+      "manifests": "/Users/gavin/Desktop/deducing/experiments/raw/manifests"
+    }
+  },
+  "domain_target_instantiation_slot": {
+    "chosen_domain": null,
+    "primary_metric_name": null,
+    "primary_metric_direction": null,
+    "invariant_error_definition": null,
+    "norm_object_definition": null,
+    "lyapunov_functional_definition": null,
+    "k_train": null,
+    "canonical_batch_size_b_ref": null,
+    "dataset_split_sha256": null,
+    "src_sha256": null,
+    "locked_matrix_sha256": null
+  },
+  "ablation_arms": [
+    {
+      "arm_id": "A0_full",
+      "priority": "P0_REQUIRED",
+      "reuse_main_checkpoints_if_sha_matches": true,
+      "component_removed_or_added": "none_full_reference",
+      "surgical_diff_vs_a0": "Full Metriplectic Clifford v2 + Principal-Axis X-Ray SVD/Schur compiler (anchor baseline).",
+      "module_assertions": {
+        "layernorm_count_eq": 0,
+        "rmsnorm_count_eq": 0,
+        "batchnorm_count_eq": 0,
+        "groupnorm_count_eq": 0,
+        "cayley_rotor_enabled": true,
+        "gilbert_damping_positive_enabled": true,
+        "clifford_degroote_8mult_enabled": true,
+        "nonlocal_irrep_coupling_enabled": true,
+        "multi_horizon_equilibrium_loss_enabled": true,
+        "principal_axis_xray_rotation_enabled": true,
+        "hidden_lut_rodata_allowed": false
+      },
+      "matched_control": {
+        "param_match_vs_a0": "reference",
+        "optimizer_match_vs_a0": "reference",
+        "data_split_match_vs_a0": "reference"
+      },
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "primary_metric": {
+          "direction": "reference_best_or_pareto_best",
+          "rationale": "Combines exact geometric manifold preservation, dissipative contraction, non-local irrep coupling, and X-Ray alignment."
+        },
+        "norm_drift_max": {
+          "direction": "below_1e-6_fp32_and_below_1e-12_fp64",
+          "rationale": "Exact rational Cayley rotor with zero LayerNorm preserves state-manifold norm to machine precision."
+        },
+        "lyapunov_monotone_frac": {
+          "direction": "equals_1.0_within_tol",
+          "rationale": "Adaptive positive Gilbert damping alpha(k) > 0 guarantees monotonic Lyapunov descent."
+        },
+        "invariant_error": {
+          "direction": "reference_minimum",
+          "rationale": "GENERIC/Lie-Poisson structure and zero LayerNorm conserve Casimir/domain invariants."
+        },
+        "param_count": {
+          "direction": "reference",
+          "rationale": "Baseline parameter budget used to match structural swaps within +/-2%."
+        },
+        "rodata_bytes": {
+          "direction": "reference_compact_zero_hidden_lut",
+          "rationale": "Principal-Axis X-Ray extraction eliminates dense off-diagonal coefficients and hidden tables."
+        },
+        "latency_us": {
+          "direction": "reference",
+          "rationale": "de Groote 8-mult and compact compiled structure establish reference kernel latency."
+        }
+      },
+      "falsification_condition": "A0_full fails core structural claims if norm_drift_max >= 1e-6 (fp32), lyapunov_monotone_frac < 1.0 (at tol 1e-6), or C/CUDA parity >= 1e-5.",
+      "output_subdir": "A0_full",
+      "estimated_gpu_min_placeholder": null
+    },
+    {
+      "arm_id": "A1_add_preln",
+      "priority": "P0_REQUIRED",
+      "reuse_main_checkpoints_if_sha_matches": false,
+      "component_removed_or_added": "add_pre_layernorm",
+      "surgical_diff_vs_a0": "Re-introduce Pre-LN LayerNorm before each recurrent/rotor block; all other components identical to A0_full.",
+      "module_assertions": {
+        "layernorm_count_gt": 0,
+        "rmsnorm_count_eq": 0,
+        "batchnorm_count_eq": 0,
+        "groupnorm_count_eq": 0,
+        "cayley_rotor_enabled": true,
+        "gilbert_damping_positive_enabled": true,
+        "clifford_degroote_8mult_enabled": true,
+        "nonlocal_irrep_coupling_enabled": true,
+        "multi_horizon_equilibrium_loss_enabled": true,
+        "principal_axis_xray_rotation_enabled": true,
+        "hidden_lut_rodata_allowed": false
+      },
+      "matched_control": {
+        "param_match_vs_a0": "identical_except_2d_layernorm_affine_params_logged",
+        "optimizer_match_vs_a0": "identical",
+        "data_split_match_vs_a0": "identical"
+      },
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "primary_metric": {
+          "direction": "worse_on_ood_and_deep_k",
+          "rationale": "LayerNorm breaks geometric scale/metric homogeneity; short ID K=3 may tie or slightly improve and must be logged honestly."
+        },
+        "norm_drift_max": {
+          "direction": "worse_higher_gt_1e-6",
+          "rationale": "Mean-centering and variance rescaling eject states off the conserved manifold norm shell."
+        },
+        "lyapunov_monotone_frac": {
+          "direction": "worse_lower_lt_1.0",
+          "rationale": "Non-conservative LayerNorm step injects arbitrary energy changes disrupting monotonic Lyapunov descent."
+        },
+        "invariant_error": {
+          "direction": "worse_higher",
+          "rationale": "LayerNorm violates Casimir/conservation/equivariance structure across deep loops."
+        },
+        "param_count": {
+          "direction": "slightly_higher_plus_2d_per_ln",
+          "rationale": "Only affine gamma and beta parameters added per LayerNorm layer."
+        },
+        "rodata_bytes": {
+          "direction": "neutral_or_slightly_higher",
+          "rationale": "Additional normalization affine weights and eps constants."
+        },
+        "latency_us": {
+          "direction": "worse_higher",
+          "rationale": "Extra reduction passes for mean/variance break register fusion."
+        }
+      },
+      "falsification_condition": "Hypothesis falsified if A1_add_preln preserves norm_drift_max < 1e-6, lyapunov_monotone_frac == 1.0, and matches/beats A0_full across K=3..100 OOD.",
+      "output_subdir": "A1_add_preln",
+      "estimated_gpu_min_placeholder": null
+    },
+    {
+      "arm_id": "A2_no_cayley",
+      "priority": "P0_REQUIRED",
+      "reuse_main_checkpoints_if_sha_matches": false,
+      "component_removed_or_added": "replace_cayley_with_unconstrained_euler_residual",
+      "surgical_diff_vs_a0": "Replace rational Cayley rotor update with unconstrained explicit Euler/residual step s_{k+1} = s_k + dt * f(s_k); zero post-hoc renormalization.",
+      "module_assertions": {
+        "layernorm_count_eq": 0,
+        "cayley_rotor_enabled": false,
+        "euler_residual_enabled": true,
+        "post_hoc_renorm_enabled": false,
+        "gilbert_damping_positive_enabled": true,
+        "clifford_degroote_8mult_enabled": true,
+        "nonlocal_irrep_coupling_enabled": true,
+        "multi_horizon_equilibrium_loss_enabled": true,
+        "principal_axis_xray_rotation_enabled": true,
+        "hidden_lut_rodata_allowed": false
+      },
+      "matched_control": {
+        "param_match_vs_a0": "exact_0pct_diff",
+        "optimizer_match_vs_a0": "identical",
+        "data_split_match_vs_a0": "identical"
+      },
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "primary_metric": {
+          "direction": "worse_especially_k_ge_16",
+          "rationale": "Secular Euler discretization drift degrades deep rollout accuracy and risks divergence at K=64, 100."
+        },
+        "norm_drift_max": {
+          "direction": "much_worse_higher_gt_1e-6_grows_with_k",
+          "rationale": "Explicit Euler leaves S^2/unitary/orthogonal manifold by O(dt^2) per step."
+        },
+        "lyapunov_monotone_frac": {
+          "direction": "worse_lower_lt_1.0",
+          "rationale": "Spurious explicit-Euler energy growth violates discrete Lyapunov monotonicity."
+        },
+        "invariant_error": {
+          "direction": "much_worse_higher",
+          "rationale": "Loss of exact group-manifold retraction breaks Casimir/norm invariants."
+        },
+        "param_count": {
+          "direction": "exact_match",
+          "rationale": "Identical generator weights, only retraction operator changed."
+        },
+        "rodata_bytes": {
+          "direction": "neutral",
+          "rationale": "Identical weight tensor shapes."
+        },
+        "latency_us": {
+          "direction": "slightly_better_lower_or_neutral",
+          "rationale": "Omits rational denominator division/inversion; trade-off recorded honestly."
+        }
+      },
+      "falsification_condition": "Hypothesis falsified if A2_no_cayley keeps norm_drift_max < 1e-6 and matches A0_full across K=3..100 with zero blowup.",
+      "output_subdir": "A2_no_cayley",
+      "estimated_gpu_min_placeholder": null
+    },
+    {
+      "arm_id": "A3_no_damping_eq",
+      "priority": "P0_REQUIRED",
+      "reuse_main_checkpoints_if_sha_matches": false,
+      "component_removed_or_added": "remove_gilbert_damping_and_equilibrium_supervision",
+      "surgical_diff_vs_a0": "Set adaptive Gilbert damping alpha(k) == 0 (pure conservative gyro) AND remove multi-horizon/equilibrium fixed-point supervision (short K=3/single-step loss only).",
+      "module_assertions": {
+        "layernorm_count_eq": 0,
+        "cayley_rotor_enabled": true,
+        "gilbert_damping_positive_enabled": false,
+        "damping_alpha_max_abs_eq": 0.0,
+        "multi_horizon_equilibrium_loss_enabled": false,
+        "clifford_degroote_8mult_enabled": true,
+        "nonlocal_irrep_coupling_enabled": true,
+        "principal_axis_xray_rotation_enabled": true,
+        "hidden_lut_rodata_allowed": false
+      },
+      "matched_control": {
+        "param_match_vs_a0": "identical_except_removed_alpha_gate_params_logged",
+        "optimizer_match_vs_a0": "identical",
+        "data_split_match_vs_a0": "identical"
+      },
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "primary_metric": {
+          "direction": "worse_at_k_ge_16_and_ood",
+          "rationale": "Undamped trajectories oscillate or drift away from target equilibrium as K increases from 3 to 32+."
+        },
+        "norm_drift_max": {
+          "direction": "stays_below_1e-6_sanity_check",
+          "rationale": "Cayley rotor remains intact, so norm stays conserved while readout/Lyapunov contract fails."
+        },
+        "lyapunov_monotone_frac": {
+          "direction": "much_worse_lower",
+          "rationale": "Without positive Gilbert damping alpha(k) > 0, no strict dissipative Lyapunov descent occurs."
+        },
+        "invariant_error": {
+          "direction": "neutral_for_norm_worse_for_equilibrium_residual",
+          "rationale": "Conservative Casimirs stay intact, while fixed-point residual ||[M_K, H_eff]|| fails to decay."
+        },
+        "param_count": {
+          "direction": "neutral_or_slightly_lower",
+          "rationale": "Only scalar/gated damping head parameters removed."
+        },
+        "rodata_bytes": {
+          "direction": "neutral_or_slightly_lower",
+          "rationale": "Removal of damping gate constants."
+        },
+        "latency_us": {
+          "direction": "slightly_better_lower_or_neutral",
+          "rationale": "Removes damping term computation per step; honesty required."
+        }
+      },
+      "falsification_condition": "Hypothesis falsified if A3_no_damping_eq achieves lyapunov_monotone_frac >= 0.99 and flat K=3->32 readout drift.",
+      "output_subdir": "A3_no_damping_eq",
+      "estimated_gpu_min_placeholder": null
+    },
+    {
+      "arm_id": "A4_no_clifford",
+      "priority": "P0_REQUIRED",
+      "reuse_main_checkpoints_if_sha_matches": false,
+      "component_removed_or_added": "replace_clifford_degroote_with_dense_mlp",
+      "surgical_diff_vs_a0": "Replace exact Clifford geometric product / de Groote 8-mult bilinear algebra with standard parameter-matched dense/MLP mixing (+/- 2% param match).",
+      "module_assertions": {
+        "layernorm_count_eq": 0,
+        "clifford_degroote_8mult_enabled": false,
+        "dense_mlp_mixing_enabled": true,
+        "nonlocal_irrep_coupling_enabled": true,
+        "multi_horizon_equilibrium_loss_enabled": true,
+        "principal_axis_xray_rotation_enabled": true,
+        "hidden_lut_rodata_allowed": false
+      },
+      "matched_control": {
+        "param_match_vs_a0": "within_pm_2pct",
+        "flop_logging_required": true,
+        "optimizer_match_vs_a0": "identical",
+        "data_split_match_vs_a0": "identical"
+      },
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "primary_metric": {
+          "direction": "worse_higher_especially_ood",
+          "rationale": "Loss of exact Clifford geometric product inductive bias hurts generalization and sample efficiency at matched params."
+        },
+        "norm_drift_max": {
+          "direction": "worse_higher_if_unconstrained_or_documented_if_wrapped",
+          "rationale": "Dense MLP lacks intrinsic multivector/spinor norm closure; record exact wrapper parity clearly."
+        },
+        "lyapunov_monotone_frac": {
+          "direction": "worse_lower",
+          "rationale": "Without algebraic skew-symmetric/Lie-Poisson product structure, monotonicity guarantees weaken."
+        },
+        "invariant_error": {
+          "direction": "much_worse_higher",
+          "rationale": "Unstructured dense weights violate rotation/grade equivariance and exact commutation relations."
+        },
+        "param_count": {
+          "direction": "matched_within_2pct",
+          "rationale": "Width adjusted strictly to match A0_full trainable params."
+        },
+        "rodata_bytes": {
+          "direction": "worse_higher_or_neutral",
+          "rationale": "Dense mixing resists compact algebraic factorization."
+        },
+        "latency_us": {
+          "direction": "worse_higher_per_effective_rank",
+          "rationale": "Lacks de Groote 8-mult reduction and compact register tiling."
+        }
+      },
+      "falsification_condition": "Hypothesis falsified if A4_no_clifford matches or beats A0_full on id_test, ood_test, invariant_error, equivariance_error, and latency_us at matched params.",
+      "output_subdir": "A4_no_clifford",
+      "estimated_gpu_min_placeholder": null
+    },
+    {
+      "arm_id": "A5_no_nonlocal",
+      "priority": "P0_REQUIRED",
+      "reuse_main_checkpoints_if_sha_matches": false,
+      "component_removed_or_added": "remove_nonlocal_coupling_and_irrep_factorization",
+      "surgical_diff_vs_a0": "Remove non-local coupling / symmetry-equivariant irrep factorization; replace with purely local / unfactorized local mixing matched within +/- 2% params.",
+      "module_assertions": {
+        "layernorm_count_eq": 0,
+        "cayley_rotor_enabled": true,
+        "gilbert_damping_positive_enabled": true,
+        "clifford_degroote_8mult_enabled": true,
+        "nonlocal_irrep_coupling_enabled": false,
+        "multi_horizon_equilibrium_loss_enabled": true,
+        "principal_axis_xray_rotation_enabled": true,
+        "hidden_lut_rodata_allowed": false
+      },
+      "matched_control": {
+        "param_match_vs_a0": "within_pm_2pct",
+        "flop_logging_required": true,
+        "optimizer_match_vs_a0": "identical",
+        "data_split_match_vs_a0": "identical"
+      },
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "primary_metric": {
+          "direction": "worse_higher_especially_large_scale_ood",
+          "rationale": "Purely local coupling misses long-range syndromes, global MHD modes, or frustrated spin loops."
+        },
+        "norm_drift_max": {
+          "direction": "stays_below_1e-6_sanity_check",
+          "rationale": "Local Cayley rotors remain norm-preserving even without global coupling."
+        },
+        "lyapunov_monotone_frac": {
+          "direction": "neutral_or_slightly_worse",
+          "rationale": "Local dissipative stability may persist while global functional optimum is unreachable."
+        },
+        "invariant_error": {
+          "direction": "worse_higher_for_global_invariants",
+          "rationale": "Global parity/helicity/symmetry invariants require non-local irrep coupling."
+        },
+        "param_count": {
+          "direction": "matched_within_2pct",
+          "rationale": "Local width/depth matched strictly to A0_full parameter count."
+        },
+        "rodata_bytes": {
+          "direction": "neutral_or_worse_higher",
+          "rationale": "Loss of irrep factorization may increase dense local weights."
+        },
+        "latency_us": {
+          "direction": "slightly_better_or_neutral",
+          "rationale": "Removing non-local communication can reduce per-step latency; report Pareto trade-off honestly."
+        }
+      },
+      "falsification_condition": "Hypothesis falsified if A5_no_nonlocal matches or beats A0_full across both ID and large-scale O2 OOD sweeps.",
+      "output_subdir": "A5_no_nonlocal",
+      "estimated_gpu_min_placeholder": null
+    },
+    {
+      "arm_id": "A6_no_xray_rot",
+      "priority": "P0_REQUIRED",
+      "reuse_main_checkpoints_if_sha_matches": true,
+      "component_removed_or_added": "skip_principal_axis_svd_schur_rotation",
+      "surgical_diff_vs_a0": "Skip Principal-Axis SVD/Schur rotation before rank truncation, compression, and closed-form extraction on the exact same trained A0_full checkpoints; sweep retention ratios [1.0, 0.5, 0.25, 0.125, 0.0625].",
+      "retention_ratio_sweep": [1.0, 0.5, 0.25, 0.125, 0.0625],
+      "module_assertions": {
+        "layernorm_count_eq": 0,
+        "cayley_rotor_enabled": true,
+        "gilbert_damping_positive_enabled": true,
+        "clifford_degroote_8mult_enabled": true,
+        "nonlocal_irrep_coupling_enabled": true,
+        "multi_horizon_equilibrium_loss_enabled": true,
+        "principal_axis_xray_rotation_enabled": false,
+        "hidden_lut_rodata_allowed": false
+      },
+      "matched_control": {
+        "param_match_vs_a0": "exact_same_trained_checkpoints_paired_pre_extraction",
+        "optimizer_match_vs_a0": "identical_checkpoint",
+        "data_split_match_vs_a0": "identical"
+      },
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "primary_metric": {
+          "direction": "much_worse_higher_at_r_lt_1.0_shaw_cliff",
+          "rationale": "Raw training basis smears low-rank coupled modes across dense entries; truncation causes Shaw rotation-cliff collapse."
+        },
+        "norm_drift_max": {
+          "direction": "neutral_at_r_1.0_worse_at_r_lt_1.0",
+          "rationale": "Exact representation unaffected at r=1.0; truncated non-aligned basis breaks coupled rotor balance."
+        },
+        "lyapunov_monotone_frac": {
+          "direction": "neutral_at_r_1.0_worse_at_r_lt_1.0",
+          "rationale": "Non-aligned truncation can corrupt skew/symmetric block structure."
+        },
+        "invariant_error": {
+          "direction": "neutral_at_r_1.0_worse_at_r_lt_1.0",
+          "rationale": "Unrotated truncation leaks into conserved subspaces."
+        },
+        "param_count": {
+          "direction": "much_worse_higher_at_equal_parity_error",
+          "rationale": "Far more active coefficients required in raw basis to hit extraction parity < 1e-5."
+        },
+        "rodata_bytes": {
+          "direction": "much_worse_higher_at_equal_parity_error",
+          "rationale": "Shaw rotation-cliff MDL inflation directly enlarges compiled .rodata footprint."
+        },
+        "latency_us": {
+          "direction": "worse_higher_at_equal_parity_error",
+          "rationale": "More surviving coefficients increase runtime memory traffic and arithmetic."
+        }
+      },
+      "falsification_condition": "Hypothesis falsified if raw unrotated extraction achieves equal or lower shaw_mdl_bits, rodata_bytes, and post-compression error across retention ratios <= 0.25.",
+      "output_subdir": "A6_no_xray_rot",
+      "estimated_gpu_min_placeholder": null
+    }
+  ],
+  "diagnostic_sub_ablations": [
+    {
+      "arm_id": "A1b_add_preln_noaffine",
+      "priority": "P1_DIAGNOSTIC",
+      "parent_arm": "A1_add_preln",
+      "surgical_diff_vs_a0": "LayerNorm with elementwise_affine=False to isolate sphere-projection distortion from learned scale/shift.",
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "norm_drift_max": {
+          "direction": "worse_higher_gt_1e-6",
+          "rationale": "Mean-centering and variance normalization still break manifold norms even without affine parameters."
+        }
+      }
+    },
+    {
+      "arm_id": "A2b_renorm_euler",
+      "priority": "P1_DIAGNOSTIC",
+      "parent_arm": "A2_no_cayley",
+      "surgical_diff_vs_a0": "Explicit Euler step followed by post-hoc s / ||s|| projection to separate crude normalization from exact Cayley geometry.",
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "norm_drift_max": {
+          "direction": "near_machine_eps_for_norm_only",
+          "rationale": "Post-hoc renormalization masks raw norm drift while failing symplectic/phase-space/higher-Casimir fidelity."
+        },
+        "invariant_error": {
+          "direction": "worse_higher_than_a0",
+          "rationale": "Crude radial projection does not preserve multi-invariant Lie-group geometry."
+        }
+      }
+    },
+    {
+      "arm_id": "A3a_no_damping_only",
+      "priority": "P1_DIAGNOSTIC",
+      "parent_arm": "A3_no_damping_eq",
+      "surgical_diff_vs_a0": "Set alpha(k) == 0 while retaining multi-horizon and equilibrium fixed-point supervision.",
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "lyapunov_monotone_frac": {
+          "direction": "much_worse_lower",
+          "rationale": "Loss alone cannot replace strict architectural damping contraction on unseen horizons."
+        }
+      }
+    },
+    {
+      "arm_id": "A3b_no_eq_sup_only",
+      "priority": "P1_DIAGNOSTIC",
+      "parent_arm": "A3_no_damping_eq",
+      "surgical_diff_vs_a0": "Retain alpha(k) > 0 while removing multi-horizon and equilibrium fixed-point supervision.",
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "readout_drift_vs_k3": {
+          "direction": "worse_higher_than_a0",
+          "rationale": "Trajectory may still descend a Lyapunov function yet settle to a displaced attractor without equilibrium supervision."
+        }
+      }
+    },
+    {
+      "arm_id": "A4b_dense_bilinear",
+      "priority": "P1_DIAGNOSTIC",
+      "parent_arm": "A4_no_clifford",
+      "surgical_diff_vs_a0": "Parameter-matched unconstrained bilinear product (without Clifford relations or de Groote 8-mult).",
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "invariant_error": {
+          "direction": "worse_higher_than_a0",
+          "rationale": "Bilinear capacity alone lacks exact Clifford anticommutation relations."
+        }
+      }
+    },
+    {
+      "arm_id": "A6b_random_orth_rot",
+      "priority": "P1_DIAGNOSTIC",
+      "parent_arm": "A6_no_xray_rot",
+      "surgical_diff_vs_a0": "Random Haar orthogonal basis rotation before truncation/extraction to verify gains require principal-axis alignment.",
+      "retention_ratio_sweep": [1.0, 0.5, 0.25, 0.125, 0.0625],
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "shaw_mdl_bits": {
+          "direction": "much_worse_higher_than_a0_near_a6",
+          "rationale": "Generic orthogonal rotation does not diagonalize dominant singular/Schur modes."
+        }
+      }
+    }
+  ],
+  "ood_stress_axes": [
+    {
+      "axis_id": "O1_horizon_extrapolation",
+      "priority": "P0_REQUIRED",
+      "zero_shot_no_retrain": true,
+      "evaluated_arms": [
+        "A0_full",
+        "A1_add_preln",
+        "A2_no_cayley",
+        "A3_no_damping_eq",
+        "BEST_REAL_SOTA_BASELINE"
+      ],
+      "seeds": [42, 137, 256, 512, 1024],
+      "sweep_parameter": "loop_horizon_K",
+      "sweep_values": [3, 8, 16, 32, 64, 100],
+      "optional_extreme_values": [256, 1000],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "extra_metrics": [
+        "readout_drift_vs_k3",
+        "equilibrium_residual",
+        "tail_oscillation_amp",
+        "diverged_at_k"
+      ],
+      "expected_direction_hypotheses": {
+        "A0_full": "norm_drift_max < 1e-6 (fp32) and lyapunov_monotone_frac == 1.0 (within tol) and bounded readout drift through K=100.",
+        "A1_add_preln": "Conservation breakdown across K; degraded OOD error and monotonicity.",
+        "A2_no_cayley": "Secular norm drift growing with K; potential divergence by K=64 or 100.",
+        "A3_no_damping_eq": "Persistent oscillations, Lyapunov monotonicity loss, and readout drift from K=3 to K=32+."
+      },
+      "output_subdir": "O1_horizon_extrapolation"
+    },
+    {
+      "axis_id": "O2_domain_parameter_scaling",
+      "priority": "P0_REQUIRED",
+      "zero_shot_no_retrain": true,
+      "evaluated_arms": [
+        "A0_full",
+        "A4_no_clifford",
+        "A5_no_nonlocal",
+        "BEST_REAL_SOTA_BASELINE"
+      ],
+      "seeds": [42, 137, 256, 512, 1024],
+      "active_domain_hook": "TBD_AT_DESIGN_GO",
+      "domain_hooks": {
+        "QEC": {
+          "code_distance_d": [3, 5, 7, 9, 11],
+          "physical_error_rate_p": [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.08, 0.10, 0.12, 0.15],
+          "noise_models": [
+            "depolarizing_id",
+            "biased_z_eta_10",
+            "biased_z_eta_100",
+            "correlated_burst",
+            "phenomenological_meas_err",
+            "erasure_faults"
+          ]
+        },
+        "Plasma-MHD": {
+          "re_rm_pairs": [
+            [100, 100],
+            [500, 500],
+            [1000, 1000],
+            [5000, 5000],
+            [10000, 10000],
+            [50000, 50000]
+          ],
+          "magnetic_prandtl_pm": [0.1, 1.0, 10.0, 100.0],
+          "grid_resolution_2d": [32, 64, 128, 256],
+          "grid_resolution_3d": [16, 32, 64],
+          "rollout_eddy_turnovers": [1, 2, 5, 10, 20]
+        },
+        "Quantum-NQS": {
+          "lattice_L": [4, 6, 8, 10],
+          "frustration_J2_over_J1": [0.0, 0.2, 0.4, 0.45, 0.5, 0.55, 0.6, 0.7, 0.8, 1.0],
+          "boundary_conditions": [
+            "PBC",
+            "OBC",
+            "twisted"
+          ]
+        }
+      },
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypotheses": {
+        "A0_full": "Graceful scaling advantage over A4/A5 and real SOTA baselines inside physical regime; exact breakdown logged honestly past critical thresholds (B2)."
+      },
+      "output_subdir": "O2_domain_scaling"
+    },
+    {
+      "axis_id": "O3_input_perturbation_noise",
+      "priority": "P0_REQUIRED",
+      "zero_shot_no_retrain": true,
+      "evaluated_arms": [
+        "A0_full",
+        "A1_add_preln",
+        "A4_no_clifford",
+        "BEST_REAL_SOTA_BASELINE"
+      ],
+      "seeds": [42, 137, 256, 512, 1024],
+      "sweeps": {
+        "additive_noise_sigma": [0.0, 1e-4, 1e-3, 1e-2, 5e-2, 1e-1, 2.5e-1, 5e-1, 1.0],
+        "input_scale_multiplier": [0.5, 1.0, 2.0, 5.0, 10.0],
+        "missing_mask_fraction": [0.0, 0.05, 0.1, 0.25, 0.5],
+        "symmetry_group_samples_per_seed": 100
+      },
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "extra_metrics": [
+        "equivariance_error"
+      ],
+      "expected_direction_hypotheses": {
+        "A0_full": "Invariant error and norm_drift_max remain < 1e-6 under arbitrary input noise/scale; equivariance_error near machine eps vs large error in A4_no_clifford."
+      },
+      "output_subdir": "O3_perturbation_equivariance"
+    },
+    {
+      "axis_id": "O4_numerical_precision_audit",
+      "priority": "P0_REQUIRED",
+      "zero_shot_no_retrain": true,
+      "evaluated_arms": [
+        "A0_full",
+        "A2_no_cayley"
+      ],
+      "seeds": [42, 137, 256, 512, 1024],
+      "horizons_K": [3, 16, 32, 100],
+      "precision_modes": [
+        {
+          "mode_id": "fp64",
+          "unit_roundoff": 1.11e-16,
+          "rotor_precision": "fp64",
+          "expected_norm_drift_max": 1e-12
+        },
+        {
+          "mode_id": "fp32_strict",
+          "unit_roundoff": 5.96e-8,
+          "rotor_precision": "fp32_allow_tf32_false",
+          "expected_norm_drift_max": 1e-6
+        },
+        {
+          "mode_id": "fp32_tf32",
+          "unit_roundoff": 4.88e-4,
+          "rotor_precision": "tf32_matmul_fp32_accum",
+          "expected_norm_drift_max": 1e-3
+        },
+        {
+          "mode_id": "bf16_pure",
+          "unit_roundoff": 3.91e-3,
+          "rotor_precision": "bf16",
+          "expected_norm_drift_max": 1e-1
+        },
+        {
+          "mode_id": "bf16_fp32_rotor",
+          "unit_roundoff": 5.96e-8,
+          "rotor_precision": "fp32_rotor_bf16_lift",
+          "expected_norm_drift_max": 1e-6
+        },
+        {
+          "mode_id": "fp16_diagnostic",
+          "unit_roundoff": 4.88e-4,
+          "rotor_precision": "fp16_optional",
+          "expected_norm_drift_max": 1e-2
+        }
+      ],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "extra_metrics": [
+        "max_abs_err_vs_fp64_oracle",
+        "min_cayley_denom",
+        "overflow_count",
+        "underflow_count"
+      ],
+      "expected_direction_hypotheses": {
+        "scaling_law": "norm_drift_max scales proportionally with unit roundoff u; bf16_pure breaks <1e-6 guarantee while bf16_fp32_rotor restores exact conservation."
+      },
+      "output_subdir": "O4_precision_audit"
+    },
+    {
+      "axis_id": "O5_cross_kernel_ood_parity",
+      "priority": "P0_REQUIRED",
+      "zero_shot_no_retrain": true,
+      "evaluated_kernels": [
+        "pytorch_fp32_strict",
+        "avx512_c",
+        "fused_sm90_cuda"
+      ],
+      "ood_corner_cases": [
+        "K_100",
+        "noise_sigma_1.0",
+        "input_scale_10.0",
+        "max_O2_domain_size"
+      ],
+      "seeds": [42, 137, 256, 512, 1024],
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "extra_metrics": [
+        "max_abs_err_vs_pytorch",
+        "max_rel_err_vs_pytorch"
+      ],
+      "expected_direction_hypotheses": {
+        "parity": "max_abs_err < 1e-5 and max_rel_err < 1e-4 across all OOD corner cases."
+      },
+      "output_subdir": "O5_cross_kernel_ood_parity"
+    }
+  ],
+  "failure_mode_boundary_probes": [
+    {
+      "probe_id": "B1_memory_dominated",
+      "priority": "P0_BOUNDARY",
+      "regime": "High-entropy / memory-dominated lookup (Operator perp Memory)",
+      "swept_knob": "incompressible_lookup_entropy_H",
+      "coarse_grid_placeholder": "TBD_LOG_GRID_6_POINTS",
+      "bisection_refinement_steps": 3,
+      "boundary_confirm_seeds": [42, 137, 256, 512, 1024],
+      "comparator": "matched_param_or_byte_lut_mlp_transformer",
+      "breakdown_criterion": "A0_full primary_metric worse than comparator by > 1 SE or approaches random/majority error past H*",
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypothesis": "Guaranteed breakdown above pigeonhole/MDL capacity bound H*; report exact H* honestly.",
+      "paper_section_target": "Section 6 (Limitations & Scope Boundaries)",
+      "output_subdir": "B1_memory_dominated"
+    },
+    {
+      "probe_id": "B2_strong_coupling_nonintegrable",
+      "priority": "P0_BOUNDARY",
+      "regime": "Extreme strong-coupling, chaotic, or non-integrable critical window",
+      "swept_knob": "domain_coupling_or_stiffness_parameter",
+      "coarse_grid_placeholder": "QEC: p>p_th | MHD: extreme Re,Rm | NQS: J2/J1 in [0.45,0.60]",
+      "bisection_refinement_steps": 3,
+      "boundary_confirm_seeds": [42, 137, 256, 512, 1024],
+      "comparator": "BEST_REAL_SOTA_BASELINE",
+      "breakdown_criterion": "primary_metric exceeds 2x ID error, critical phase collapse, or spectral condition explosion while logging whether norm stays < 1e-6",
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypothesis": "Prediction accuracy degrades sharply near critical/chaotic threshold x* even when algebraic conservation remains exact.",
+      "paper_section_target": "Section 6 (Limitations & Scope Boundaries)",
+      "output_subdir": "B2_strong_coupling_nonintegrable"
+    },
+    {
+      "probe_id": "B3_capacity_saturation",
+      "priority": "P0_BOUNDARY",
+      "regime": "Parameter/rank saturation and X-Ray spectrum flattening",
+      "swept_knob": "width_and_mode_rank_multiplier",
+      "coarse_grid_placeholder": [0.25, 0.5, 1.0, 2.0, 4.0, 8.0],
+      "bisection_refinement_steps": 0,
+      "boundary_confirm_seeds": [42, 137, 256, 512, 1024],
+      "comparator": "A4_no_clifford",
+      "breakdown_criterion": "OOD gain plateaus (< 1% relative per 2x params) or SVD spectrum flattens (compression_ratio drops > 2x)",
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypothesis": "Identifies exact intrinsic-rank saturation point and loss of compact closed-form interpretability.",
+      "paper_section_target": "Section 6 (Limitations & Scope Boundaries)",
+      "output_subdir": "B3_capacity_saturation"
+    },
+    {
+      "probe_id": "B4_broken_symmetry_dissipation",
+      "priority": "P0_BOUNDARY",
+      "regime": "Controlled symmetry-breaking / active energy-pumping non-GENERIC dynamics",
+      "swept_knob": "non_generic_violation_eta",
+      "coarse_grid_placeholder": [0.0, 0.01, 0.05, 0.1, 0.25, 0.5, 1.0],
+      "bisection_refinement_steps": 3,
+      "boundary_confirm_seeds": [42, 137, 256, 512, 1024],
+      "comparator": "A4_no_clifford",
+      "breakdown_criterion": "Unconstrained dense baseline overtakes A0_full beyond violation threshold eta*",
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypothesis": "Hard geometric/dissipative inductive bias becomes misspecified past eta*, cleanly demarcating applicability.",
+      "paper_section_target": "Section 6 (Limitations & Scope Boundaries)",
+      "output_subdir": "B4_broken_symmetry_dissipation"
+    },
+    {
+      "probe_id": "B5_precision_cliff",
+      "priority": "P0_BOUNDARY",
+      "regime": "Low-precision finite-roundoff conservation breakdown frontier",
+      "swept_knob": "joint_precision_horizon_K",
+      "coarse_grid_placeholder": "prec in [bf16_pure, fp32_tf32, fp32_strict] x K in [3,8,16,32,64,100]",
+      "bisection_refinement_steps": 2,
+      "boundary_confirm_seeds": [42, 137, 256, 512, 1024],
+      "comparator": "A0_full_fp64",
+      "breakdown_criterion": "First horizon K* where norm_drift_max >= 1e-6 or lyapunov_monotone_frac < 0.99",
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypothesis": "Maps exact safe deployment precision-horizon envelope for practitioners.",
+      "paper_section_target": "Section 6 (Limitations & Scope Boundaries)",
+      "output_subdir": "B5_precision_cliff"
+    },
+    {
+      "probe_id": "B6_clifford_overhead_crossover",
+      "priority": "P0_BOUNDARY",
+      "regime": "Algebraic overhead on non-geometric tasks or sub-crossover batch sizes",
+      "swept_knob": "batch_size_and_task_geometry_flag",
+      "coarse_grid_placeholder": "non_geometric_control + B in [1, 4, 16, 64, 256, 1024, 4096, 16384, 65536]",
+      "bisection_refinement_steps": 0,
+      "boundary_confirm_seeds": [42, 137, 256, 512, 1024],
+      "comparator": "matched_param_mlp_or_plain_linear",
+      "breakdown_criterion": "latency_us worse than baseline or primary_metric worse on non-geometric task",
+      "required_metrics": [
+        "primary_metric",
+        "norm_drift_max",
+        "lyapunov_monotone_frac",
+        "invariant_error",
+        "param_count",
+        "rodata_bytes",
+        "latency_us"
+      ],
+      "expected_direction_hypothesis": "Explicitly identifies regimes where generic linear/MLP kernels are faster or more appropriate.",
+      "paper_section_target": "Section 6 (Limitations & Scope Boundaries)",
+      "output_subdir": "B6_clifford_overhead_crossover"
+    }
+  ]
+}

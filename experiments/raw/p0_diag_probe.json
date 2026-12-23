@@ -1,0 +1,574 @@
+{
+  "meta": {
+    "probe_id": "p0-diag-live-h100-20261222",
+    "host": "root@ssh3.vast.ai:36108",
+    "gpu": "2x NVIDIA H100 80GB HBM3",
+    "purpose": "Pre-P0v2 root-cause micro-diagnostic (ref #379)"
+  },
+  "1_batched_gpu_dns_throughput": {
+    "note": "MhdSpectralDNS if_rk4 using current full complex fftn/ifftn; 25 tau_0 projections use 5000 steps (128^3, dt=0.005) and 10000 steps (256^3, dt=0.0025)",
+    "measurements": [
+      {
+        "N": 128,
+        "dtype": "float64",
+        "B": 1,
+        "n_steps": 50,
+        "elapsed_s": 1.1703,
+        "sec_per_step_batch": 0.023406,
+        "sec_per_step_per_traj": 0.023406,
+        "est_sec_per_25tau0_traj": 117.03,
+        "est_240_128_2gpu_hr": 3.901,
+        "peak_vram_mb": 3220.0
+      },
+      {
+        "N": 128,
+        "dtype": "float64",
+        "B": 4,
+        "n_steps": 50,
+        "elapsed_s": 4.3097,
+        "sec_per_step_batch": 0.086194,
+        "sec_per_step_per_traj": 0.021548,
+        "est_sec_per_25tau0_traj": 107.74,
+        "est_240_128_2gpu_hr": 3.591,
+        "peak_vram_mb": 11892.0
+      },
+      {
+        "N": 128,
+        "dtype": "float64",
+        "B": 8,
+        "n_steps": 50,
+        "elapsed_s": 8.4979,
+        "sec_per_step_batch": 0.169958,
+        "sec_per_step_per_traj": 0.021245,
+        "est_sec_per_25tau0_traj": 106.22,
+        "est_240_128_2gpu_hr": 3.541,
+        "peak_vram_mb": 23540.0
+      },
+      {
+        "N": 128,
+        "dtype": "float32",
+        "B": 1,
+        "n_steps": 50,
+        "elapsed_s": 0.6068,
+        "sec_per_step_batch": 0.012136,
+        "sec_per_step_per_traj": 0.012136,
+        "est_sec_per_25tau0_traj": 60.68,
+        "est_240_128_2gpu_hr": 2.023,
+        "peak_vram_mb": 1792.0
+      },
+      {
+        "N": 128,
+        "dtype": "float32",
+        "B": 4,
+        "n_steps": 50,
+        "elapsed_s": 2.2131,
+        "sec_per_step_batch": 0.044263,
+        "sec_per_step_per_traj": 0.011066,
+        "est_sec_per_25tau0_traj": 55.33,
+        "est_240_128_2gpu_hr": 1.844,
+        "peak_vram_mb": 6128.0
+      },
+      {
+        "N": 128,
+        "dtype": "float32",
+        "B": 8,
+        "n_steps": 50,
+        "elapsed_s": 4.3044,
+        "sec_per_step_batch": 0.086089,
+        "sec_per_step_per_traj": 0.010761,
+        "est_sec_per_25tau0_traj": 53.81,
+        "est_240_128_2gpu_hr": 1.794,
+        "peak_vram_mb": 11952.0
+      },
+      {
+        "N": 256,
+        "dtype": "float64",
+        "B": 1,
+        "n_steps": 20,
+        "elapsed_s": 3.5357,
+        "sec_per_step_batch": 0.176784,
+        "sec_per_step_per_traj": 0.176784,
+        "est_sec_per_25tau0_traj": 1767.84,
+        "est_24_256_2gpu_hr": 5.893,
+        "peak_vram_mb": 26016.0
+      },
+      {
+        "N": 256,
+        "dtype": "float64",
+        "B": 2,
+        "n_steps": 20,
+        "elapsed_s": 6.9056,
+        "sec_per_step_batch": 0.345282,
+        "sec_per_step_per_traj": 0.172641,
+        "est_sec_per_25tau0_traj": 1726.41,
+        "est_24_256_2gpu_hr": 5.755,
+        "peak_vram_mb": 49056.0
+      },
+      {
+        "N": 256,
+        "dtype": "float32",
+        "B": 1,
+        "n_steps": 20,
+        "elapsed_s": 1.8275,
+        "sec_per_step_batch": 0.091373,
+        "sec_per_step_per_traj": 0.091373,
+        "est_sec_per_25tau0_traj": 913.73,
+        "est_24_256_2gpu_hr": 3.046,
+        "peak_vram_mb": 14592.0
+      },
+      {
+        "N": 256,
+        "dtype": "float32",
+        "B": 2,
+        "n_steps": 20,
+        "elapsed_s": 3.5695,
+        "sec_per_step_batch": 0.178473,
+        "sec_per_step_per_traj": 0.089237,
+        "est_sec_per_25tau0_traj": 892.37,
+        "est_24_256_2gpu_hr": 2.975,
+        "peak_vram_mb": 26112.0
+      }
+    ],
+    "bonus_rfftn_vs_fftn": [
+      {
+        "N": 128,
+        "dtype": "float64",
+        "fftn_ifftn_ms": 0.565,
+        "rfftn_irfftn_ms": 0.323,
+        "speedup": 1.75
+      },
+      {
+        "N": 128,
+        "dtype": "float32",
+        "fftn_ifftn_ms": 0.283,
+        "rfftn_irfftn_ms": 0.138,
+        "speedup": 2.05
+      },
+      {
+        "N": 256,
+        "dtype": "float64",
+        "fftn_ifftn_ms": 4.278,
+        "rfftn_irfftn_ms": 2.272,
+        "speedup": 1.88
+      },
+      {
+        "N": 256,
+        "dtype": "float32",
+        "fftn_ifftn_ms": 2.252,
+        "rfftn_irfftn_ms": 1.214,
+        "speedup": 1.86
+      }
+    ],
+    "key_finding": "Batching B=1->8 alone gives only 1.10x (HBM-saturated on H100). Switching real-field DNS from full complex fftn/ifftn to rfftn/irfftn yields 1.75x-2.05x free speedup with zero precision loss (~2.0h fp64 / ~0.9-1.0h fp32 for 240x128^3 on 2xH100; ~3.1h fp64 / ~1.6h fp32 for 24x256^3)."
+  },
+  "2_b6_generic_fno_profile": {
+    "r1a_dt_les": 0.020618556701030927,
+    "r1a_n_les_steps": 970,
+    "eval_steps_first6": [
+      0,
+      24,
+      48,
+      73,
+      97,
+      121
+    ],
+    "K4_10_steps_synced_breakdown_s": {
+      "s1": 0.177,
+      "scale_ch": 0.135,
+      "generic_rhs_fwd": 0.595,
+      "s4": 0.053,
+      "backward": 3.392,
+      "opt_step": 0.014,
+      "total": 4.366
+    },
+    "K4_nosync_sec_per_step": 0.4338,
+    "K4_est_1200_steps_s": 520.5,
+    "K32_nosync_sec_per_step": 3.5472,
+    "K32_est_1200_steps_s": 4256.7,
+    "cpu_util_pct_during_K32": 99.9,
+    "root_cause": "B6GenericFnoSgs._generic_rhs runs torch.autograd.grad(create_graph=True, retain_graph=True) twice per RK2 step through _CompactDiagFNO 3D FFTs; backward() consumes 3.392s/4.366s (77.7%) at K=4 and scales linearly to 3.55s/step (70.9 min/1200 steps) at K=32 substeps. Switching grad_E and grad_S to exact closed-form analytic derivatives removes the double-backward graph entirely."
+  },
+  "3a_mhd64k_r1b_970step_drift_breakdown": [
+    {
+      "stepper_dtype": "float32",
+      "closure_dtype": "float32",
+      "elapsed_970_s": 28.141,
+      "cum_100_max_rel_total": 5.467e-06,
+      "cum_970_max_rel_total": 6.939e-06,
+      "cum_970_max_rel_by_stage": {
+        "s1": 3.253e-10,
+        "s2a": 5.686e-08,
+        "s3": 4.902e-07,
+        "s4": 6.505e-06
+      },
+      "root_cause_note": "93.7% of total ledger drift originates in S4 FP32 FFT/CN energy rounding (6.505e-6). Note P0 reported 4.684e-5 in float32 ledger accumulation."
+    },
+    {
+      "stepper_dtype": "float64",
+      "closure_dtype": "float32",
+      "elapsed_970_s": 27.646,
+      "cum_100_max_rel_total": 1.968e-09,
+      "cum_970_max_rel_total": 1.988e-09,
+      "cum_970_max_rel_by_stage": {
+        "s1": 1.872e-16,
+        "s2a": 6.366e-15,
+        "s3": 1.988e-09,
+        "s4": 6.291e-15
+      },
+      "note": "3,490x lower drift (1.988e-9, 503x below 1e-6) AND slightly faster wall-clock (27.646s vs 28.141s) on H100 L2!"
+    },
+    {
+      "stepper_dtype": "float64",
+      "closure_dtype": "float64",
+      "elapsed_970_s": 29.367,
+      "cum_100_max_rel_total": 3.932e-15,
+      "cum_970_max_rel_total": 4.868e-15,
+      "cum_970_max_rel_by_stage": {
+        "s1": 5.617e-16,
+        "s2a": 1.217e-14,
+        "s3": 1.367e-14,
+        "s4": 7.854e-15
+      },
+      "note": "Machine precision (<5e-15) across full 970-step rollout at only +4.4% wall-clock."
+    }
+  ],
+  "3b_mhd64k_zero_retrain_init_checks": {
+    "R1a_test_R1a_neg_2": [
+      {
+        "regime": "R1a",
+        "out_skips": [
+          0.5,
+          0.5,
+          0.25,
+          0.1,
+          0.15,
+          0.15
+        ],
+        "out_head_scale": 1.0,
+        "elapsed_s": 39.78,
+        "tr_nu_mean": 1.07545,
+        "tr_nu_max": 2.65208,
+        "tr_eta_mean": 1.09606,
+        "ratio_to_3nu": 71.7,
+        "j_les": 1.9091721191647233,
+        "E_log_Eu": 2.8778334717010696,
+        "E_log_EB": 3.5934571383876133,
+        "E_Hm": 1.5313092670638178,
+        "E_Hc": 0.009245597830140855,
+        "E_PDF_j": 1.5349170721000285,
+        "rel_l2_1_5": {
+          "t_range": [
+            1.0,
+            5.0
+          ],
+          "count": 8,
+          "rel_l2_u": 0.9647775314605055,
+          "rel_l2_b": 0.8594951722835643,
+          "rel_l2_mean": 0.9121363518720349
+        },
+        "tot_dEdiss": 63.9563,
+        "Q_mol": 7.6849,
+        "Q_filt": 0.015359
+      },
+      {
+        "regime": "R1a",
+        "out_skips": [
+          0.05,
+          0.05,
+          0.02,
+          0.01,
+          -3.8,
+          -3.8
+        ],
+        "out_head_scale": 1.0,
+        "elapsed_s": 39.19,
+        "tr_nu_mean": 0.03087,
+        "tr_nu_max": 0.0762,
+        "tr_eta_mean": 0.03171,
+        "ratio_to_3nu": 2.06,
+        "j_les": 1.0826508391282463,
+        "E_log_Eu": 1.350464542060726,
+        "E_log_EB": 1.8248610267967345,
+        "E_Hm": 1.2270023940953416,
+        "E_Hc": 0.01001170021511031,
+        "E_PDF_j": 0.9255519119326447,
+        "rel_l2_1_5": {
+          "t_range": [
+            1.0,
+            5.0
+          ],
+          "count": 8,
+          "rel_l2_u": 0.9654485464654874,
+          "rel_l2_b": 0.7413951137636736,
+          "rel_l2_mean": 0.8534218301145805
+        },
+        "tot_dEdiss": 27.1425,
+        "Q_mol": 35.0965,
+        "Q_filt": 0.00271
+      },
+      {
+        "regime": "R1a",
+        "out_skips": [
+          0.05,
+          0.05,
+          0.02,
+          0.01,
+          -3.8,
+          -3.8
+        ],
+        "out_head_scale": 0.2,
+        "elapsed_s": 38.98,
+        "tr_nu_mean": 0.03122,
+        "tr_nu_max": 0.07687,
+        "tr_eta_mean": 0.03139,
+        "ratio_to_3nu": 2.08,
+        "j_les": 1.046244270627323,
+        "E_log_Eu": 1.523872096592949,
+        "E_log_EB": 1.642213457472881,
+        "E_Hm": 1.1549480887593069,
+        "E_Hc": 0.008335229286175671,
+        "E_PDF_j": 0.8174872784473001,
+        "rel_l2_1_5": {
+          "t_range": [
+            1.0,
+            5.0
+          ],
+          "count": 8,
+          "rel_l2_u": 0.9495414921781987,
+          "rel_l2_b": 0.7115376423895918,
+          "rel_l2_mean": 0.8305395672838953
+        },
+        "tot_dEdiss": 29.9347,
+        "Q_mol": 38.3737,
+        "Q_filt": 0.001357
+      },
+      {
+        "regime": "R1a",
+        "out_skips": [
+          0.05,
+          0.05,
+          0.02,
+          0.01,
+          -4.5,
+          -4.5
+        ],
+        "out_head_scale": 0.2,
+        "elapsed_s": 38.96,
+        "tr_nu_mean": 0.01566,
+        "tr_nu_max": 0.03856,
+        "tr_eta_mean": 0.01575,
+        "ratio_to_3nu": 1.04,
+        "j_les": 0.9710874274952794,
+        "E_log_Eu": 1.3872997643327007,
+        "E_log_EB": 1.4926564864471359,
+        "E_Hm": 1.1174997520606498,
+        "E_Hc": 0.008432663442678786,
+        "E_PDF_j": 0.7602313775707584,
+        "rel_l2_1_5": {
+          "t_range": [
+            1.0,
+            5.0
+          ],
+          "count": 8,
+          "rel_l2_u": 0.9589656131102716,
+          "rel_l2_b": 0.7039064423672213,
+          "rel_l2_mean": 0.8314360277387465
+        },
+        "tot_dEdiss": 19.717,
+        "Q_mol": 47.073,
+        "Q_filt": 0.000615
+      }
+    ],
+    "R1b_test_R1b_neg_0": [
+      {
+        "regime": "R1b",
+        "out_skips": [
+          0.5,
+          0.5,
+          0.25,
+          0.1,
+          0.15,
+          0.15
+        ],
+        "out_head_scale": 1.0,
+        "elapsed_s": 23.4,
+        "tr_nu_mean": 0.94225,
+        "tr_nu_max": 2.53688,
+        "tr_eta_mean": 0.95878,
+        "ratio_to_3nu": 62.82,
+        "j_les": 1.190935159176515,
+        "E_log_Eu": 1.3229827134213157,
+        "E_log_EB": 2.2898892032286233,
+        "E_Hm": 1.2131790120560582,
+        "E_Hc": 0.01681895342755159,
+        "E_PDF_j": 1.0780148809800139,
+        "rel_l2_1_5": {
+          "t_range": [
+            1.0,
+            5.0
+          ],
+          "count": 8,
+          "rel_l2_u": 0.8871780039137108,
+          "rel_l2_b": 0.8924998616498011,
+          "rel_l2_mean": 0.889838932781756
+        },
+        "tot_dEdiss": 32.7102,
+        "Q_mol": 4.6414,
+        "Q_filt": 0.01591,
+        "max_ledger_rel_drift": 1.988143594924933e-09
+      },
+      {
+        "regime": "R1b",
+        "out_skips": [
+          0.05,
+          0.05,
+          0.02,
+          0.01,
+          -3.8,
+          -3.8
+        ],
+        "out_head_scale": 1.0,
+        "elapsed_s": 23.32,
+        "tr_nu_mean": 0.02705,
+        "tr_nu_max": 0.07282,
+        "tr_eta_mean": 0.02772,
+        "ratio_to_3nu": 1.8,
+        "j_les": 0.4319532185897111,
+        "E_log_Eu": 0.17114197595806083,
+        "E_log_EB": 0.7648389280402353,
+        "E_Hm": 0.7027572991208733,
+        "E_Hc": 0.017243610499620813,
+        "E_PDF_j": 0.437459939399396,
+        "rel_l2_1_5": {
+          "t_range": [
+            1.0,
+            5.0
+          ],
+          "count": 8,
+          "rel_l2_u": 0.7578133869353014,
+          "rel_l2_b": 0.600899093652348,
+          "rel_l2_mean": 0.6793562402938247
+        },
+        "tot_dEdiss": 13.2566,
+        "Q_mol": 19.8914,
+        "Q_filt": 0.002159,
+        "max_ledger_rel_drift": 1.3835425393765752e-10
+      },
+      {
+        "regime": "R1b",
+        "out_skips": [
+          0.05,
+          0.05,
+          0.02,
+          0.01,
+          -3.8,
+          -3.8
+        ],
+        "out_head_scale": 0.2,
+        "elapsed_s": 23.37,
+        "tr_nu_mean": 0.02735,
+        "tr_nu_max": 0.07365,
+        "tr_eta_mean": 0.02748,
+        "ratio_to_3nu": 1.82,
+        "j_les": 0.32915281413992964,
+        "E_log_Eu": 0.33681051827870345,
+        "E_log_EB": 0.5342298112151832,
+        "E_Hm": 0.46433357569062,
+        "E_Hc": 0.003295868859808459,
+        "E_PDF_j": 0.2546812036435709,
+        "rel_l2_1_5": {
+          "t_range": [
+            1.0,
+            5.0
+          ],
+          "count": 8,
+          "rel_l2_u": 0.538165033756411,
+          "rel_l2_b": 0.42953592564630055,
+          "rel_l2_mean": 0.48385047970135575
+        },
+        "tot_dEdiss": 15.2003,
+        "Q_mol": 22.1517,
+        "Q_filt": 0.001053,
+        "max_ledger_rel_drift": 7.287405787120576e-10
+      },
+      {
+        "regime": "R1b",
+        "out_skips": [
+          0.05,
+          0.05,
+          0.02,
+          0.01,
+          -4.5,
+          -4.5
+        ],
+        "out_head_scale": 0.2,
+        "elapsed_s": 23.26,
+        "tr_nu_mean": 0.01372,
+        "tr_nu_max": 0.03694,
+        "tr_eta_mean": 0.01378,
+        "ratio_to_3nu": 0.91,
+        "j_les": 0.230481011596725,
+        "E_log_Eu": 0.20049759829753108,
+        "E_log_EB": 0.36082021363098216,
+        "E_Hm": 0.36137505065913605,
+        "E_Hc": 0.00893832574901138,
+        "E_PDF_j": 0.17390680930957364,
+        "rel_l2_1_5": {
+          "t_range": [
+            1.0,
+            5.0
+          ],
+          "count": 8,
+          "rel_l2_u": 0.5313803745343906,
+          "rel_l2_b": 0.37581688192024326,
+          "rel_l2_mean": 0.4535986282273169
+        },
+        "tot_dEdiss": 9.8989,
+        "Q_mol": 27.0304,
+        "Q_filt": 0.000452,
+        "max_ledger_rel_drift": 3.346679576628747e-10
+      }
+    ]
+  },
+  "4_r1a_fsgs_calibration_probe": [
+    {
+      "nu": 0.0035,
+      "eta": 0.0035,
+      "eps_f": 0.25,
+      "dt": 0.004,
+      "elapsed_s": 84.01,
+      "max_cfl": 0.255,
+      "min_k_max_eta_min": 0.8805,
+      "mean_k_max_eta_min": 0.8871,
+      "mean_f_sgs": 0.0835,
+      "max_f_sgs": 0.0866,
+      "mean_f_back": 0.3775,
+      "mean_T_Hm_k2_5": 0.00446,
+      "mean_Pi_Hm_k5": -8.13203,
+      "mean_Re_box": 838.49,
+      "mean_Re_lambda_1d": 17.03,
+      "kp_shift": -1.415,
+      "passes_dns_res_gate": false
+    },
+    {
+      "nu": 0.0032,
+      "eta": 0.0032,
+      "eps_f": 0.25,
+      "dt": 0.004,
+      "elapsed_s": 83.44,
+      "max_cfl": 0.27,
+      "min_k_max_eta_min": 0.8235,
+      "mean_k_max_eta_min": 0.8304,
+      "mean_f_sgs": 0.0882,
+      "max_f_sgs": 0.0918,
+      "mean_f_back": 0.3762,
+      "mean_T_Hm_k2_5": 0.00366,
+      "mean_Pi_Hm_k5": -8.22336,
+      "mean_Re_box": 933.31,
+      "mean_Re_lambda_1d": 18.37,
+      "kp_shift": -1.404,
+      "passes_dns_res_gate": false
+    }
+  ],
+  "r1a_calibration_recommendation": "Do NOT drop R1a nu=eta to 3.5e-3/3.2e-3 at eps_f=0.25 (breaks k_max*eta_min >= 1.00: 0.881/0.824, while still only reaching f_sgs=8.35%-8.82% < 10%). Keep nu=eta=5.0e-3 (or >=3.9e-3-4.1e-3 at eps_f=0.20) to preserve strict k_max*eta_min >= 1.00 DNS resolution and honestly document f_sgs ~ 6-7% on 128^3 vs larger f_sgs on 256^3 OOD."
+}

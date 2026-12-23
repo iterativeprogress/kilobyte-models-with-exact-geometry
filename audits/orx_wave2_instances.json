@@ -1,0 +1,49 @@
+{
+  "org_id": "01a19e77-33f5-7a11-9ae9-984cff718ca5",
+  "budget_warn_usd": 150.0,
+  "budget_hard_cap_usd": 200.0,
+  "budget_emergency_cap_usd": 250.0,
+  "untouchable_preexisting_ids": [],
+  "owned_instances": [
+    {
+      "sandbox_id": "01a29fc0-6d44-7e7c-bed1-8920c718b10b",
+      "gpu": "H100_SXM",
+      "count": 4,
+      "provider": "vast",
+      "hourly_rate_usd": 7.04,
+      "created_utc": "2026-12-22T21:55:10Z",
+      "deleted_utc": "2026-12-22T22:31:28Z",
+      "status": "deleted",
+      "ssh_host": "ssh3.vast.ai",
+      "ssh_port": 17086,
+      "ssh_user": "root"
+    },
+    {
+      "sandbox_id": "01a29fdf-9631-7546-bc9e-5c013d2fcaab",
+      "gpu": "H200_NVL",
+      "count": 8,
+      "provider": "vast",
+      "hourly_rate_usd": 28.9434,
+      "created_utc": "2026-12-22T22:29:18Z",
+      "deleted_utc": "2026-12-23T00:15:46.048117Z",
+      "status": "deleted",
+      "ssh_host": "ssh6.vast.ai",
+      "ssh_port": 20526,
+      "ssh_user": "root"
+    },
+    {
+      "sandbox_id": "01a29fdf-efba-7397-bfc4-074d04e005fd",
+      "gpu": "H200_NVL",
+      "count": 8,
+      "provider": "vast",
+      "hourly_rate_usd": 34.0706,
+      "created_utc": "2026-12-22T22:29:41Z",
+      "deleted_utc": "2026-12-22T23:45:36.608811Z",
+      "status": "deleted",
+      "ssh_host": "ssh8.vast.ai",
+      "ssh_port": 17276,
+      "ssh_user": "root"
+    }
+  ],
+  "updated_utc": "2026-12-23T00:15:46.048117Z"
+}

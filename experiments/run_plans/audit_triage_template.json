@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0.0",
+  "campaign_id": "TEMPLATE_REPLACE_AT_IMPL_AND_GPU_READY",
+  "domain": "TEMPLATE_qec_or_plasma_mhd_or_spin_nqs",
+  "template_only": true,
+  "description": "Strict append-only triage tracker schema for Pilot Gate defects, Iterative Architecture/Hyperparameter Tuning rounds (including rejected runs for zero cherry-picking), and audit-exp-lead Round 1 / Round 2 findings & targeted H100 re-runs.",
+  "budget_policy": {
+    "hard_cap_usd": 50.0,
+    "warning_cap_usd": 35.0,
+    "orx_account_limit_usd": 150.0,
+    "audit_reserve_min_usd": 12.0,
+    "cumulative_rerun_cost_usd": 0.0,
+    "cumulative_campaign_cost_usd": 0.0
+  },
+  "sync_policy": {
+    "manifest_path": "experiments/raw/manifest.json",
+    "superseded_archive_dir": "experiments/raw/superseded_r1",
+    "sync_tool": "orx-sync",
+    "require_sha256_match_before_r2": true,
+    "require_versioned_rerun_paths": true,
+    "allow_h100_teardown_only_after_r2_pass": true
+  },
+  "allowed_enums": {
+    "source": [
+      "pilot_gate",
+      "main_runtime",
+      "ablation_ood",
+      "iterative_tuning",
+      "audit_r1",
+      "audit_r2"
+    ],
+    "severity": [
+      "CRITICAL",
+      "MAJOR",
+      "MINOR",
+      "INFO"
+    ],
+    "category": [
+      "numerical_instability",
+      "deep_loop_drift",
+      "kernel_parity",
+      "throughput_sawtooth",
+      "baseline_fairness",
+      "architecture_iteration",
+      "reproducibility_metadata",
+      "statistical_reporting",
+      "elf_rodata_audit",
+      "other"
+    ],
+    "verification_status": [
+      "TEMPLATE",
+      "OPEN",
+      "IN_PROGRESS",
+      "FIXED_LOCAL",
+      "RERUN_COMPLETE",
+      "SYNCED",
+      "VERIFIED_PASS",
+      "FAILED_REVERTED",
+      "ACCEPTED_WONTFIX"
+    ]
+  },
+  "iteration_history_policy": {
+    "append_only": true,
+    "log_failed_and_dominated_runs": true,
+    "never_select_architecture_on_test_split": true
+  },
+  "summary": {
+    "total_entries": 4,
+    "open_critical": 0,
+    "open_major": 0,
+    "open_minor": 0,
+    "verified_pass": 0,
+    "failed_or_reverted": 0,
+    "total_rerun_cost_usd": 0.0
+  },
+  "entries": [
+    {
+      "issue_id": "TEMPLATE-PILOT-001",
+      "source": "pilot_gate",
+      "severity": "CRITICAL",
+      "category": "kernel_parity",
+      "symptom_and_evidence": "Example Pilot Gate parity failure: fused sm_90 CUDA output deviated from fp32 PyTorch reference (max_abs_err >= 1e-5) due to TF32 / fast-math mismatch.",
+      "root_cause": "TEMPLATE_PLACEHOLDER: e.g., cuBLAS/matmul allow_tf32 enabled during parity check or approximate reciprocal in Cayley denominator.",
+      "fix_commit_or_files": [
+        "src/kernels/TEMPLATE_cayley_sm90.cu",
+        "scripts/TEMPLATE_verify_parity.py"
+      ],
+      "regression_test": {
+        "command": "python3 scripts/TEMPLATE_verify_parity.py --batch-sizes 1,7,16,17,64,257,1024 --strict-fp32",
+        "status": "TEMPLATE"
+      },
+      "rerun_scope": "Targeted pilot parity gate re-run before launching any multi-seed main runs.",
+      "rerun_commands": [
+        "python3 scripts/TEMPLATE_verify_parity.py --strict-fp32 --out experiments/raw/pilot_parity_r2.json"
+      ],
+      "rerun_output_paths": [
+        "experiments/raw/pilot_parity_r2.json"
+      ],
+      "rerun_cost_usd": 0.0,
+      "wall_clock_seconds": 0.0,
+      "metrics_before": {
+        "max_abs_err": null,
+        "max_rel_err": null
+      },
+      "metrics_after": {
+        "max_abs_err": null,
+        "max_rel_err": null
+      },
+      "sha256_before": {
+        "experiments/raw/pilot_parity_r1.json": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "sha256_after": {
+        "experiments/raw/pilot_parity_r2.json": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "orx_synced": false,
+      "verification_status": "TEMPLATE",
+      "verified_by": null,
+      "created_utc": "2026-12-22T00:00:00Z",
+      "updated_utc": "2026-12-22T00:00:00Z",
+      "cherry_pick_guard": {
+        "keep_in_full_log": true,
+        "promoted_to_main": false,
+        "rationale": "Template example only; replace with live record when triggered."
+      }
+    },
+    {
+      "issue_id": "TEMPLATE-ITER-001",
+      "source": "iterative_tuning",
+      "severity": "INFO",
+      "category": "architecture_iteration",
+      "symptom_and_evidence": "Example structured iteration round logged transparently on validation split (record wins, ties, AND regressions).",
+      "root_cause": "TEMPLATE_PLACEHOLDER: e.g., Metriplectic Clifford v2 trailed tuned SOTA baseline on validation metric; single-axis probe adding equilibrium residual penalty + multi-horizon loss.",
+      "fix_commit_or_files": [
+        "src/models/TEMPLATE_metriplectic_v2.py",
+        "scripts/TEMPLATE_train.py"
+      ],
+      "regression_test": {
+        "command": "python3 -m pytest tests/TEMPLATE_test_conservation.py -q",
+        "status": "TEMPLATE"
+      },
+      "rerun_scope": "1-2 screening seeds on validation split ONLY prior to >=5-seed confirmation promotion.",
+      "rerun_commands": [
+        "python3 scripts/TEMPLATE_train.py --config configs/TEMPLATE_iter001.yaml --seeds 42,137 --out experiments/raw/iter_001_screen/"
+      ],
+      "rerun_output_paths": [
+        "experiments/raw/iter_001_screen/metrics.json"
+      ],
+      "rerun_cost_usd": 0.0,
+      "wall_clock_seconds": 0.0,
+      "metrics_before": {
+        "val_primary_metric": null,
+        "norm_drift_max": null,
+        "eq_residual_k32": null
+      },
+      "metrics_after": {
+        "val_primary_metric": null,
+        "norm_drift_max": null,
+        "eq_residual_k32": null
+      },
+      "sha256_before": {
+        "experiments/raw/iter_000_baseline/metrics.json": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "sha256_after": {
+        "experiments/raw/iter_001_screen/metrics.json": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "orx_synced": false,
+      "verification_status": "TEMPLATE",
+      "verified_by": null,
+      "created_utc": "2026-12-22T00:00:00Z",
+      "updated_utc": "2026-12-22T00:00:00Z",
+      "cherry_pick_guard": {
+        "keep_in_full_log": true,
+        "promoted_to_main": false,
+        "rationale": "Template example only; log ALL attempted iterations including dominated/rejected ones."
+      }
+    },
+    {
+      "issue_id": "TEMPLATE-AUDR1-001",
+      "source": "audit_r1",
+      "severity": "MAJOR",
+      "category": "deep_loop_drift",
+      "symptom_and_evidence": "Example audit-exp-lead Round 1 finding: readout error degrades when extrapolating loop horizon K=3 -> 32+.",
+      "root_cause": "TEMPLATE_PLACEHOLDER: e.g., final-step-only supervision without equilibrium residual penalty or adaptive damping schedule.",
+      "fix_commit_or_files": [
+        "src/models/TEMPLATE_loss.py",
+        "src/models/TEMPLATE_metriplectic_v2.py"
+      ],
+      "regression_test": {
+        "command": "python3 scripts/TEMPLATE_eval_horizons.py --horizons 3,8,16,32,64 --assert-bounded",
+        "status": "TEMPLATE"
+      },
+      "rerun_scope": "Shared training objective changed -> re-run ALL dependent main arms (>=5 seeds) to versioned _r2 directory; retain _r1 in superseded_r1/.",
+      "rerun_commands": [
+        "python3 scripts/TEMPLATE_train_multiseed.py --seeds 42,137,256,512,1024 --out experiments/raw/main_r2/"
+      ],
+      "rerun_output_paths": [
+        "experiments/raw/main_r2/manifest.json",
+        "experiments/raw/main_r2/horizon_sweep.json"
+      ],
+      "rerun_cost_usd": 0.0,
+      "wall_clock_seconds": 0.0,
+      "metrics_before": {
+        "readout_error_k3": null,
+        "readout_error_k32": null,
+        "lyapunov_monotone_frac": null
+      },
+      "metrics_after": {
+        "readout_error_k3": null,
+        "readout_error_k32": null,
+        "lyapunov_monotone_frac": null
+      },
+      "sha256_before": {
+        "experiments/raw/superseded_r1/main_r1/manifest.json": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "sha256_after": {
+        "experiments/raw/main_r2/manifest.json": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "orx_synced": false,
+      "verification_status": "TEMPLATE",
+      "verified_by": null,
+      "created_utc": "2026-12-22T00:00:00Z",
+      "updated_utc": "2026-12-22T00:00:00Z",
+      "cherry_pick_guard": {
+        "keep_in_full_log": true,
+        "promoted_to_main": false,
+        "rationale": "Template example only; replace with live audit R1 finding."
+      }
+    },
+    {
+      "issue_id": "TEMPLATE-AUDR2-001",
+      "source": "audit_r2",
+      "severity": "MINOR",
+      "category": "reproducibility_metadata",
+      "symptom_and_evidence": "Example audit-exp-lead Round 2 finding: missing hardware clock/NVML trace checksum in refreshed manifest after R1 re-run.",
+      "root_cause": "TEMPLATE_PLACEHOLDER: e.g., manifest regeneration script omitted newly versioned nvml_10ms_diag_r2.csv entry.",
+      "fix_commit_or_files": [
+        "experiments/run_plans/manifest_schema.py"
+      ],
+      "regression_test": {
+        "command": "python3 experiments/run_plans/manifest_schema.py --validate experiments/raw/main_r2/manifest.json",
+        "status": "TEMPLATE"
+      },
+      "rerun_scope": "Metadata-only manifest rebuild + orx-sync checksum check (zero GPU spend).",
+      "rerun_commands": [
+        "python3 experiments/run_plans/manifest_schema.py --validate experiments/raw/main_r2/manifest.json"
+      ],
+      "rerun_output_paths": [
+        "experiments/raw/main_r2/manifest.r2.json"
+      ],
+      "rerun_cost_usd": 0.0,
+      "wall_clock_seconds": 0.0,
+      "metrics_before": {
+        "manifest_missing_entries": null
+      },
+      "metrics_after": {
+        "manifest_missing_entries": 0
+      },
+      "sha256_before": {
+        "experiments/raw/main_r2/manifest.json": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "sha256_after": {
+        "experiments/raw/main_r2/manifest.r2.json": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "orx_synced": false,
+      "verification_status": "TEMPLATE",
+      "verified_by": null,
+      "created_utc": "2026-12-22T00:00:00Z",
+      "updated_utc": "2026-12-22T00:00:00Z",
+      "cherry_pick_guard": {
+        "keep_in_full_log": true,
+        "promoted_to_main": false,
+        "rationale": "Template example only; replace with live audit R2 finding."
+      }
+    }
+  ],
+  "signoff_gate": {
+    "pilot_gate_passed": false,
+    "audit_r1_closed": false,
+    "audit_r2_passed": false,
+    "all_sha256_synced": false,
+    "orx_teardown_authorized": false,
+    "signed_off_by": null,
+    "signed_off_utc": null
+  }
+}

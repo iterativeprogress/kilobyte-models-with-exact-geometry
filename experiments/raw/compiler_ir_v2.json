@@ -1,0 +1,86 @@
+{
+  "distilled_512b_bytes": 512,
+  "schema_version": 2,
+  "stage1": {
+    "per_block": {
+      "W_0_off_irrep": 0.0,
+      "W_1_off_irrep": 0.0,
+      "W_2_off_irrep": 0.0,
+      "W_3_off_irrep": 0.0,
+      "Wloc_0_asym": 0.0,
+      "Wloc_1_asym": 0.0,
+      "Wloc_2_asym": 0.0,
+      "Wloc_3_asym": 0.0
+    },
+    "pin3_block_pure": true,
+    "r_G_max": 0.0,
+    "stage": 1
+  },
+  "stage2": {
+    "bc_max_output_diff": 0.0,
+    "bits_after": 13812.447671066158,
+    "bits_before": 14912.855126757979,
+    "mdl_compression_ratio": 1.0796678099274841,
+    "per_grade": {
+      "grade_0": {
+        "bits_after": 4224.230554857824,
+        "bits_before": 4536.5051394034435,
+        "tc_after": 22.863594121445928,
+        "tc_before": 26.532593189957456
+      },
+      "grade_1": {
+        "bits_after": 4111.335342402225,
+        "bits_before": 4507.9202204342755,
+        "tc_after": 17.40680665834188,
+        "tc_before": 21.703068597316523
+      },
+      "grade_2": {
+        "bits_after": 4184.314460317832,
+        "bits_before": 4470.907876067385,
+        "tc_after": 19.111735426490156,
+        "tc_before": 24.70503005167927
+      },
+      "grade_3": {
+        "bits_after": 1292.5673134882773,
+        "bits_before": 1397.5218908528777,
+        "tc_after": 13.687921455810768,
+        "tc_before": 15.32139454608503
+      }
+    },
+    "shaw_cliff_summary": {
+      "mdl_compression_rot_to_pa": 4.17247189381344,
+      "sv_recovery_err": 2.220446049250313e-15,
+      "tc_drop_bits": 10.966119359066907
+    },
+    "shepperd_quat": [
+      0.1892135297149472,
+      -0.020740819660724042,
+      -0.014159958284477097,
+      0.9816147687122448
+    ],
+    "stage": 2,
+    "tc_bits_after": 73.07005766208873,
+    "tc_bits_before": 88.26208638503829
+  },
+  "stage3": {
+    "active_symbolic_terms": 7,
+    "coef_E": [
+      0.12326778174816501,
+      0.0,
+      0.0,
+      0.022250250096433218
+    ],
+    "coef_Psi": [
+      -0.332535942681669,
+      -0.018414566608697044,
+      -0.04521079566822646,
+      0.0,
+      0.0
+    ],
+    "eta_base": 0.008612269535660744,
+    "nu_base": 0.015479572117328644
+  },
+  "tier_id": "MHD-64K",
+  "total_weight_bytes": 64792,
+  "total_weight_floats": 16198
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-22T10:11:03Z",
+  "org_id": "01a19e77-33f5-7a11-9ae9-984cff718ca5",
+  "mode": "live",
+  "overall_status": "PASS",
+  "manifest_path": "/Users/gavin/Desktop/deducing/audits/orx_active_instances.json",
+  "local_dir": "/Users/gavin/Desktop/deducing/experiments/raw",
+  "checksum_file": "/Users/gavin/Desktop/deducing/experiments/raw/SYNC_SHA256SUMS.txt",
+  "receipt_md_path": "/Users/gavin/Desktop/deducing/audits/ORX_P0_COMPUTE_RECEIPT.md",
+  "receipt_json_path": "/Users/gavin/Desktop/deducing/audits/orx_p0_receipt.json",
+  "checksum_skipped_emergency": false,
+  "artifact_verification": {
+    "status": "verified",
+    "checksum_skipped_emergency": false,
+    "allow_empty_artifacts": false,
+    "hash_tool": "shasum",
+    "command": "shasum -a 256 -c",
+    "verified_file_count": 22,
+    "checked_utc": "2026-12-22T10:10:57Z"
+  },
+  "untouchable_guard": {
+    "untouchable_preexisting_ids": [],
+    "overlap_detected": false,
+    "untouchable_ids_targeted_for_delete": [],
+    "post_teardown_presence": {}
+  },
+  "budget": {
+    "policy_hard_cap_usd": 50.0,
+    "manifest_warn_usd": 35.0,
+    "manifest_hard_cap_usd": 48.0,
+    "credit_pool_usd": 150.0,
+    "total_elapsed_seconds": 12443.0,
+    "total_elapsed_hours": 3.456389,
+    "total_cost_usd": 11.260224,
+    "budget_compliant": true,
+    "within_manifest_cap": true,
+    "margin_under_50_usd": 38.739776
+  },
+  "instances": [
+    {
+      "sandbox_id": "01a29c7d-c5ea-7b57-aa34-45803364c98d",
+      "gpu": "H100_SXM",
+      "count": 2,
+      "provider": "vast",
+      "hourly_rate_usd": 3.2578,
+      "created_utc": "2026-12-22T06:43:35Z",
+      "deleted_utc": "2026-12-22T10:10:58Z",
+      "cost_end_utc": "2026-12-22T10:10:58Z",
+      "elapsed_seconds": 12443.0,
+      "elapsed_hours": 3.456389,
+      "cost_usd": 11.260224,
+      "final_status": "deleted",
+      "delete_attempted": true,
+      "delete_exit_code": 0,
+      "delete_output": "\u2713 Termination requested for instance 01a29c7d-c5ea-7b57-aa34-45803364c98d.",
+      "active_in_final_list": false
+    }
+  ],
+  "teardown_verification": {
+    "performed": true,
+    "targeted_for_delete": [
+      "01a29c7d-c5ea-7b57-aa34-45803364c98d"
+    ],
+    "polls_used": 2,
+    "max_polls": 6,
+    "poll_interval_seconds": 5.0,
+    "list_command": "orx instance list 01a19e77-33f5-7a11-9ae9-984cff718ca5",
+    "list_exit_code": 0,
+    "list_checked_utc": "2026-12-22T10:11:03Z",
+    "remaining_owned_ids": [],
+    "verified_zero_owned_active": true,
+    "raw_list_output": "No instances in org 01a19e77-33f5-7a11-9ae9-984cff718ca5.\n"
+  },
+  "errors": []
+}

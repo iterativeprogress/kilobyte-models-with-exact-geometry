@@ -1,0 +1,79 @@
+{
+  "gpus": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "jobs": [
+    {
+      "duration_sec": 3073.5056495160097,
+      "gpu": "6",
+      "label": "dns:gpu6:rank6/8",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"regimes\": [\"R1a\", \"R1b\", \"R2\", \"R3\", \"R4\", \"OOD-1\", \"OOD-2\", \"OOD-3\"], \"device\": \"cuda\", \"shard_rank\": 6, \"shard_world\": 8, \"trajs\": 34}\n"
+    },
+    {
+      "duration_sec": 3078.9141405870905,
+      "gpu": "4",
+      "label": "dns:gpu4:rank4/8",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"regimes\": [\"R1a\", \"R1b\", \"R2\", \"R3\", \"R4\", \"OOD-1\", \"OOD-2\", \"OOD-3\"], \"device\": \"cuda\", \"shard_rank\": 4, \"shard_world\": 8, \"trajs\": 34}\n"
+    },
+    {
+      "duration_sec": 3079.8630330000306,
+      "gpu": "7",
+      "label": "dns:gpu7:rank7/8",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"regimes\": [\"R1a\", \"R1b\", \"R2\", \"R3\", \"R4\", \"OOD-1\", \"OOD-2\", \"OOD-3\"], \"device\": \"cuda\", \"shard_rank\": 7, \"shard_world\": 8, \"trajs\": 34}\n"
+    },
+    {
+      "duration_sec": 3081.8301759910537,
+      "gpu": "5",
+      "label": "dns:gpu5:rank5/8",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"regimes\": [\"R1a\", \"R1b\", \"R2\", \"R3\", \"R4\", \"OOD-1\", \"OOD-2\", \"OOD-3\"], \"device\": \"cuda\", \"shard_rank\": 5, \"shard_world\": 8, \"trajs\": 34}\n"
+    },
+    {
+      "duration_sec": 3312.1579422670184,
+      "gpu": "2",
+      "label": "dns:gpu2:rank2/8",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"regimes\": [\"R1a\", \"R1b\", \"R2\", \"R3\", \"R4\", \"OOD-1\", \"OOD-2\", \"OOD-3\"], \"device\": \"cuda\", \"shard_rank\": 2, \"shard_world\": 8, \"trajs\": 35}\n"
+    },
+    {
+      "duration_sec": 3322.2446938650683,
+      "gpu": "3",
+      "label": "dns:gpu3:rank3/8",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"regimes\": [\"R1a\", \"R1b\", \"R2\", \"R3\", \"R4\", \"OOD-1\", \"OOD-2\", \"OOD-3\"], \"device\": \"cuda\", \"shard_rank\": 3, \"shard_world\": 8, \"trajs\": 35}\n"
+    },
+    {
+      "duration_sec": 3495.6096728330012,
+      "gpu": "0",
+      "label": "dns:gpu0:rank0/8",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"regimes\": [\"R1a\", \"R1b\", \"R2\", \"R3\", \"R4\", \"OOD-1\", \"OOD-2\", \"OOD-3\"], \"device\": \"cuda\", \"shard_rank\": 0, \"shard_world\": 8, \"trajs\": 35}\n"
+    },
+    {
+      "duration_sec": 3512.125925605069,
+      "gpu": "1",
+      "label": "dns:gpu1:rank1/8",
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"regimes\": [\"R1a\", \"R1b\", \"R2\", \"R3\", \"R4\", \"OOD-1\", \"OOD-2\", \"OOD-3\"], \"device\": \"cuda\", \"shard_rank\": 1, \"shard_world\": 8, \"trajs\": 35}\n"
+    }
+  ],
+  "mode": "dns"
+}

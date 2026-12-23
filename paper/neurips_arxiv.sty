@@ -1,0 +1,303 @@
+% neurips_arxiv.sty -- Pure black-and-white NeurIPS 2017 (arXiv:1706.03762) style
+% Compatible with XeTeX/Tectonic and pdfLaTeX. Zero color, zero Type 3 fonts.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{neurips_arxiv}[2026/12/22 NeurIPS 2017 Monochrome arXiv Preprint Style]
+
+% --- Engine & Font Setup (10pt Times Roman + matching NewTX math) ---
+\RequirePackage{iftex}
+\RequirePackage[T1]{fontenc}
+\ifPDFTeX
+  \RequirePackage[utf8]{inputenc}
+\fi
+\RequirePackage{amsmath}
+\RequirePackage{amsthm}
+\RequirePackage{mathtools}
+\RequirePackage[type1]{newtxtext}
+\RequirePackage[scaled=0.90]{helvet}
+\RequirePackage[scaled=0.96]{newtxtt}
+\RequirePackage{newtxmath}
+\RequirePackage{bm}
+\ifPDFTeX
+  \RequirePackage[protrusion=true,expansion=true]{microtype}
+\else
+  \RequirePackage[protrusion=true,expansion=false]{microtype}
+\fi
+
+% --- Page Geometry (US Letter: 8.5 x 11 in, text block 5.5 x 9.0 in; 1.5in L/R, 1.0in T/B) ---
+\RequirePackage[
+  letterpaper,
+  textwidth=5.5in,
+  textheight=9.0in,
+  centering,
+  headheight=12pt,
+  headsep=25pt,
+  footskip=30pt
+]{geometry}
+
+% --- Exact NeurIPS 2017 Type Scale (10pt body on 11pt leading) ---
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize\@xpt\@xipt
+  \abovedisplayskip 7\p@ \@plus2\p@ \@minus5\p@
+  \abovedisplayshortskip \z@ \@plus3\p@
+  \belowdisplayshortskip 4\p@ \@plus3\p@ \@minus3\p@
+  \belowdisplayskip \abovedisplayskip
+  \let\@listi\@listI
+}
+\normalsize
+\renewcommand{\small}{%
+  \@setfontsize\small\@ixpt\@xpt
+  \abovedisplayskip 6\p@ \@plus2\p@ \@minus4\p@
+  \abovedisplayshortskip \z@ \@plus2\p@
+  \belowdisplayshortskip 3\p@ \@plus2\p@ \@minus2\p@
+  \belowdisplayskip \abovedisplayskip
+}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize\@ixpt\@xpt}
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize\@viipt\@viiipt}
+\renewcommand{\tiny}{\@setfontsize\tiny\@vipt\@viipt}
+\renewcommand{\large}{\@setfontsize\large\@xiipt{14}}
+\renewcommand{\Large}{\@setfontsize\Large\@xivpt{18}}
+\renewcommand{\LARGE}{\@setfontsize\LARGE\@xviipt{20}}
+\renewcommand{\huge}{\@setfontsize\huge\@xxpt{23}}
+\renewcommand{\Huge}{\@setfontsize\Huge\@xxvpt{28}}
+
+% --- Paragraph, Float & Penalty Settings ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 4pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{16pt plus 2pt minus 4pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.5em
+
+% --- Core Tables, Graphics, Lists, Citations & Algorithms (Monochrome) ---
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage{tabularx}
+\RequirePackage{placeins}
+\RequirePackage{graphicx}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage{float}
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\RequirePackage{algpseudocode}
+\RequirePackage{url}
+\def\UrlBreaks{\do\/\do-\do.\do\_}
+\RequirePackage{listings}
+
+% --- Pure Black & White Code Listings (no shaded background, no color) ---
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  framerule=0.4pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+% --- Caption Styling (Vaswani et al. / NeurIPS 2017: "Figure 1:" / "Table 1:") ---
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=colon,
+  skip=6pt
+}
+\captionsetup[table]{position=above,skip=6pt}
+\captionsetup[figure]{position=below,skip=6pt}
+\captionsetup[sub]{
+  font=footnotesize,
+  labelfont=bf
+}
+
+% --- List Spacing (balanced with parskip=5.5pt) ---
+\setlist{topsep=1.5pt,itemsep=1.5pt,parsep=1.5pt,partopsep=0pt,leftmargin=1.8em}
+
+% --- NeurIPS 2017 Section Headings (pure black, zero rules, no mid-word hyphens) ---
+\titleformat{\section}
+  {\large\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{10pt plus 3pt minus 2pt}{2pt plus 1pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\thesubsection}{0.85em}{}
+\titlespacing*{\subsection}{0pt}{7.5pt plus 2pt minus 1.5pt}{1.5pt plus 0.5pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\thesubsubsection}{0.75em}{}
+\titlespacing*{\subsubsection}{0pt}{6pt plus 2pt minus 1pt}{1pt plus 0.5pt}
+
+\titleformat{\paragraph}[runin]
+  {\normalsize\bfseries}
+  {}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{5pt plus 1.5pt minus 1pt}{1em}
+
+% --- Page Style: No Running Headers, Pure Centered Page Number ---
+\pagestyle{plain}
+
+% --- Optional Metadata Commands (NeurIPS 2017 Compatible) ---
+\newcommand{\shorttitle}[1]{}
+\newcommand{\preprintlabel}[1]{}
+\def\@preprintnote{}
+\newcommand*{\preprintnote}[1]{\def\@preprintnote{#1}}
+\def\@affiliation{}
+\newcommand*{\affiliation}[1]{\def\@affiliation{#1}}
+\def\@correspondence{}
+\newcommand*{\correspondence}[1]{\def\@correspondence{#1}}
+% Suppress \date unless explicitly set non-empty
+\def\@date{}
+
+% NeurIPS-style multi-author separators
+\def\And{%
+  \end{tabular}\hskip 1.8em plus 0.5fil\linebreak[0]\hskip 0pt plus 0.5fil%
+  \begin{tabular}[t]{c}\normalsize\bfseries\ignorespaces%
+}
+\def\AND{%
+  \end{tabular}\hfil\linebreak[4]\hfil%
+  \begin{tabular}[t]{c}\normalsize\bfseries\rule{\z@}{16\p@}\ignorespaces%
+}
+
+% --- Optional Unobtrusive Page-1 Preprint Footnote ---
+\newcommand{\@emitpreprintnote}{%
+  \if\relax\detokenize\expandafter{\@preprintnote}\relax\else
+    \begingroup
+      \renewcommand{\@makefntext}[1]{%
+        \noindent\parbox{\textwidth}{\footnotesize ##1}%
+      }%
+      \let\@thefnmark\@empty
+      \@footnotetext{\@preprintnote}%
+    \endgroup
+  \fi
+}
+
+% --- Signature Attention Is All You Need (nips_2017.sty) Title Banner ---
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begingroup
+    \setlength{\parindent}{0pt}%
+    \setlength{\parskip}{0pt}%
+    \vspace*{0pt}%
+    \hrule height 4\p@
+    \vskip 0.25in
+    \begin{center}%
+      \setlength{\parskip}{0pt}%
+      {\fontsize{17}{20}\selectfont\bfseries\boldmath\@title\par}%
+    \end{center}%
+    \vskip 0.25in
+    \hrule height 1\p@
+    \vskip 0.20in
+    \begin{center}%
+      \setlength{\parskip}{0pt}%
+      \begin{tabular}[t]{c}%
+        \normalsize\bfseries\@author
+      \end{tabular}\par
+      \if\relax\detokenize\expandafter{\@affiliation}\relax\else
+        \vskip 4pt
+        {\normalsize\@affiliation\par}%
+      \fi
+      \if\relax\detokenize\expandafter{\@correspondence}\relax\else
+        \vskip 3pt
+        {\small\@correspondence\par}%
+      \fi
+      \if\relax\detokenize\expandafter{\@date}\relax\else
+        \vskip 3pt
+        {\small\@date\par}%
+      \fi
+    \end{center}%
+    \vskip 0.22in
+  \endgroup
+  \@emitpreprintnote
+}
+
+% --- Exact NeurIPS 2017 Abstract (Centered 12pt Bold Heading, 0.5in Margins) ---
+\renewenvironment{abstract}{%
+  \begingroup
+  \begin{center}%
+    \setlength{\parskip}{0pt}%
+    {\large\bfseries Abstract}%
+  \end{center}%
+  \vskip -0.35\baselineskip
+  \list{}{%
+    \setlength{\leftmargin}{0.5in}%
+    \setlength{\rightmargin}{0.5in}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\parsep}{5.5pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+  }%
+  \item\relax
+  \normalsize
+}{%
+  \endlist
+  \endgroup
+  \vskip 0.08in
+}
+
+% --- Pure Monochrome Hyperref & Cleveref (zero colored links, zero boxes) ---
+\RequirePackage[
+  hidelinks,
+  bookmarksnumbered=true,
+  pdfstartview=FitH
+]{hyperref}
+\RequirePackage[nameinlink,capitalise,noabbrev]{cleveref}
+\crefname{algorithm}{Algorithm}{Algorithms}
+\Crefname{algorithm}{Algorithm}{Algorithms}
+
+% --- Theorem Environments ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- Mathematical Macros (preserved from arxiv_style.sty) ---
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Pin}{\mathrm{Pin}}
+\newcommand{\Heff}{H_{\mathrm{eff}}}
+\newcommand{\dt}{\Delta t}
+\newcommand{\hgrid}{h_{\mathrm{grid}}}
+\newcommand{\dcut}{\Delta_{\mathrm{cut}}}
+\newcommand{\esgs}{e_{\mathrm{sgs}}}
+\newcommand{\Etot}{E_{\mathrm{tot}}}
+\newcommand{\Qmol}{Q_{\mathrm{mol}}}
+\newcommand{\Qfilt}{Q_{\mathrm{filt}}}
+\newcommand{\JLES}{J_{\mathrm{LES}}}
+\newcommand{\Pmt}{\mathrm{Pm}_t}
+\newcommand{\Pm}{\mathrm{Pm}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+\newcommand{\Norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\Abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\Ip}[2]{\left\langle #1, #2 \right\rangle}
+
+\endinput

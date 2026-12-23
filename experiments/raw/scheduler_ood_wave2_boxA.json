@@ -1,0 +1,143 @@
+{
+  "b0_sanity_status": "PASS",
+  "failed_count": 0,
+  "gpus": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "include_extra_pareto": false,
+  "jobs": [
+    {
+      "duration_sec": 3024.120643840055,
+      "gpu": "1",
+      "label": "ood:MHD-128K:0",
+      "model": "MHD-128K",
+      "returncode": 0,
+      "seed": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_MHD-128K\", \"seed\": 0, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 3780.101947329007,
+      "gpu": "0",
+      "label": "ood:MHD-256K:0",
+      "model": "MHD-256K",
+      "returncode": 0,
+      "seed": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_MHD-256K\", \"seed\": 0, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 1947.51424566505,
+      "gpu": "7",
+      "label": "ood:MHD-32K:0",
+      "model": "MHD-32K",
+      "returncode": 0,
+      "seed": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_MHD-32K\", \"seed\": 0, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 1165.8451201569987,
+      "gpu": "7",
+      "label": "ood:MHD-4K:0",
+      "model": "MHD-4K",
+      "returncode": 0,
+      "seed": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_MHD-4K\", \"seed\": 0, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 832.4166785590351,
+      "gpu": "6",
+      "label": "ood:MHD-512B:0",
+      "model": "MHD-512B",
+      "returncode": 0,
+      "seed": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_MHD-512B\", \"seed\": 0, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 3133.3873817780986,
+      "gpu": "2",
+      "label": "ood:MHD-64K:0",
+      "model": "MHD-64K",
+      "returncode": 0,
+      "seed": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_MHD-64K\", \"seed\": 0, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 2394.9684754400514,
+      "gpu": "3",
+      "label": "ood:MHD-64K:1",
+      "model": "MHD-64K",
+      "returncode": 0,
+      "seed": 1,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_MHD-64K\", \"seed\": 1, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 2403.888557448052,
+      "gpu": "4",
+      "label": "ood:MHD-64K:2",
+      "model": "MHD-64K",
+      "returncode": 0,
+      "seed": 2,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_MHD-64K\", \"seed\": 2, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 2373.7621342679486,
+      "gpu": "5",
+      "label": "ood:MHD-64K:3",
+      "model": "MHD-64K",
+      "returncode": 0,
+      "seed": 3,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_MHD-64K\", \"seed\": 3, \"diverged\": false}\n"
+    },
+    {
+      "duration_sec": 2361.0223790949676,
+      "gpu": "6",
+      "label": "ood:MHD-64K:4",
+      "model": "MHD-64K",
+      "returncode": 0,
+      "seed": 4,
+      "stderr_tail": "",
+      "stdout_tail": "{\"status\": \"ok\", \"exp_id\": \"ood_MHD-64K\", \"seed\": 4, \"diverged\": false}\n"
+    }
+  ],
+  "manifest_verification": {
+    "checked": 61,
+    "corrupted": [],
+    "manifest_path": "/root/frontier_exp/raw/manifest.json",
+    "manifest_sha256": "d3a36a9802ec9e4b64531657a3a5ca97fb481bb40a18e5bfbf62ef16f3e1747c",
+    "missing": [],
+    "ok": true,
+    "orphaned": [],
+    "valid": 61,
+    "verified_utc": "2026-12-23T00:11:39.311835Z"
+  },
+  "node_shard": "boxA",
+  "resume": true,
+  "schema_version": 1,
+  "status": "PASS",
+  "tier": "MHD-64K",
+  "total_jobs": 10,
+  "total_wall_sec": 4107.468569668941,
+  "xray_standalone": {
+    "diverged_any": false,
+    "mean_j_les_all60": 0.2851347528086048,
+    "n_records": 60,
+    "sha256": "453dd7cdc43d13bda7b8249a84153103821225127b5815b29daa2d8cfeea9ef6",
+    "source": "ood_MHD-64K_seed0_embedded",
+    "status": "saved"
+  }
+}

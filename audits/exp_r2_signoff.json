@@ -1,0 +1,222 @@
+{
+  "schema_version": "r2_signoff_orx_audit/v1",
+  "timestamp_utc": "2026-12-22T16:38:36.031611Z",
+  "verdict": "SIGN-OFF GRANTED",
+  "verdict_detail": "PASS_WITH_HONEST_BOUNDARIES",
+  "pass": true,
+  "scientific_hypothesis_verdict": "FALSIFIED",
+  "falsified": true,
+  "failure_reasons_count": 16,
+  "gates": [
+    {
+      "name": "R1/R2 Required Audit Reports Loaded",
+      "measured": "4/4 (r1_code, r1_stats, ledger, r2_reaudit)",
+      "threshold": "4/4",
+      "status": "PASS"
+    },
+    {
+      "name": "Round 1 Findings Closure (CRITICAL/HIGH/MEDIUM/LOW)",
+      "measured": "6/6 RESOLVED (0 unresolved)",
+      "threshold": "0 unresolved",
+      "status": "PASS"
+    },
+    {
+      "name": "R1 vs Independent Blind R2 Numerical Reconciliation",
+      "measured": "238/238 metrics; max_abs_diff=1.910e-14",
+      "threshold": "0 > 1e-9",
+      "status": "PASS"
+    },
+    {
+      "name": "Immutable H200 Raw Checksums (SYNC_SHA256SUMS.txt)",
+      "measured": "139/147 exact (7 re-agg in LOCAL, 1 .manifest.lock removed, 0 immutable mismatches)",
+      "threshold": "0 immutable mismatches",
+      "status": "PASS"
+    },
+    {
+      "name": "Post-Teardown Local Manifest (LOCAL_POST_TEARDOWN_SHA256SUMS.txt)",
+      "measured": "13/13 exact SHA-256 matches",
+      "threshold": "13/13 matched",
+      "status": "PASS"
+    },
+    {
+      "name": "Strict RFC-8259 JSON Validation (allow_nan=False)",
+      "measured": "109/109 valid",
+      "threshold": "0 non-finite / parse errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero-Leakage & Split Integrity Cert",
+      "measured": "PASS (276 trajs, 37 splits, 666 pairwise checks, 0 failures)",
+      "threshold": "PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "Published-SOTA Baseline Sanity Cross-Check",
+      "measured": "6/6 PASS (0 underperforming)",
+      "threshold": "0 failures",
+      "status": "PASS"
+    },
+    {
+      "name": "Stress Test Checkpoints (stability_100t_64_stress.json)",
+      "measured": "17/17 SHA-256 match; dns_referenced=false",
+      "threshold": "17/17 match & isolated",
+      "status": "PASS"
+    },
+    {
+      "name": "Quad-Kernel Lean 4 Verification (triple_kernel_audit.json)",
+      "measured": "PASS (111/111 active theorems, 4/4 kernels, 1,492 roots, 3,757 nanoda decls)",
+      "threshold": "111/111, 4/4 PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "Live Read-Only ORX Teardown",
+      "measured": "0 active instances (parse_format=empty_message)",
+      "threshold": "0 active swarm instances",
+      "status": "PASS"
+    },
+    {
+      "name": "ORX Spend Cap & Receipt Reconciliation (#462 $150 Pool)",
+      "measured": "$146.7898 vs reported $146.7898 (diff=$0.00e+00)",
+      "threshold": "<= $150.00 (#462 upgrade) & tol <= max($0.05, 1%)",
+      "status": "PASS"
+    }
+  ],
+  "failure_count": 0,
+  "failures": [],
+  "unresolved_blocking_count": 0,
+  "r1_findings_closed": "6/6",
+  "r1_r2_reconciliation": {
+    "deterministic_metrics_compared": 238,
+    "deterministic_max_abs_diff": 1.9095836023552692e-14,
+    "deterministic_max_abs_diff_key": "baselines_B7.r1_3.t_crit_95",
+    "deterministic_disagreements_gt_1e9": 0
+  },
+  "sota_cross_check": {
+    "checks_total": 6,
+    "checks_passed": 6,
+    "checks_failed": 0
+  },
+  "artifacts": {
+    "strict_json_valid": 109,
+    "strict_json_total": 109,
+    "sync_manifest_sha256": "d78dd0c1ddf276747b32c61476d213622ae4d31ee75ef2d1f3984633d310c7cd",
+    "sync_entries_total": 147,
+    "sync_exact_matches": 139,
+    "sync_post_teardown_reagg_changed": [
+      "summary_ablations.json",
+      "summary_baselines.csv",
+      "summary_baselines.json",
+      "summary_main.json",
+      "summary_ood.json",
+      "summary_pareto.json",
+      "tier_lock.json"
+    ],
+    "sync_removed_lock_files": [
+      ".manifest.lock"
+    ],
+    "local_manifest_sha256": "ea28244d42dbca7754404883d99b400996a40660c0d7e81095c125e33617ee41",
+    "local_entries_matched": 13,
+    "local_entries_total": 13,
+    "stress_checkpoint_sha256_matched": 17,
+    "stress_dns_referenced": false,
+    "triple_kernel_sha256": "542c7249a7bf66db0ac6def53a5e379f5866c7271d7723780ae108846b1921e9",
+    "triple_kernel_raw_equals_audits": true,
+    "triple_kernel_theorems": "111/111",
+    "triple_kernel_kernels": "4/4"
+  },
+  "orx": {
+    "org_id": "01a19e77-33f5-7a11-9ae9-984cff718ca5",
+    "command": "orx instance list 01a19e77-33f5-7a11-9ae9-984cff718ca5",
+    "mode": "live",
+    "orx_version": "orx 0.2.32",
+    "read_only_enforced": true,
+    "list_returncode": 0,
+    "parse_ok": true,
+    "parse_format": "empty_message",
+    "parse_error": null,
+    "receipt_path": "/Users/gavin/Desktop/deducing/audits/orx_receipt.json",
+    "receipt_present": true,
+    "created_instance_ids": [
+      "01a29c7d-c5ea-7b57-aa34-45803364c98d",
+      "01a29d3c-2607-793c-b2eb-8df2f65b4a31",
+      "01a29d43-9df2-7232-af3f-82785bf844f3"
+    ],
+    "untouchable_instance_ids": [],
+    "live_instance_count": 0,
+    "leaked_created_instances": [],
+    "untouchable_active_instances": [],
+    "uncatalogued_active_instances": [],
+    "terminated_seen_instances": [],
+    "sessions": [
+      {
+        "instance_id": "01a29c7d-c5ea-7b57-aa34-45803364c98d",
+        "start_utc": "2026-12-22T06:43:35+00:00",
+        "end_utc": "2026-12-22T10:10:58+00:00",
+        "elapsed_hours": 3.4563888888888887,
+        "hourly_rate_usd": 3.2578,
+        "recomputed_cost_usd": 11.260223722222221,
+        "reported_cost_usd": 11.260224,
+        "source": "receipt.created_instances[0]",
+        "notes": []
+      },
+      {
+        "instance_id": "01a29d3c-2607-793c-b2eb-8df2f65b4a31",
+        "start_utc": "2026-12-22T10:11:33+00:00",
+        "end_utc": "2026-12-22T10:24:14+00:00",
+        "elapsed_hours": 0.21138888888888888,
+        "hourly_rate_usd": 7.005,
+        "recomputed_cost_usd": 1.4807791666666665,
+        "reported_cost_usd": 1.480779,
+        "source": "receipt.created_instances[1]",
+        "notes": []
+      },
+      {
+        "instance_id": "01a29d43-9df2-7232-af3f-82785bf844f3",
+        "start_utc": "2026-12-22T10:19:42+00:00",
+        "end_utc": "2026-12-22T14:56:43+00:00",
+        "elapsed_hours": 4.616944444444444,
+        "hourly_rate_usd": 29.0341,
+        "recomputed_cost_usd": 134.04882669444441,
+        "reported_cost_usd": 134.048827,
+        "source": "receipt.created_instances[2]",
+        "notes": []
+      }
+    ],
+    "extra_charges_usd": 0.0,
+    "recomputed_total_usd": 146.78983,
+    "reported_total_usd": 146.78983,
+    "cost_diff_usd": 0.0,
+    "cost_tol_usd": 1.467898,
+    "cost_consistent": true,
+    "spend_cap_usd": 150.0,
+    "raw_stdout_transcript": "No instances in org 01a19e77-33f5-7a11-9ae9-984cff718ca5.\n",
+    "raw_stderr_transcript": "",
+    "total_elapsed_hours": 8.284722,
+    "policy_upgrade_note": "User explicitly authorized scaling from Phase-1 $50 target to 8x H200_NVL inside $150.00 credit pool (#462).",
+    "manifest_hard_cap_usd": 146.5,
+    "teardown_sync_overshoot_usd": 0.28983,
+    "margin_under_150_usd": 3.21017
+  },
+  "honest_disclosures_verified": [
+    "falsified_true_preserved_16_reasons",
+    "b4_cuda_oom_steps_717_592_567_not_loss_spikes_pre_oom_included",
+    "v2_fp64_stepper_fp32_closure_vs_fp32_baselines",
+    "exact_n_per_model_abl456_omitted_5of11_ood_omitted",
+    "pareto_mhd64k_reuses_main_mhd64k_checkpoints",
+    "b2b_0_0_collapse_to_b1_and_ablation_hpo_inheritance",
+    "dns_cfl_refined_max_times_diff_0.001707",
+    "short_horizon_rel_l2_null",
+    "stability_100t_64_stress_dns_referenced_false",
+    "orx_462_150_pool_upgrade_and_0.2898_sync_delta"
+  ],
+  "report_md_path": "/Users/gavin/Desktop/deducing/audits/EXPERIMENT_AUDIT_R1_R2.md",
+  "report_md_sha256": "8cdb7f2fba00f9b29b2fdd41295e6a2cfa0bbd5ef66bcd500dee042ccd611d18",
+  "report_md_bytes": 44188,
+  "cosignatories": {
+    "ae-r1-code": "SIGNED (R1->R2 CLOSED)",
+    "ae-r1-stats": "SIGNED (PASS)",
+    "ae-r2-rerun": "SIGNED (PASS)",
+    "ae-r2-signoff": "SIGNED (SIGN-OFF GRANTED)",
+    "audit-exp-lead": "COUNTER-SIGNED & APPROVED (SIGN-OFF GRANTED)"
+  }
+}

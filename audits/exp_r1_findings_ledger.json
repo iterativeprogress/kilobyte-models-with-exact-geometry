@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "round": 1,
+  "generated_utc": "2026-12-22T15:35:00Z",
+  "lead": "audit-exp-lead",
+  "auditors": [
+    "ae-r1-code",
+    "ae-r1-stats"
+  ],
+  "r1_reports": [
+    "/Users/gavin/Desktop/deducing/audits/exp_r1_code_audit.json",
+    "/Users/gavin/Desktop/deducing/audits/exp_r1_code_audit.md",
+    "/Users/gavin/Desktop/deducing/audits/exp_r1_stats_audit.json",
+    "/Users/gavin/Desktop/deducing/audits/exp_r1_stats_audit.md"
+  ],
+  "summary": {
+    "blocker_count": 0,
+    "major_count": 4,
+    "minor_count": 6,
+    "numerical_discrepancies": 0,
+    "immutable_raw_sha256_verified": "141/141",
+    "strict_json_valid": "108/108",
+    "live_orx_active_instances": 0,
+    "orx_final_spend_usd": 146.7898,
+    "user_credit_pool_usd": 150.0
+  },
+  "findings": [
+    {
+      "id": "R1-MAJ-01",
+      "source_ids": [
+        "R1-CODE-MAJ-02",
+        "B4_ROOT_CAUSE_MISSTATED_IN_FV_NOTE"
+      ],
+      "severity": "HIGH",
+      "category": "disclosure_accuracy",
+      "file": "experiments/raw/falsification_verdict.json",
+      "summary": "b4_honest_note claims 'mid-training non-finite loss spikes', whereas raw seeds/baselines_B4/seed_{0..2}.json record torch.OutOfMemoryError (139.75-139.77 / 139.79 GiB) at steps 717/592/567 of 800 due to used_activation_checkpointing=False; summary_baselines.json also hides B4's 3/3 surviving pre-OOM eval scores (0.0978 R1-3, 0.0794 ALL) as mean=None.",
+      "required_fix": "Correct b4_honest_note in falsification_verdict.json to accurately cite CUDA OutOfMemoryError (steps 717/592/567, used_activation_checkpointing=False) and surface B4's pre-OOM eval survival & mean/std transparently in summary_baselines.{json,csv}."
+    },
+    {
+      "id": "R1-MAJ-02",
+      "source_ids": [
+        "R1-CODE-MAJ-01",
+        "MISLEADING_KEY_NAME_FP32_VS_FP64"
+      ],
+      "severity": "HIGH",
+      "category": "precision_labeling",
+      "file": "experiments/raw/falsification_verdict.json",
+      "summary": "prongs.c_stability_conservation stores fp64_stepper_fp32_closure drift (5.9688e-14) under key v2_max_ledger_drift_fp32 while baselines B0..B7 use fp32 stepper.",
+      "required_fix": "Add explicit v2_max_ledger_drift_fp64_stepper, v2_stepper_precision='fp64_stepper_fp32_closure', baseline_stepper_precision='fp32', and legacy key annotation in falsification_verdict.json; disclose precision split verbatim in paper."
+    },
+    {
+      "id": "R1-MAJ-03",
+      "source_ids": [
+        "R1-CODE-MAJ-03"
+      ],
+      "severity": "MEDIUM",
+      "category": "sample_size_and_coverage_disclosure",
+      "file": "experiments/raw/falsification_verdict.json",
+      "summary": "Budget-cap-driven incomplete coverage (MHD-64K/B6/B7 n=5, B3/B4/B5 n=3, Pareto/Abl n=1, Abl-4,5,6 omitted, 6/11 OOD models flushed); verdict is honestly FALSIFIED (16 reasons).",
+      "required_fix": "Preserve verdict='FALSIFIED' verbatim and embed complete audit_disclosures metadata (exact n per model, omitted ablations, missing OOD models, B2b->B1 collapse, pareto_MHD-64K reuse of main_MHD-64K, DNS max_times_diff=0.001707)."
+    },
+    {
+      "id": "R1-MAJ-04",
+      "source_ids": [
+        "R1-CODE-MAJ-04"
+      ],
+      "severity": "MEDIUM",
+      "category": "provenance_and_budget_overshoot",
+      "file": "experiments/raw/SYNC_SHA256SUMS.txt",
+      "summary": "Final ORX spend $146.7898 exceeded $146.50 manifest cap by +$0.2898 during 39s pre-delete sync (strictly <= $150.00 user credit pool, 0 active instances); 6 locally re-aggregated summary JSONs differ from H200 SYNC_SHA256SUMS.txt while 141/141 immutable H200 raw files match byte-for-byte.",
+      "required_fix": "Keep H200 SYNC_SHA256SUMS.txt immutable, emit separate LOCAL_POST_TEARDOWN_SHA256SUMS.txt covering all locally re-aggregated summaries + stability_100t_64_stress.json, and disclose +$0.2898 teardown-sync delta transparently."
+    },
+    {
+      "id": "R1-MIN-01",
+      "source_ids": [
+        "R1-CODE-MIN-03"
+      ],
+      "severity": "LOW",
+      "category": "repo_hygiene",
+      "file": "experiments/raw/",
+      "summary": "Stray hidden temp/lock files (.env_fingerprint.json.tmp.1482, .manifest.lock) in experiments/raw/.",
+      "required_fix": "Remove .env_fingerprint.json.tmp.1482 and .manifest.lock without touching any immutable raw H200 data."
+    },
+    {
+      "id": "R1-MIN-02",
+      "source_ids": [
+        "R1-CODE-MIN-01",
+        "R1-CODE-MIN-02",
+        "R1-CODE-MIN-04",
+        "R1-CODE-MIN-05",
+        "R1-CODE-MIN-06"
+      ],
+      "severity": "LOW",
+      "category": "transparency_notes",
+      "file": "experiments/raw/falsification_verdict.json",
+      "summary": "Minor transparency items: 0 corrupt seeds skipped; tier_lock null latencies (MHD-64K won on val); B2b (0,0) collapse to B1 & inherited abl HPO; DNS OOD-1/R2 max_times_diff_vs_traj0=0.001707 vs prose <=1e-3; pareto_MHD-64K reuses main_MHD-64K checkpoints.",
+      "required_fix": "Record all 5 notes cleanly in falsification_verdict.json:audit_disclosures and carry verbatim into paper & final audit certificate."
+    }
+  ]
+}
